@@ -1,52 +1,24 @@
-import fs from "fs";
-import path from "path";
-import { marked } from "marked";
+import fs from "node:fs";
+import path from "node:path";
 import { REPORT_LABELS } from "./i18n.ts";
+import {
+  REPORT_ORDER,
+  SCHEMA_VERSION,
+  type DigestReportJson,
+  type Manifest,
+  type ManifestDateEntry,
+  type ReportId,
+} from "./schema.ts";
 
 const DIGESTS_DIR = "digests";
 const MANIFEST_PATH = "manifest.json";
 const FEED_PATH = "feed.xml";
-const SITE_URL = "https://duanyytop.github.io/agents-radar";
+const SITE_URL = (process.env["PAGES_URL"] || "https://1worldcapture.github.io/agents-radar").replace(
+  /\/$/,
+  "",
+);
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-const REPORT_FILES = [
-  "ai-cli",
-  "ai-cli-en",
-  "ai-agents",
-  "ai-agents-en",
-  "ai-infra",
-  "ai-infra-en",
-  "ai-web",
-  "ai-web-en",
-  "ai-trending",
-  "ai-trending-en",
-  "ai-hn",
-  "ai-hn-en",
-  "ai-ph",
-  "ai-ph-en",
-  "ai-arxiv",
-  "ai-arxiv-en",
-  "ai-hf",
-  "ai-hf-en",
-  "ai-community",
-  "ai-community-en",
-  // Rollups are no longer generated — listed only so archived reports stay
-  // reachable from the sidebar and RSS feed.
-  "ai-weekly",
-  "ai-weekly-en",
-  "ai-monthly",
-  "ai-monthly-en",
-] as const;
 const MAX_FEED_ITEMS = 30;
-
-interface DateEntry {
-  date: string;
-  reports: string[];
-}
-
-interface Manifest {
-  generated: string;
-  dates: DateEntry[];
-}
 
 interface ReportContent {
   summary: string;
@@ -68,30 +40,43 @@ export function escapeXml(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-async function getReportContent(date: string, report: string): Promise<ReportContent> {
-  const filePath = path.join(DIGESTS_DIR, date, `${report}.md`);
-
+function getJsonReportContent(date: string, reportId: ReportId): ReportContent {
+  const filePath = path.join(DIGESTS_DIR, date, `${reportId}.json`);
   try {
-    const markdown = fs.readFileSync(filePath, "utf-8");
-    const html = await marked.parse(markdown, { async: false });
+    const data = JSON.parse(fs.readFileSync(filePath, "utf-8")) as DigestReportJson;
+    const tldr = data.tldr?.zh || data.tldr?.en || "";
+    const bullets = (data.highlights ?? []).map((h) => `<li>${escapeXml(h.zh || h.en)}</li>`).join("");
 
-    // Extract summary text from original HTML (before CDATA escape)
-    const textOnly = html
-      .replace(/<[^>]+>/g, "")
-      .replace(/\s+/g, " ")
-      .trim();
-    const summary = textOnly.length > 500 ? textOnly.slice(0, 500) + "..." : textOnly;
+    let bodyHtml = `<p>${escapeXml(tldr)}</p>`;
+    if (bullets) bodyHtml += `<ul>${bullets}</ul>`;
 
-    // Escape CDATA end marker to prevent injection
-    const safeHtml = html.replace(/]]>/g, "]]]]><![CDATA[");
+    if (data.kind === "listing" && data.items?.length) {
+      const itemsHtml = data.items
+        .slice(0, 10)
+        .map(
+          (i) =>
+            `<li><a href="${escapeXml(i.url)}"><strong>${escapeXml(i.title.zh || i.title.en)}</strong></a> — ${escapeXml(i.summary.zh || i.summary.en)}</li>`,
+        )
+        .join("");
+      bodyHtml += `<ol>${itemsHtml}</ol>`;
+    } else if (data.kind === "repo" && data.repos?.length) {
+      const reposHtml = data.repos
+        .map(
+          (r) =>
+            `<li><a href="${escapeXml(r.url)}"><strong>${escapeXml(r.name)}</strong></a> (${r.stats.issues} issues, ${r.stats.prs} PRs, ${r.stats.releases} releases) — ${escapeXml(r.tldr.zh || r.tldr.en)}</li>`,
+        )
+        .join("");
+      bodyHtml += `<ul>${reposHtml}</ul>`;
+    }
 
+    const summary = tldr.length > 500 ? tldr.slice(0, 500) + "..." : tldr;
+    const safeHtml = bodyHtml.replace(/]]>/g, "]]]]><![CDATA[");
     return {
-      summary: escapeXml(summary), // Plain text, XML-escaped, no CDATA
-      fullHtml: `<![CDATA[${safeHtml}]]>`, // HTML in CDATA, no escaping needed
+      summary: escapeXml(summary),
+      fullHtml: `<![CDATA[${safeHtml}]]>`,
     };
   } catch {
-    // Fallback to title-only content on any error
-    const label = REPORT_LABELS[report] ?? report;
+    const label = REPORT_LABELS[reportId] ?? reportId;
     const title = `${label} ${date}`;
     return {
       summary: escapeXml(title),
@@ -101,18 +86,20 @@ async function getReportContent(date: string, report: string): Promise<ReportCon
 }
 
 async function main(): Promise<void> {
-  const entries = fs
+  const entries: ManifestDateEntry[] = fs
     .readdirSync(DIGESTS_DIR)
     .filter((name) => DATE_RE.test(name) && fs.statSync(path.join(DIGESTS_DIR, name)).isDirectory())
     .sort()
     .reverse()
     .map((date) => {
-      const reports = REPORT_FILES.filter((r) => fs.existsSync(path.join(DIGESTS_DIR, date, `${r}.md`)));
-      return { date, reports };
+      const reports = REPORT_ORDER.filter((r) => fs.existsSync(path.join(DIGESTS_DIR, date, `${r}.json`)));
+      const hasOverview = fs.existsSync(path.join(DIGESTS_DIR, date, "overview.json"));
+      return { date, reports, hasOverview };
     })
     .filter((e) => e.reports.length > 0);
 
   const manifest: Manifest = {
+    schemaVersion: SCHEMA_VERSION,
     generated: new Date().toISOString(),
     dates: entries,
   };
@@ -120,9 +107,9 @@ async function main(): Promise<void> {
   fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2) + "\n");
   console.log(`manifest.json updated: ${entries.length} dates`);
 
-  // ── RSS Feed ──────────────────────────────────────────────────────────────────
+  // ── RSS Feed (generated from structured JSON reports) ───────────────────────
 
-  const feedItems: Array<{ date: string; report: string }> = [];
+  const feedItems: Array<{ date: string; report: ReportId }> = [];
   outer: for (const entry of entries) {
     for (const report of entry.reports) {
       feedItems.push({ date: entry.date, report });
@@ -131,7 +118,6 @@ async function main(): Promise<void> {
   }
 
   const buildDate = toRfc822(new Date());
-
   const itemXmlChunks: string[] = [];
   for (const { date, report } of feedItems) {
     const label = REPORT_LABELS[report] ?? report;
@@ -139,7 +125,7 @@ async function main(): Promise<void> {
     const link = `${SITE_URL}/#${date}/${report}`;
     const parts = date.split("-").map(Number);
     const pubDate = toRfc822(new Date(Date.UTC(parts[0]!, parts[1]! - 1, parts[2]!)));
-    const content = await getReportContent(date, report);
+    const content = getJsonReportContent(date, report);
     itemXmlChunks.push(
       [
         "    <item>",
@@ -165,8 +151,8 @@ async function main(): Promise<void> {
     `    <language>zh-CN</language>\n` +
     `    <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>\n` +
     `    <lastBuildDate>${buildDate}</lastBuildDate>\n` +
-    itemsXml +
-    `\n  </channel>\n` +
+    (itemsXml ? itemsXml + "\n" : "") +
+    `  </channel>\n` +
     `</rss>\n`;
 
   fs.writeFileSync(FEED_PATH, feedXml);

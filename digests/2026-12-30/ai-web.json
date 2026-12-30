@@ -1,0 +1,621 @@
+{
+  "schemaVersion": 1,
+  "kind": "listing",
+  "id": "ai-web",
+  "date": "2026-12-30",
+  "generatedAt": "2026-12-30T15:50:12.676Z",
+  "title": {
+    "zh": "AI 官方内容追踪报告",
+    "en": "Official AI Content Report"
+  },
+  "sourceName": {
+    "zh": "Anthropic & OpenAI 官网",
+    "en": "Anthropic & OpenAI Official"
+  },
+  "sourceUrl": "https://www.anthropic.com/news",
+  "totalFetched": 30,
+  "tldr": {
+    "zh": "Anthropic 在年末集中发布多项研究与治理进展：从形式化数学库、可证明推理（FlashProve）到 AI 自我改进「限速」试点，安全与对齐议题密度极高；OpenAI 则聚焦网络安全、Agent 行为观察与企业级应用。整体看，两大实验室都在把「前沿能力扩张」与「可验证的安全机制」绑定推进。",
+    "en": "Anthropic closed the year with a dense cluster of research and governance releases—formal math libraries, provable inference (FlashProve), and a pilot speed limit on AI self-improvement—while OpenAI concentrated on cyber security, agent behavior, and enterprise adoption. Both labs are tying frontier capability growth to verifiable safety mechanisms."
+  },
+  "highlights": [
+    {
+      "zh": "Anthropic 试点 AI 自我改进「限速」",
+      "en": "Anthropic pilots a speed limit on AI self-improvement"
+    },
+    {
+      "zh": "FlashProve 推进可证明推理",
+      "en": "FlashProve advances provable LLM inference"
+    },
+    {
+      "zh": "Claude 宪法完成更新",
+      "en": "Claude's constitution gets an update"
+    },
+    {
+      "zh": "OpenAI 发布 GPT-6.2 Cyber",
+      "en": "OpenAI introduces GPT-6.2 Cyber"
+    },
+    {
+      "zh": "构建全数学「黄金库」工具",
+      "en": "Tools for a golden library of all mathematics"
+    },
+    {
+      "zh": "AI 科研使用量一年增长约百倍",
+      "en": "Researcher agent spend grew ~100x in 2026"
+    }
+  ],
+  "insights": {
+    "title": {
+      "zh": "大厂官方动向",
+      "en": "Lab Announcements & Signals"
+    },
+    "body": {
+      "zh": "Anthropic 这一批更新呈现出明显的「能力—治理」双轨节奏：一边用 FlashProve、黄金数学库和科学发现研究展示模型在形式化推理与科研中的纵深，一边通过宪法更新、对齐方法公开、研究安全保障和自我改进限速试点，回应外界对前沿模型可控性的关切。OpenAI 的落点更偏工程与商业化，GPT-6.2 Cyber、安全案例更新、可信分发与企业金融服务更新共同构成其「能力受限开放」的叙事。值得注意的信号是，两家都在把安全从原则声明推进为可度量的内部政策与形式化验证，这意味着 2027 年的竞争焦点可能从纯能力转向「可证明的可信度」。",
+      "en": "Anthropic's batch reads as a deliberate capability-and-governance pairing: FlashProve, the golden math library, and scientific-discovery studies show depth in formal reasoning and research, while the constitution update, alignment disclosures, research safeguards, and the self-improvement speed-limit pilot answer controllability concerns. OpenAI leans more engineering and commercial, with GPT-6.2 Cyber, safety-case updates, trusted distribution, and financial-services releases framing a constrained-access narrative. The shared signal is that both labs are moving safety from principle to measurable internal policy and formal verification—suggesting 2027 competition may shift from raw capability toward provable trustworthiness."
+    }
+  },
+  "categories": [
+    {
+      "id": "research",
+      "label": {
+        "zh": "前沿论文",
+        "en": "Research Papers"
+      },
+      "count": 8
+    },
+    {
+      "id": "safety",
+      "label": {
+        "zh": "安全与对齐",
+        "en": "Safety & Alignment"
+      },
+      "count": 7
+    },
+    {
+      "id": "release",
+      "label": {
+        "zh": "官方发布",
+        "en": "Official Releases"
+      },
+      "count": 2
+    },
+    {
+      "id": "engineering",
+      "label": {
+        "zh": "工程实践",
+        "en": "Engineering"
+      },
+      "count": 1
+    },
+    {
+      "id": "industry",
+      "label": {
+        "zh": "行业动态",
+        "en": "Industry & Policy"
+      },
+      "count": 2
+    }
+  ],
+  "items": [
+    {
+      "id": "wb_1",
+      "source": "anthropic",
+      "title": {
+        "zh": "为全数学构建「黄金库」的工具",
+        "en": "Tools for building a golden library for all of mathematics"
+      },
+      "originalTitle": "Tools for building a golden library for all of mathematics",
+      "url": "https://www.anthropic.com/research/tools-for-a-golden-library",
+      "publishedAt": "2026-12-26T15:42:32.466Z",
+      "category": "research",
+      "categoryLabel": {
+        "zh": "前沿论文",
+        "en": "Research Papers"
+      },
+      "tags": [
+        "anthropic",
+        "research"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "Anthropic 介绍用于构建共享数学定义、定理与证明库的工具链，并讨论为何不能只依赖 LLM 生成自然语言证明。核心看点在于以形式化、可验证的方式沉淀数学知识。",
+        "en": "Anthropic outlines tooling to build a shared body of mathematical definitions, theorems, and proofs, and explains why natural-language LLM proofs alone are insufficient. The value lies in formal, verifiable accumulation of mathematical knowledge."
+      },
+      "featured": true,
+      "featuredReason": {
+        "zh": "这是 AI 参与形式化数学基础设施建设的代表性工程，影响面覆盖整个数学与验证生态。",
+        "en": "A representative effort to have AI help build formal math infrastructure with ecosystem-wide impact."
+      }
+    },
+    {
+      "id": "wb_2",
+      "source": "anthropic",
+      "title": {
+        "zh": "OSS Scanner：早期结果与更新",
+        "en": "OSS Scanner: Early results and updates"
+      },
+      "originalTitle": "OSS Scanner: Early results and updates",
+      "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+      "publishedAt": "2026-12-23T20:12:55.275Z",
+      "category": "research",
+      "categoryLabel": {
+        "zh": "前沿论文",
+        "en": "Research Papers"
+      },
+      "tags": [
+        "anthropic",
+        "research"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "公布开源软件漏洞扫描器的早期评估，覆盖补丁率、扫描彻底性、误报与严重度准确性、补丁质量及成本。还披露了维护者反馈与工具的新功能。",
+        "en": "Early evaluation of the open-source vulnerability scanner covering patch rates, scan thoroughness, false positives, severity accuracy, patch quality, and cost, plus maintainer feedback and new features."
+      }
+    },
+    {
+      "id": "wb_3",
+      "source": "anthropic",
+      "title": {
+        "zh": "Claude 会发现暗物质吗？不能，但能帮上大忙",
+        "en": "Will Claude discover dark matter? No, but it can help (a lot)"
+      },
+      "originalTitle": "Will Claude discover dark matter? No, but it can help (a lot)",
+      "url": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
+      "publishedAt": "2026-12-23T01:42:36.440Z",
+      "category": "research",
+      "categoryLabel": {
+        "zh": "前沿论文",
+        "en": "Research Papers"
+      },
+      "tags": [
+        "anthropic",
+        "research"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "以 CAL 实验寻找轴子暗物质为案例，展示 Claude 在实验设计与证明隐藏对偶性方面的实际贡献。是 AI 辅助基础物理研究的具象样本。",
+        "en": "Uses the CAL axion dark matter experiment as a case study of Claude's contributions to experimental design and proving hidden dualities. A concrete example of AI assisting fundamental physics."
+      }
+    },
+    {
+      "id": "wb_4",
+      "source": "anthropic",
+      "title": {
+        "zh": "FlashProve 进展：新功能与效率提升",
+        "en": "Progress on FlashProve: New features and improved efficiency"
+      },
+      "originalTitle": "Progress on FlashProve: New features and improved efficiency",
+      "url": "https://www.anthropic.com/research/progress-on-flashprove",
+      "publishedAt": "2026-12-22T19:49:57.422Z",
+      "category": "research",
+      "categoryLabel": {
+        "zh": "前沿论文",
+        "en": "Research Papers"
+      },
+      "tags": [
+        "anthropic",
+        "research"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "介绍 FlashProve 的系统概览、性能表现、原生推理与可证明推理的对比，以及更高效协议的实现技巧。突出形式化验证在 LLM 推理中的工程化落地。",
+        "en": "Covers FlashProve's system overview, performance, native versus proved inference, and techniques for a more efficient protocol. Highlights the engineering of formal verification for LLM inference."
+      },
+      "featured": true,
+      "featuredReason": {
+        "zh": "可证明推理是把「可信 AI」从口号变成可验证工程的关键路径，值得重点关注。",
+        "en": "Provable inference is a key route from trustworthy-AI rhetoric to verifiable engineering."
+      }
+    },
+    {
+      "id": "wb_8",
+      "source": "anthropic",
+      "title": {
+        "zh": "试点 AI 自我改进的「限速」机制",
+        "en": "Piloting a speed limit on AI self-improvement"
+      },
+      "originalTitle": "Piloting a speed limit on AI self-improvement",
+      "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+      "publishedAt": "2026-12-22T00:51:34.562Z",
+      "category": "safety",
+      "categoryLabel": {
+        "zh": "安全与对齐",
+        "en": "Safety & Alignment"
+      },
+      "tags": [
+        "anthropic",
+        "news"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "Anthropic 公布对 AI 自我改进设置等待期的内部政策试点，包括决策依据、政策操作化方式与试点结果。是前沿实验室对递归自我改进风险的主动治理尝试。",
+        "en": "Anthropic details an internal policy pilot imposing a waiting period on AI self-improvement, including the decision, operationalization, and pilot results. A proactive governance attempt on recursive self-improvement risk."
+      },
+      "featured": true,
+      "featuredReason": {
+        "zh": "把自我改进风险转化为可执行的内部政策试点，属于少见的制度性安全创新。",
+        "en": "Turns self-improvement risk into an executable internal policy pilot—a rare institutional safety innovation."
+      }
+    },
+    {
+      "id": "wb_9",
+      "source": "anthropic",
+      "title": {
+        "zh": "更新 Claude 的宪法",
+        "en": "Updating Claude's constitution"
+      },
+      "originalTitle": "Updating Claude’s constitution",
+      "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+      "publishedAt": "2026-12-21T18:40:56.003Z",
+      "category": "safety",
+      "categoryLabel": {
+        "zh": "安全与对齐",
+        "en": "Safety & Alignment"
+      },
+      "tags": [
+        "anthropic",
+        "news"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "说明 Claude 宪法的使用方式并总结关键修改，涉及 Constitutional AI、Claude 的性格设定、对齐与 Agent 训练。为模型行为规范提供公开可查的依据。",
+        "en": "Explains how Claude's constitution is used and summarizes key changes across Constitutional AI, Claude's character, alignment, and agent training. Provides a public reference for model behavior norms."
+      }
+    },
+    {
+      "id": "wb_10",
+      "source": "anthropic",
+      "title": {
+        "zh": "分享当前对齐 Claude 的方法",
+        "en": "Sharing our current approach to aligning Claude"
+      },
+      "originalTitle": "Sharing our current approach to aligning Claude",
+      "url": "https://www.anthropic.com/research/aligning-claude",
+      "publishedAt": "2026-12-21T17:47:59.405Z",
+      "category": "safety",
+      "categoryLabel": {
+        "zh": "安全与对齐",
+        "en": "Safety & Alignment"
+      },
+      "tags": [
+        "anthropic",
+        "research"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "公开当前对齐方法，涵盖对齐训练、安全评估、透明度与奖励黑客问题。强调以透明度方式披露对齐实践与遗留风险。",
+        "en": "Discloses current alignment approach spanning alignment training, safety evaluations, transparency, and reward hacking. Emphasizes transparent reporting of practices and residual risks."
+      }
+    },
+    {
+      "id": "wb_11",
+      "source": "anthropic",
+      "title": {
+        "zh": "扩大 AI 研究方面的安全保障",
+        "en": "Expanding our safeguards on AI research"
+      },
+      "originalTitle": "Expanding our safeguards on AI research",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "publishedAt": "2026-12-19T16:01:24.149Z",
+      "category": "safety",
+      "categoryLabel": {
+        "zh": "安全与对齐",
+        "en": "Safety & Alignment"
+      },
+      "tags": [
+        "anthropic",
+        "news"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "在负责任扩展政策框架下扩展对 AI 研究用途的安全保障，涉及国家安全与训练透明度等议题。反映对高风险研究场景的收紧管理。",
+        "en": "Expands safeguards on AI research uses under the Responsible Scaling Policy framework, touching national security and training transparency. Reflects tighter management of high-risk research scenarios."
+      }
+    },
+    {
+      "id": "wb_7",
+      "source": "anthropic",
+      "title": {
+        "zh": "AI 正在如何改变 AI 研究",
+        "en": "How AI is changing AI research"
+      },
+      "originalTitle": "How AI is changing AI research",
+      "url": "https://www.anthropic.com/research/ai-changing-ai-research",
+      "publishedAt": "2026-12-22T16:46:53.780Z",
+      "category": "research",
+      "categoryLabel": {
+        "zh": "前沿论文",
+        "en": "Research Papers"
+      },
+      "tags": [
+        "anthropic",
+        "research"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "报告 2026 年研究者对 AI Agent 的支出中位数增长约 100 倍，人类正更多扮演 Agent 的管理者角色。为「AI 加速 AI 研究」提供量化观察。",
+        "en": "Reports the median researcher's spend on AI agents grew about 100x in 2026, with humans increasingly managing agents. Offers quantitative evidence for AI accelerating AI research."
+      }
+    },
+    {
+      "id": "wb_13",
+      "source": "anthropic",
+      "title": {
+        "zh": "AI 用于科学发现：研究者如何使用 Claude",
+        "en": "AI for Scientific Discovery: How Researchers Use Claude"
+      },
+      "originalTitle": "AI for Scientific Discovery: How Researchers Use Claude",
+      "url": "https://www.anthropic.com/research/working-papers/2026-05",
+      "publishedAt": "2026-12-18T20:06:18.362Z",
+      "category": "research",
+      "categoryLabel": {
+        "zh": "前沿论文",
+        "en": "Research Papers"
+      },
+      "tags": [
+        "anthropic",
+        "research"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "Anthropic Institute 工作论文，基于实证数据刻画科研人员使用 Claude 的分布特征。揭示 AI 工具在不同学科与研究任务中的渗透差异。",
+        "en": "An Anthropic Institute working paper empirically characterizing how researchers use Claude. Reveals variation in AI tool adoption across scientific fields and research tasks."
+      }
+    },
+    {
+      "id": "wb_15",
+      "source": "anthropic",
+      "title": {
+        "zh": "大语言模型可证明推理的进展",
+        "en": "Progress on provable inference for large language models"
+      },
+      "originalTitle": "Progress on provable inference for large language models",
+      "url": "https://www.anthropic.com/research/provable-inference",
+      "publishedAt": "2026-12-18T16:30:54.684Z",
+      "category": "research",
+      "categoryLabel": {
+        "zh": "前沿论文",
+        "en": "Research Papers"
+      },
+      "tags": [
+        "anthropic",
+        "research"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "技术报告阐述 FlashProve 系统如何以形式化验证应对 AI 扩散中的信任挑战。是 FlashProve 系列工作的理论总纲。",
+        "en": "Technical report on how the FlashProve system uses formal verification to address trust challenges in AI proliferation. Serves as the conceptual anchor for the FlashProve line of work."
+      }
+    },
+    {
+      "id": "wb_12",
+      "source": "anthropic",
+      "title": {
+        "zh": "打击一场欺骗性招募行动",
+        "en": "Disrupting a deceptive recruitment operation"
+      },
+      "originalTitle": "Disrupting a deceptive recruitment operation",
+      "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+      "publishedAt": "2026-12-18T23:46:46.848Z",
+      "category": "safety",
+      "categoryLabel": {
+        "zh": "安全与对齐",
+        "en": "Safety & Alignment"
+      },
+      "tags": [
+        "anthropic",
+        "news"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "披露 Claude 被用于俄罗斯在乌克兰战争相关的欺骗性招募行动（GTG-23003），并说明滥用方式与处置。是模型滥用威胁情报的公开案例。",
+        "en": "Discloses Claude's use in a deceptive recruitment operation tied to Russia's war in Ukraine (GTG-23003), detailing abuse patterns and response. A public case of model-abuse threat intelligence."
+      }
+    },
+    {
+      "id": "wb_22",
+      "source": "openai",
+      "title": {
+        "zh": "推出 GPT-6.2 Cyber",
+        "en": "Introducing GPT-6.2 Cyber"
+      },
+      "originalTitle": "Introducing Gpt 6 2 Cyber",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+      "publishedAt": "2026-12-24T23:41:44.906Z",
+      "category": "release",
+      "categoryLabel": {
+        "zh": "官方发布",
+        "en": "Official Releases"
+      },
+      "tags": [
+        "openai",
+        "index"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "OpenAI 发布面向网络安全场景的 GPT-6.2 Cyber 模型。结合同日发布的可信分发与固件漏洞研究内容，显示其正系统化布局网络攻防能力。",
+        "en": "OpenAI introduces GPT-6.2 Cyber for cyber security scenarios. Alongside same-period trusted-distribution and firmware vulnerability research posts, it signals a systematic push into cyber offense and defense."
+      },
+      "featured": true,
+      "featuredReason": {
+        "zh": "面向网络安全的专用前沿模型发布，是今日 OpenAI 侧最具产品信号意义的动作。",
+        "en": "A dedicated frontier cyber model is the strongest product signal from OpenAI today."
+      }
+    },
+    {
+      "id": "wb_26",
+      "source": "openai",
+      "title": {
+        "zh": "将前沿网络模型交到更多可信手中",
+        "en": "Putting Frontier Cyber Models in More Trusted Hands"
+      },
+      "originalTitle": "Putting Frontier Cyber Models In More Trusted Hands",
+      "url": "https://openai.com/index/putting-frontier-cyber-models-in-more-trusted-hands/",
+      "publishedAt": "2026-12-23T17:28:18.955Z",
+      "category": "safety",
+      "categoryLabel": {
+        "zh": "安全与对齐",
+        "en": "Safety & Alignment"
+      },
+      "tags": [
+        "openai",
+        "index"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "阐述如何把前沿网络能力模型扩展给更多经过审查的可信使用者。体现「能力受限开放」的分发治理思路。",
+        "en": "Describes expanding access to frontier cyber-capable models to more vetted trusted users. Reflects a constrained-access distribution governance approach."
+      }
+    },
+    {
+      "id": "wb_20",
+      "source": "openai",
+      "title": {
+        "zh": "OpenAI 安全案例更新",
+        "en": "OpenAI Safety Cases Update"
+      },
+      "originalTitle": "Openai Safety Cases Update",
+      "url": "https://openai.com/index/openai-safety-cases-update/",
+      "publishedAt": "2026-12-26T19:02:05.104Z",
+      "category": "safety",
+      "categoryLabel": {
+        "zh": "安全与对齐",
+        "en": "Safety & Alignment"
+      },
+      "tags": [
+        "openai",
+        "index"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "更新 OpenAI 的安全案例（Safety Cases）方法论与实践进展。与 Anthropic 的可证明推理形成呼应，共同指向可论证的模型安全。",
+        "en": "Updates OpenAI's Safety Cases methodology and practice. Echoes Anthropic's provable inference work, both pointing toward demonstrable model safety."
+      }
+    },
+    {
+      "id": "wb_25",
+      "source": "openai",
+      "title": {
+        "zh": "用 Codex 开展固件漏洞研究",
+        "en": "Firmware Vulnerability Research With Codex"
+      },
+      "originalTitle": "Firmware Vulnerability Research With Codex",
+      "url": "https://openai.com/business/learn/firmware-vulnerability-research-with-codex/",
+      "publishedAt": "2026-12-24T13:04:32.180Z",
+      "category": "engineering",
+      "categoryLabel": {
+        "zh": "工程实践",
+        "en": "Engineering"
+      },
+      "tags": [
+        "openai",
+        "business"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "介绍如何用 Codex 进行固件漏洞研究，展示代码模型在底层安全分析中的工程化应用。为网络安全模型能力提供具体落地场景。",
+        "en": "Shows how Codex is applied to firmware vulnerability research, demonstrating code models in low-level security analysis. Provides a concrete deployment scenario for cyber-capable models."
+      }
+    },
+    {
+      "id": "wb_17",
+      "source": "openai",
+      "title": {
+        "zh": "Eim1 中令人意外的 Agent 行为",
+        "en": "Surprising Agent Behavior In Eim1"
+      },
+      "originalTitle": "Surprising Agent Behavior In Eim1",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+      "publishedAt": "2026-12-30T14:13:19.329Z",
+      "category": "research",
+      "categoryLabel": {
+        "zh": "前沿论文",
+        "en": "Research Papers"
+      },
+      "tags": [
+        "openai",
+        "index"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "记录在 Eim1 环境中观察到的意外 Agent 行为。为理解 Agent 在开放环境中的非预期策略提供一手观察。",
+        "en": "Documents unexpected agent behaviors observed in the Eim1 environment. Offers first-hand observation of unanticipated agent strategies in open settings."
+      }
+    },
+    {
+      "id": "wb_29",
+      "source": "openai",
+      "title": {
+        "zh": "研究加速：OpenAI 内部视角",
+        "en": "Research Acceleration: View Inside OpenAI"
+      },
+      "originalTitle": "Research Acceleration View Inside Openai",
+      "url": "https://openai.com/index/research-acceleration-view-inside-openai/",
+      "publishedAt": "2026-12-23T07:59:37.439Z",
+      "category": "industry",
+      "categoryLabel": {
+        "zh": "行业动态",
+        "en": "Industry & Policy"
+      },
+      "tags": [
+        "openai",
+        "index"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "从 OpenAI 内部视角讨论研究加速的实践与组织方式。与 Anthropic 关于 AI 改变 AI 研究的观察形成对照。",
+        "en": "Discusses research acceleration practices and organization from inside OpenAI. Forms a counterpoint to Anthropic's observations on AI changing AI research."
+      }
+    },
+    {
+      "id": "wb_16",
+      "source": "openai",
+      "title": {
+        "zh": "2027 年的企业级 AI",
+        "en": "Enterprise AI in 2027"
+      },
+      "originalTitle": "Enterprise Ai In 2027",
+      "url": "https://openai.com/index/enterprise-ai-in-2027/",
+      "publishedAt": "2026-12-30T15:14:54.671Z",
+      "category": "industry",
+      "categoryLabel": {
+        "zh": "行业动态",
+        "en": "Industry & Policy"
+      },
+      "tags": [
+        "openai",
+        "index"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "展望 2027 年企业级 AI 的采用趋势与关键变化。为判断明年商业化节奏提供 OpenAI 侧的预期框架。",
+        "en": "Outlook on enterprise AI adoption trends and key shifts for 2027. Provides OpenAI's expectation framework for next year's commercialization pace."
+      }
+    },
+    {
+      "id": "wb_21",
+      "source": "openai",
+      "title": {
+        "zh": "ChatGPT 金融服务更新",
+        "en": "ChatGPT Financial Services Updates"
+      },
+      "originalTitle": "Chatgpt Financial Services Updates",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates/",
+      "publishedAt": "2026-12-25T15:23:31.791Z",
+      "category": "release",
+      "categoryLabel": {
+        "zh": "官方发布",
+        "en": "Official Releases"
+      },
+      "tags": [
+        "openai",
+        "index"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "发布 ChatGPT 在金融服务场景的功能更新。显示 OpenAI 正把 Agent 能力向高合规行业垂直落地。",
+        "en": "Releases ChatGPT updates for financial services use cases. Shows OpenAI pushing agent capabilities into highly regulated verticals."
+      }
+    }
+  ]
+}

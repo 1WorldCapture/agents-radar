@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "Agents Radar",
+    "slug": "agents-radar",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "agents-radar",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.worldcapture.agentsradar"
+    },
+    "android": {
+      "package": "com.worldcapture.agentsradar"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

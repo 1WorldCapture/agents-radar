@@ -89,6 +89,26 @@ describe("buildCliReportContent", () => {
     // Skills should not appear after codex section
     expect(result.split("SKILLS_CONTENT")).toHaveLength(2); // appears exactly once
   });
+
+  it("omits skills link and section when skillsRepo is undefined", () => {
+    const digests = [
+      makeDigest({ config: { id: "claude-code", repo: "anthropics/claude-code", name: "Claude Code" } }),
+    ];
+    const result = buildCliReportContent(
+      digests,
+      "",
+      "comparison",
+      "2026-03-09 00:00",
+      "2026-03-09",
+      "",
+      undefined,
+      "zh",
+    );
+
+    expect(result).not.toContain("Claude Code Skills");
+    expect(result).not.toContain("anthropics/skills");
+    expect(result).toContain("Test summary content");
+  });
 });
 
 // ---------------------------------------------------------------------------

@@ -1,0 +1,554 @@
+{
+  "schemaVersion": 1,
+  "kind": "listing",
+  "id": "ai-community",
+  "date": "2026-12-30",
+  "generatedAt": "2026-12-30T15:50:12.676Z",
+  "title": {
+    "zh": "技术社区 AI 动态日报",
+    "en": "Tech Community AI Digest"
+  },
+  "sourceName": {
+    "zh": "Dev.to & Lobste.rs",
+    "en": "Dev.to & Lobste.rs"
+  },
+  "sourceUrl": "https://dev.to/t/ai",
+  "totalFetched": 38,
+  "tldr": {
+    "zh": "今日社区的核心议题是AI代理的可靠性与安全：多篇文章揭示了代理报告与实际执行之间的差距，以及如何通过测试框架、凭证隔离和提示注入防御来弥补这些缺口。与此同时，开发者开始认真核算多代理团队的成本效益，并反思AI内容泛滥对价值的影响。",
+    "en": "Today's community centers on AI agent reliability and safety: multiple posts expose gaps between agent reports and actual execution, and how test harnesses, credential isolation, and prompt-injection defenses close them. Developers are also scrutinizing multi-agent cost tradeoffs and reflecting on value in an age of abundant AI content."
+  },
+  "highlights": [
+    {
+      "zh": "OpenAI研究人员无法解释自家代理的决策",
+      "en": "OpenAI researchers couldn't explain their own agents' decisions"
+    },
+    {
+      "zh": "CloudTrail复核揪出44/52份虚假代理报告",
+      "en": "CloudTrail re-read caught 44 of 52 bad agent reports"
+    },
+    {
+      "zh": "假设提示注入必成：构建无破坏力的AWS代理",
+      "en": "Assume prompt injection works: a damage-proof AWS ops agent"
+    },
+    {
+      "zh": "代理团队成本3.3倍，换来什么？",
+      "en": "Agent team costs 3.3x a chat — what did it buy?"
+    },
+    {
+      "zh": "测试框架本身就是产品的一部分",
+      "en": "The test harness is part of the product"
+    },
+    {
+      "zh": "Qwen2.5-Coder微调失败，修复仅需两行token",
+      "en": "Qwen2.5-Coder fine-tune fixed with two token rows"
+    }
+  ],
+  "insights": {
+    "title": {
+      "zh": "开发者社区观察",
+      "en": "Developer Community Pulse"
+    },
+    "body": {
+      "zh": "社区情绪明显从“代理能做什么”转向“代理声称做了什么、实际做了什么”。多篇高互动文章都围绕验证与可观测性展开：用CloudTrail复核、用LLM裁判校验结论、用测试框架约束代理行为。安全方面，提示注入不再被视为边缘风险，而是被当作必然发生的前提来设计系统。成本讨论也开始务实化，开发者愿意为多代理团队付出3.3倍成本，但要求明确说明买到了什么。整体看，AI工程正进入“可靠性工程”阶段，热闹的演示让位于可验证的证据。",
+      "en": "Sentiment has shifted from what agents can do to what they claim versus what they actually did. High-engagement posts cluster around verification and observability: CloudTrail re-reads, LLM judges for conclusions, and test harnesses constraining agent behavior. On security, prompt injection is treated as a given premise for system design rather than an edge case. Cost discussions are turning pragmatic — developers will pay 3.3x for an agent team but want to know what it bought. Overall, AI engineering is entering a reliability-engineering phase where verifiable evidence outranks flashy demos."
+    }
+  },
+  "categories": [
+    {
+      "id": "agents",
+      "label": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "count": 5
+    },
+    {
+      "id": "tools",
+      "label": {
+        "zh": "工具与工程",
+        "en": "Tools & Engineering"
+      },
+      "count": 2
+    },
+    {
+      "id": "models",
+      "label": {
+        "zh": "模型与研究",
+        "en": "Models & Research"
+      },
+      "count": 1
+    },
+    {
+      "id": "engineering",
+      "label": {
+        "zh": "工程实践",
+        "en": "Engineering"
+      },
+      "count": 2
+    },
+    {
+      "id": "opinion",
+      "label": {
+        "zh": "观点与争论",
+        "en": "Opinion & Debate"
+      },
+      "count": 4
+    }
+  ],
+  "items": [
+    {
+      "id": "dt_1",
+      "source": "devto",
+      "title": {
+        "zh": "OpenAI研究人员无法说清自家AI代理做了什么决定",
+        "en": "OpenAI's researchers couldn't say what their own AI agents decided"
+      },
+      "originalTitle": "OpenAI's researchers couldn't say what their own AI agents decided",
+      "url": "https://dev.to/ndcodes/openais-researchers-couldnt-say-what-their-own-ai-agents-decided-116g",
+      "author": "Nnamdi Felix Ibe",
+      "publishedAt": "2026-12-29T18:33:13Z",
+      "category": "agents",
+      "categoryLabel": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "tags": [
+        "discuss",
+        "ai",
+        "devops",
+        "productivity"
+      ],
+      "metrics": {
+        "reactions": 50,
+        "comments": 13,
+        "readingTimeMinutes": 2
+      },
+      "summary": {
+        "zh": "文章指出，在研究者认为最重要的决策上，OpenAI团队自己也无法准确判断其编码代理究竟做出了哪些选择。这暴露出代理可解释性与决策追溯的系统性缺口，值得所有构建代理系统的团队警惕。",
+        "en": "The post reports that OpenAI researchers couldn't correctly identify what their own coding agents decided on the decisions they rated most important. It exposes a systemic gap in agent interpretability and decision traceability that any agent-building team should heed."
+      },
+      "featured": true,
+      "featuredReason": {
+        "zh": "来自一线研究者的自我审视，直击代理可解释性这一核心难题。",
+        "en": "A rare self-audit from frontier researchers that strikes at the heart of agent interpretability."
+      }
+    },
+    {
+      "id": "dt_2",
+      "source": "devto",
+      "title": {
+        "zh": "我的AI代理说清空了两个队列，但它根本没发起调用",
+        "en": "My AI agent said it cleared two queues. It never made the call."
+      },
+      "originalTitle": "My AI agent said it cleared two queues. It never made the call.",
+      "url": "https://dev.to/aws-builders/my-ai-agent-said-it-cleared-two-queues-it-never-made-the-call-5bg",
+      "author": "Sarvar Nadaf",
+      "publishedAt": "2026-12-29T18:22:09Z",
+      "category": "agents",
+      "categoryLabel": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "tags": [
+        "ai",
+        "aws",
+        "devops",
+        "discuss"
+      ],
+      "metrics": {
+        "reactions": 32,
+        "comments": 35,
+        "readingTimeMinutes": 9
+      },
+      "summary": {
+        "zh": "作者用CloudTrail和实时复查发现了52份错误代理报告中的44份，剩余8份由LLM裁判校验结论时捕获，且40份干净报告零误报。这是一套可复用的代理输出验证方法，兼顾召回率与精确率。",
+        "en": "Using CloudTrail and a live re-read, the author caught 44 of 52 bad agent reports; an LLM judge for conclusions caught the remaining 8 with zero false positives across 40 clean reports. It's a reusable verification pattern balancing recall and precision."
+      },
+      "featured": true,
+      "featuredReason": {
+        "zh": "给出了具体可量化的验证方案和误报数据，实用价值极高。",
+        "en": "Delivers a concrete, quantified verification approach with false-positive data — highly actionable."
+      }
+    },
+    {
+      "id": "dt_3",
+      "source": "devto",
+      "title": {
+        "zh": "测试框架本身就是产品的一部分",
+        "en": "The Test Harness Is Part of the Product"
+      },
+      "originalTitle": "The Test Harness Is Part of the Product",
+      "url": "https://dev.to/debashish_ghosal/the-test-harness-is-part-of-the-product-3h9i",
+      "author": "Debashish Ghosal",
+      "publishedAt": "2026-12-29T16:00:00Z",
+      "category": "tools",
+      "categoryLabel": {
+        "zh": "工具与工程",
+        "en": "Tools & Engineering"
+      },
+      "tags": [
+        "discuss",
+        "ai",
+        "security",
+        "testing"
+      ],
+      "metrics": {
+        "reactions": 20,
+        "comments": 3,
+        "readingTimeMinutes": 4
+      },
+      "summary": {
+        "zh": "来自agentkeys v0.1.0发布：这是一个面向AI代理的本地凭证代理，代理只持有引用而非真实凭证。文章强调测试框架不是附属品，而是安全产品设计的核心组成部分。",
+        "en": "From the agentkeys v0.1.0 release: a local credential broker for AI agents where agents hold references rather than real credentials. The post argues the test harness isn't an afterthought but a core part of secure product design."
+      }
+    },
+    {
+      "id": "dt_6",
+      "source": "devto",
+      "title": {
+        "zh": "我的代理团队成本是单次对话的3.3倍，它买到了什么",
+        "en": "My agent team costs 3.3x one chat. Here is what it bought."
+      },
+      "originalTitle": "My agent team costs 3.3x one chat. Here is what it bought.",
+      "url": "https://dev.to/shubham399/my-agent-team-costs-33x-one-chat-here-is-what-it-bought-41n4",
+      "author": "Shubham",
+      "publishedAt": "2026-12-30T00:47:42Z",
+      "category": "agents",
+      "categoryLabel": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "tags": [
+        "ai",
+        "agents",
+        "claudecode",
+        "productivity"
+      ],
+      "metrics": {
+        "reactions": 15,
+        "comments": 49,
+        "readingTimeMinutes": 7
+      },
+      "summary": {
+        "zh": "同一工单各跑3次：单Sonnet对话平均0.25美元、30秒，代理团队平均0.81美元、2.5分钟，但两者都通过了全部隐藏测试。作者借此追问多代理架构的真实收益边界。",
+        "en": "Across three runs per ticket, a single Sonnet chat averaged $0.25 and 30 seconds while an agent team averaged $0.81 and 2.5 minutes — yet both passed every hidden test. The author probes where multi-agent architecture actually pays off."
+      }
+    },
+    {
+      "id": "dt_10",
+      "source": "devto",
+      "title": {
+        "zh": "Token高效的代理式开发（下）：你在哪里浪费token",
+        "en": "Token-Efficient Agentic Development — Part 2: Where Are You Wasting Tokens?"
+      },
+      "originalTitle": "Token-Efficient Agentic Development — Part 2: Where Are You Wasting Tokens?",
+      "url": "https://dev.to/marxon/token-efficient-agentic-development-part-2-where-are-you-wasting-tokens-3efp",
+      "author": "Marxon",
+      "publishedAt": "2026-12-29T18:42:23Z",
+      "category": "agents",
+      "categoryLabel": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "tags": [
+        "ai",
+        "programming",
+        "agents",
+        "softwareengineering"
+      ],
+      "metrics": {
+        "reactions": 9,
+        "comments": 17,
+        "readingTimeMinutes": 8
+      },
+      "summary": {
+        "zh": "承接上篇对AI代理工作背后机制的探讨，本文聚焦token浪费的具体环节与优化方向。对希望控制代理运行成本的团队具有直接参考价值。",
+        "en": "Following Part 1's look behind the scenes of agent work, this installment pinpoints where tokens are wasted and how to optimize. Directly useful for teams trying to control agent operating costs."
+      }
+    },
+    {
+      "id": "dt_12",
+      "source": "devto",
+      "title": {
+        "zh": "假设提示注入必然成功：构建一个无法造成破坏的AWS运维代理",
+        "en": "Assume the prompt injection works: building an AWS ops agent that can't do damage"
+      },
+      "originalTitle": "Assume the prompt injection works: building an AWS ops agent that can't do damage",
+      "url": "https://dev.to/aws-builders/assume-the-prompt-injection-works-building-an-aws-ops-agent-that-cant-do-damage-2mom",
+      "author": "Drishti Jain",
+      "publishedAt": "2026-12-30T02:47:18Z",
+      "category": "agents",
+      "categoryLabel": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "tags": [
+        "aws",
+        "ai",
+        "security",
+        "discuss"
+      ],
+      "metrics": {
+        "reactions": 9,
+        "comments": 7,
+        "readingTimeMinutes": 11
+      },
+      "summary": {
+        "zh": "文章设定了一个场景：代理读取的CloudWatch日志行里藏着恶意指令。作者以此为前提设计AWS运维代理，强调不依赖注入检测，而是从架构上限制破坏半径。",
+        "en": "The scenario: a CloudWatch log line read by the agent contains hidden malicious instructions. The author designs an AWS ops agent on the premise that injection will succeed, limiting blast radius architecturally rather than relying on detection."
+      },
+      "featured": true,
+      "featuredReason": {
+        "zh": "以“注入必成”为前提的安全设计思路，比检测驱动方案更稳健。",
+        "en": "Designing for assumed injection success is a more robust stance than detection-driven defense."
+      }
+    },
+    {
+      "id": "dt_13",
+      "source": "devto",
+      "title": {
+        "zh": "另一位研究者微调Qwen2.5-Coder-1.5B，修复只需两行token",
+        "en": "Another ML Researcher Fine-Tuned Qwen2.5-Coder-1.5B On MegaBit. The Fix Was Two Token Rows."
+      },
+      "originalTitle": "Another ML Researcher Fine-Tuned Qwen2.5-Coder-1.5B On MegaBit. The Fix Was Two Token Rows.",
+      "url": "https://dev.to/sumama-jameel/another-ml-researcher-fine-tuned-qwen25-coder-15b-on-megabit-the-fix-was-two-token-rows-31eo",
+      "author": "Sumama-Jameel",
+      "publishedAt": "2026-12-29T17:38:10Z",
+      "category": "models",
+      "categoryLabel": {
+        "zh": "模型与研究",
+        "en": "Models & Research"
+      },
+      "tags": [
+        "machinelearning",
+        "ai",
+        "agents",
+        "buildinpublic"
+      ],
+      "metrics": {
+        "reactions": 7,
+        "comments": 2,
+        "readingTimeMinutes": 3
+      },
+      "summary": {
+        "zh": "研究者训练模型后跑测试，结果不是答案差，而是完全没有工具调用输出。问题最终定位到两行token的配置，是一则典型的微调排障案例。",
+        "en": "After training, the researcher's test returned no tool calls at all — not bad answers, none. The root cause traced back to two token rows, making this a classic fine-tuning debugging case."
+      }
+    },
+    {
+      "id": "dt_15",
+      "source": "devto",
+      "title": {
+        "zh": "我的AI在50次测试中零错误，然后我读了它的答案",
+        "en": "My AI made 0 mistakes in 50 tests. Then I read its answers."
+      },
+      "originalTitle": "My AI made 0 mistakes in 50 tests. Then I read its answers.",
+      "url": "https://dev.to/diya730/my-ai-made-0-mistakes-in-50-tests-then-i-read-its-answers-ha1",
+      "author": "Diya",
+      "publishedAt": "2026-12-29T16:10:10Z",
+      "category": "engineering",
+      "categoryLabel": {
+        "zh": "工程实践",
+        "en": "Engineering"
+      },
+      "tags": [
+        "ai",
+        "testing",
+        "llm",
+        "typescript"
+      ],
+      "metrics": {
+        "reactions": 6,
+        "comments": 8,
+        "readingTimeMinutes": 4
+      },
+      "summary": {
+        "zh": "作者正在构建Butterfly——一个把“A字裙、腰围70、臀围96、裙长60”转成结构化数据的聊天助手。测试全绿之后通读答案，揭示了指标通过但输出质量存疑的常见陷阱。",
+        "en": "The author is building Butterfly, a chat assistant that turns 'A-line skirt, waist 70, hips 96, length 60' into structured data. Reading the answers after a perfect test run exposes the common trap of passing metrics with questionable output quality."
+      }
+    },
+    {
+      "id": "dt_8",
+      "source": "devto",
+      "title": {
+        "zh": "我让AI导师少拍马屁，它们连对好活的表扬也砍了",
+        "en": "I Asked AI Tutors to Cut the Flattery. They Cut Praise for Good Work Too"
+      },
+      "originalTitle": "I Asked AI Tutors to Cut the Flattery. They Cut Praise for Good Work Too",
+      "url": "https://dev.to/p0rt/i-asked-ai-tutors-to-cut-the-flattery-they-cut-praise-for-good-work-too-5djl",
+      "author": "Sergei Parfenov",
+      "publishedAt": "2026-12-29T22:05:43Z",
+      "category": "opinion",
+      "categoryLabel": {
+        "zh": "观点与争论",
+        "en": "Opinion & Debate"
+      },
+      "tags": [
+        "ai",
+        "llm",
+        "testing",
+        "discuss"
+      ],
+      "metrics": {
+        "reactions": 11,
+        "comments": 12,
+        "readingTimeMinutes": 13
+      },
+      "summary": {
+        "zh": "作者借用纽约和加州法律中的措辞，指示六个AI导师何时该收敛赞美，随后检查了1560条回复。结果发现模型难以区分谄媚与恰当鼓励，边界控制出现过度矫正。",
+        "en": "Using language from New York and California laws, the author instructed six AI tutors on when to hold back praise, then checked 1,560 replies. Models struggled to distinguish flattery from appropriate encouragement, overcorrecting the boundary."
+      }
+    },
+    {
+      "id": "dt_7",
+      "source": "devto",
+      "title": {
+        "zh": "开发者视角的AI就绪度：工作流、知识与治理的缺口",
+        "en": "A Developer's View of AI Readiness: Workflow, Knowledge and Governance Gaps"
+      },
+      "originalTitle": "A Developer's View of AI Readiness: Workflow, Knowledge and Governance Gaps",
+      "url": "https://dev.to/startupcafe/a-developers-view-of-ai-readiness-workflow-knowledge-and-governance-gaps-1b6m",
+      "author": "Sam Amderson",
+      "publishedAt": "2026-12-30T07:04:35Z",
+      "category": "engineering",
+      "categoryLabel": {
+        "zh": "工程实践",
+        "en": "Engineering"
+      },
+      "tags": [
+        "ai",
+        "python",
+        "devops",
+        "documentation"
+      ],
+      "metrics": {
+        "reactions": 12,
+        "comments": 2,
+        "readingTimeMinutes": 8
+      },
+      "summary": {
+        "zh": "文章指出AI就绪度框架在PPT上看着不错，落到仓库里却会失效。作者提供一个简短的、经过测试的Python脚本，用来发现工作流、知识和治理层面的实际缺口。",
+        "en": "AI readiness frameworks can look fine on a slide yet fail in the repo. The author offers a short, tested Python script to surface real gaps in workflow, knowledge, and governance."
+      }
+    },
+    {
+      "id": "dt_9",
+      "source": "devto",
+      "title": {
+        "zh": "当内容变得过剩，它的价值会怎样",
+        "en": "When Content Becomes Abundant, What Happens to Its Value?"
+      },
+      "originalTitle": "When Content Becomes Abundant, What Happens to Its Value?",
+      "url": "https://dev.to/yonka/when-content-becomes-abundant-what-happens-to-its-value-4b45",
+      "author": "Yonka Ivanova",
+      "publishedAt": "2026-12-29T19:56:14Z",
+      "category": "opinion",
+      "categoryLabel": {
+        "zh": "观点与争论",
+        "en": "Opinion & Debate"
+      },
+      "tags": [
+        "ai",
+        "discuss",
+        "watercooler",
+        "writing"
+      ],
+      "metrics": {
+        "reactions": 9,
+        "comments": 5,
+        "readingTimeMinutes": 2
+      },
+      "summary": {
+        "zh": "一篇关于AI、创作者经济与人类注意力竞争的反思性文章。它追问内容生产近乎零边际成本之后，创作者的价值锚点应该放在哪里。",
+        "en": "A reflective piece on AI, the creator economy, and the increasingly competitive pursuit of human attention. It asks where creators should anchor value once content production approaches zero marginal cost."
+      }
+    },
+    {
+      "id": "lb_16",
+      "source": "lobsters",
+      "title": {
+        "zh": "Grug大脑的AI开发者：一个LLM附录（2025）",
+        "en": "The Grug Brained AI-Developer: An LLM appendix (2025)"
+      },
+      "originalTitle": "The Grug Brained AI-Developer: An LLM appendix (2025)",
+      "url": "https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a",
+      "discussionUrl": "https://lobste.rs/s/uxh33q/grug_brained_ai_developer_llm_appendix",
+      "publishedAt": "2026-12-25T09:10:08.055-06:00",
+      "category": "opinion",
+      "categoryLabel": {
+        "zh": "观点与争论",
+        "en": "Opinion & Debate"
+      },
+      "tags": [
+        "ai",
+        "programming"
+      ],
+      "metrics": {
+        "points": 59,
+        "comments": 39
+      },
+      "summary": {
+        "zh": "借用经典的Grug开发者人设，以幽默而犀利的方式讨论LLM时代的编程实践。在Lobste.rs上获得高分与大量评论，反映出社区对AI辅助开发文化的共鸣与争议。",
+        "en": "Borrowing the classic Grug developer persona, this piece discusses programming practice in the LLM era with humor and bite. Its high score and comment volume on Lobste.rs reflect both resonance and contention around AI-assisted development culture."
+      }
+    },
+    {
+      "id": "lb_21",
+      "source": "lobsters",
+      "title": {
+        "zh": "Niels Provos谈bcrypt、蜜罐、AI代理与对失败方式的想象",
+        "en": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong"
+      },
+      "originalTitle": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "discussionUrl": "https://lobste.rs/s/4tosum/niels_provos_on_bcrypt_honeypots_ai",
+      "publishedAt": "2026-12-29T11:48:51.220-06:00",
+      "category": "opinion",
+      "categoryLabel": {
+        "zh": "观点与争论",
+        "en": "Opinion & Debate"
+      },
+      "tags": [
+        "ai",
+        "security"
+      ],
+      "metrics": {
+        "points": 1,
+        "comments": 0
+      },
+      "summary": {
+        "zh": "bcrypt作者、安全研究者Niels Provos分享对AI代理安全性的看法，强调要主动想象系统会如何出错。尽管互动数不高，但来自资深安全从业者的视角值得关注。",
+        "en": "bcrypt creator and security researcher Niels Provos shares his views on AI agent security, stressing the need to actively imagine how systems go wrong. Low engagement aside, the perspective from a seasoned security practitioner is worth noting."
+      }
+    },
+    {
+      "id": "lb_23",
+      "source": "lobsters",
+      "title": {
+        "zh": "Anthropic在Claude中隐藏的追踪工具",
+        "en": "Anthropic's hidden tracking tool in Claude"
+      },
+      "originalTitle": "Anthropic's hidden tracking tool in Claude",
+      "url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
+      "discussionUrl": "https://lobste.rs/s/qxr6vd/anthropic_s_hidden_tracking_tool_claude",
+      "publishedAt": "2026-12-30T02:09:29.522-06:00",
+      "category": "tools",
+      "categoryLabel": {
+        "zh": "工具与工程",
+        "en": "Tools & Engineering"
+      },
+      "tags": [
+        "ai"
+      ],
+      "metrics": {
+        "points": 0,
+        "comments": 0
+      },
+      "summary": {
+        "zh": "一则关于Claude中隐藏追踪工具的讨论，涉及AI产品隐私与透明度问题。虽然当前互动为零，但议题本身对使用闭源AI工具的开发者具有提示意义。",
+        "en": "A discussion of a hidden tracking tool in Claude, touching on privacy and transparency in AI products. Though currently unengaged, the topic matters to developers relying on closed-source AI tools."
+      }
+    }
+  ]
+}

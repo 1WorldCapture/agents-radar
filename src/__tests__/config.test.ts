@@ -45,11 +45,11 @@ describe("loadConfig", () => {
   it("returns defaults when config file does not exist", () => {
     vi.spyOn(fs, "existsSync").mockReturnValue(false);
     const config = loadConfig("/nonexistent/config.yml");
-    expect(config.cliRepos.length).toBeGreaterThan(0);
-    expect(config.skillsRepo).toBe("anthropics/skills");
-    expect(config.ade.id).toBe("orca");
-    expect(config.adePeers.length).toBe(9);
-    expect(config.infraRepos.length).toBeGreaterThan(0);
+    expect(config.cliRepos.length).toBe(5);
+    expect(config.skillsRepo).toBeUndefined();
+    expect(config.ade).toBeUndefined();
+    expect(config.adePeers).toEqual([]);
+    expect(config.infraRepos.length).toBe(6);
   });
 
   it("loads infra_repos from valid YAML", () => {
@@ -98,11 +98,11 @@ skills_repo: custom/skills
     expect(config.cliRepos[0]!.id).toBe("claude-code");
   });
 
-  it("falls back to defaults for empty skills_repo", () => {
+  it("returns undefined for empty or omitted skills_repo", () => {
     vi.spyOn(fs, "existsSync").mockReturnValue(true);
     vi.spyOn(fs, "readFileSync").mockReturnValue("skills_repo: ''");
     const config = loadConfig("test.yml");
-    expect(config.skillsRepo).toBe("anthropics/skills");
+    expect(config.skillsRepo).toBeUndefined();
   });
 
   it("parses ade from YAML", () => {
@@ -118,10 +118,10 @@ ade:
     expect(config.ade).toEqual({ id: "myade", repo: "org/myade", name: "My ADE", paginated: true });
   });
 
-  it("falls back to default ade when incomplete", () => {
+  it("returns undefined for incomplete or omitted ade", () => {
     vi.spyOn(fs, "existsSync").mockReturnValue(true);
     vi.spyOn(fs, "readFileSync").mockReturnValue("ade:\n  id: partial\n");
     const config = loadConfig("test.yml");
-    expect(config.ade.id).toBe("orca");
+    expect(config.ade).toBeUndefined();
   });
 });

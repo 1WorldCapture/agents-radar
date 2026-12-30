@@ -4,679 +4,1133 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>📡 agents-radar</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="alternate" type="application/rss+xml" title="agents-radar RSS" href="./feed.xml">
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
   <style>
     :root {
-      --bg:         #0B0D14;
-      --bg-side:    #080A10;
-      --bg-hover:   #12151F;
-      --bg-active:  #1A1E2E;
-      --border:     #1E2235;
-      --text:       #C9D1D9;
-      --muted:      #636E82;
-      --dim:        #2E3547;
-      --accent:     #E8A03D;
-      --accent-bg:  rgba(232,160,61,0.10);
-      --code-bg:    #0D1017;
-      --link:       #79B8FF;
+      --bg:         #090B10;
+      --bg-side:    #0D1017;
+      --bg-card:    #111520;
+      --bg-card-2:  #151A28;
+      --bg-hover:   #1A2032;
+      --border:     #1F263B;
+      --border-hi:  #2E3856;
+      --text:       #E6EDF3;
+      --text-2:     #B0BAC9;
+      --muted:      #76839A;
+      --dim:        #47526A;
+      --accent:     #F0A842;
+      --accent-bg:  rgba(240, 168, 66, 0.12);
+      --accent-bd:  rgba(240, 168, 66, 0.35);
+      --link:       #7CC4FF;
+      --green:      #3FB950;
+      --green-bg:   rgba(63, 185, 80, 0.12);
+      --purple:     #B392F0;
+      --purple-bg:  rgba(179, 146, 240, 0.12);
+      --radius:     12px;
+      --radius-sm:  8px;
     }
+
     [data-theme="light"] {
-      --bg:         #FAFBFC;
-      --bg-side:    #F0F2F5;
-      --bg-hover:   #E8ECF1;
-      --bg-active:  #DDE3EA;
-      --border:     #D2D8E0;
-      --text:       #1C1E26;
-      --muted:      #5A6678;
-      --dim:        #B8C2D0;
-      --accent:     #B57200;
-      --accent-bg:  rgba(181,114,0,0.08);
-      --code-bg:    #F0F2F5;
-      --link:       #0451A5;
+      --bg:         #F5F7FA;
+      --bg-side:    #FFFFFF;
+      --bg-card:    #FFFFFF;
+      --bg-card-2:  #F0F3F8;
+      --bg-hover:   #E9EEF5;
+      --border:     #DDE3EC;
+      --border-hi:  #C4CEDD;
+      --text:       #141923;
+      --text-2:     #3B4659;
+      --muted:      #617087;
+      --dim:        #9AA6BA;
+      --accent:     #C07408;
+      --accent-bg:  rgba(192, 116, 8, 0.10);
+      --accent-bd:  rgba(192, 116, 8, 0.30);
+      --link:       #0969DA;
+      --green:      #1A7F37;
+      --green-bg:   rgba(26, 127, 55, 0.10);
+      --purple:     #6639BA;
+      --purple-bg:  rgba(102, 57, 186, 0.10);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; }
     body {
-      font-family: 'Space Mono', 'Courier New', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      overflow: hidden;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* ── Layout ── */
-    #app { display: flex; flex-direction: column; height: 100vh; }
+    .mono { font-family: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    /* ── App Shell ── */
+    #app { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 
     /* ── Header ── */
     #hdr {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 20px; height: 50px;
+      padding: 0 20px; height: 54px;
       background: var(--bg-side); border-bottom: 1px solid var(--border);
-      flex-shrink: 0;
+      flex-shrink: 0; gap: 12px; z-index: 20;
     }
-    .brand { font-size: 14px; font-weight: 700; letter-spacing: -0.03em; display: flex; align-items: center; gap: 10px; }
-    .brand-icon { font-size: 18px; animation: breathe 3s ease-in-out infinite; }
-    @keyframes breathe { 0%,100%{opacity:1} 50%{opacity:0.55} }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700;
+      color: var(--text); text-decoration: none; cursor: pointer;
+    }
     .brand em { color: var(--accent); font-style: normal; }
-    .hdr-right { display: flex; align-items: center; gap: 10px; }
     .signal {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--accent); box-shadow: 0 0 6px var(--accent);
-      animation: blink 2s ease-in-out infinite;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 8px var(--accent);
+      animation: blink 2.2s ease-in-out infinite;
     }
-    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.25} }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    .hdr-right { display: flex; align-items: center; gap: 8px; }
     .hdr-btn {
-      background: none; border: 1px solid var(--border); color: var(--muted);
-      padding: 4px 12px; border-radius: 4px; cursor: pointer;
-      font-family: inherit; font-size: 10px; letter-spacing: 0.06em;
-      text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
-      transition: border-color 0.15s, color 0.15s;
+      background: var(--bg-card); border: 1px solid var(--border); color: var(--text-2);
+      padding: 5px 11px; border-radius: 6px; cursor: pointer;
+      font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
     }
     .hdr-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .hdr-btn.icon-only { padding: 4px 7px; }
-    .hdr-btn svg { display: block; }
+    .hdr-btn.active { background: var(--accent-bg); border-color: var(--accent-bd); color: var(--accent); }
+    .badge-dot {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 16px; height: 16px; padding: 0 4px; border-radius: 99px;
+      background: var(--accent); color: #090B10; font-size: 10px; font-weight: 700;
+    }
 
-    /* ── Body ── */
+    /* ── Body Layout ── */
     #body { display: flex; flex: 1; overflow: hidden; }
 
     /* ── Sidebar ── */
     #sidebar {
-      width: 300px; flex-shrink: 0;
+      width: 280px; flex-shrink: 0;
       background: var(--bg-side); border-right: 1px solid var(--border);
-      overflow-y: auto; padding: 10px 0;
+      display: flex; flex-direction: column; overflow: hidden;
     }
-    #sidebar::-webkit-scrollbar { width: 3px; }
-    #sidebar::-webkit-scrollbar-thumb { background: var(--dim); border-radius: 2px; }
-    .side-label {
-      font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--dim); padding: 4px 16px 10px;
-    }
-    .search-wrap { padding: 0 12px 10px; }
+    .side-top { padding: 12px 14px; border-bottom: 1px solid var(--border); }
     #searchInput {
-      width: 100%; height: 28px; padding: 0 9px;
-      border: 1px solid var(--border); border-radius: 4px;
+      width: 100%; height: 34px; padding: 0 10px;
+      border: 1px solid var(--border); border-radius: 8px;
       background: var(--bg); color: var(--text);
-      font-family: inherit; font-size: 11px;
+      font-size: 13px; font-family: inherit;
     }
-    #searchInput:focus {
-      outline: none; border-color: var(--accent);
-      box-shadow: 0 0 0 2px var(--accent-bg);
-    }
-    #searchStatus {
-      min-height: 14px; margin-top: 4px;
-      font-size: 9px; letter-spacing: 0.04em; color: var(--dim);
-    }
-    /* ── Month group ── */
-    .month-hdr {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 6px 14px; cursor: pointer;
-      font-size: 12px; font-weight: 700; color: var(--dim);
-      letter-spacing: 0.08em; text-transform: uppercase;
-      transition: color 0.15s; user-select: none;
-    }
-    .month-hdr:hover { color: var(--muted); }
-    .month-hdr.lit { color: var(--accent); }
-    .month-body { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
-    .month-group.open .month-body { max-height: 9999px; }
-    .month-group.open > .month-hdr .arr { transform: rotate(90deg); }
+    #searchInput:focus { outline: none; border-color: var(--accent); }
+    #nav { flex: 1; overflow-y: auto; padding: 10px 8px 24px; }
+    #nav::-webkit-scrollbar { width: 4px; }
+    #nav::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 2px; }
 
+    .date-group { margin-bottom: 6px; }
     .date-hdr {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 5px 14px 5px 22px; cursor: pointer;
-      font-size: 13px; font-weight: 700; color: var(--muted);
-      letter-spacing: 0.04em; transition: color 0.15s; user-select: none;
+      padding: 7px 10px; border-radius: 8px; cursor: pointer;
+      font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700;
+      color: var(--muted); transition: background 0.12s, color 0.12s;
+      user-select: none;
     }
-    .date-hdr:hover { color: var(--text); }
+    .date-hdr:hover { background: var(--bg-hover); color: var(--text); }
     .date-hdr.lit { color: var(--accent); }
-    .date-hdr.search-hit {
-      color: var(--accent);
-      background: linear-gradient(90deg, var(--accent-bg), transparent);
-    }
-    .arr { font-size: 8px; transition: transform 0.2s; display: inline-block; }
-    .date-group.open .arr { transform: rotate(90deg); }
-    .rpt-list { max-height: 0; overflow: hidden; transition: max-height 0.25s ease; }
-    .date-group.open .rpt-list { max-height: 600px; }
+    .date-arr { font-size: 9px; transition: transform 0.2s; }
+    .date-group.open .date-arr { transform: rotate(90deg); }
+    .rpt-list { display: none; padding: 4px 0 4px 8px; }
+    .date-group.open .rpt-list { display: block; }
+
     .rpt-btn {
-      display: block; width: 100%; padding: 5px 14px 5px 26px;
-      background: none; border: none; border-left: 2px solid transparent;
-      text-align: left; cursor: pointer; font-family: inherit; font-size: 13px;
-      color: var(--muted); transition: color 0.1s, background 0.1s, border-color 0.1s;
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; padding: 7px 10px; margin-bottom: 2px;
+      background: none; border: none; border-radius: 8px;
+      color: var(--text-2); font-size: 13px; font-family: inherit; text-align: left;
+      cursor: pointer; transition: background 0.12s, color 0.12s;
     }
     .rpt-btn:hover { background: var(--bg-hover); color: var(--text); }
-    .rpt-btn.active { color: var(--accent); border-left-color: var(--accent); background: var(--accent-bg); }
-    .rpt-row { display: flex; align-items: center; padding: 5px 14px 5px 26px; }
-    .rpt-label { flex: 1; font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .lang-btns { display: flex; gap: 3px; flex-shrink: 0; }
-    .lang-btn {
-      background: none; border: 1px solid var(--dim); color: var(--dim);
-      padding: 2px 7px; border-radius: 3px; cursor: pointer;
-      font-family: inherit; font-size: 11px; letter-spacing: 0.06em;
-      transition: border-color 0.1s, color 0.1s;
+    .rpt-btn.active {
+      background: var(--accent-bg); color: var(--accent); font-weight: 600;
     }
-    .lang-btn:hover { border-color: var(--muted); color: var(--muted); }
-    .lang-btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-bg); }
+    .rpt-btn-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .rpt-btn-left span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    /* ── Content ── */
-    #cwrap { flex: 1; overflow-y: auto; }
-    #cwrap::-webkit-scrollbar { width: 5px; }
-    #cwrap::-webkit-scrollbar-thumb { background: var(--dim); border-radius: 3px; }
-    #content { max-width: 820px; margin: 0 auto; padding: 36px 48px 72px; }
+    /* ── Main Content ── */
+    #main { flex: 1; overflow-y: auto; padding: 28px 32px 72px; }
+    #main::-webkit-scrollbar { width: 6px; }
+    #main::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 3px; }
+    #container { max-width: 960px; margin: 0 auto; }
 
-    .msg {
-      display: flex; flex-direction: column; align-items: center;
-      justify-content: center; gap: 12px;
-      height: 240px; color: var(--muted); font-size: 11px; letter-spacing: 0.05em;
+    /* ── Hero & Callouts ── */
+    .page-head { margin-bottom: 24px; }
+    .page-meta {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted);
+      margin-bottom: 8px;
     }
-    .msg-icon { font-size: 36px; opacity: 0.35; }
-
-    @keyframes fadein { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:none} }
-    .fade { animation: fadein 0.3s ease; }
-
-    /* ── Markdown ── */
-    .md {
-      font-family: 'Source Serif 4', Georgia, 'PingFang SC', 'Microsoft YaHei', serif;
-      font-size: 16px; line-height: 1.8; color: var(--text);
+    .page-title { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+    .tldr-box {
+      margin-top: 14px; padding: 16px 18px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-left: 3px solid var(--accent); border-radius: var(--radius);
+      color: var(--text); font-size: 15px; line-height: 1.7;
     }
-    .md h1 { font-size: 22px; font-weight: 600; margin-bottom: 20px; line-height: 1.3; letter-spacing: -0.02em; }
-    .md h2 { font-size: 17px; font-weight: 600; margin: 30px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
-    .md h3 { font-size: 15px; font-weight: 600; margin: 20px 0 8px; }
-    .md h4 { font-size: 13px; font-weight: 700; margin: 16px 0 6px; color: var(--muted); font-family: 'Space Mono', monospace; letter-spacing: 0.03em; }
-    .md p { margin-bottom: 12px; }
-    .md a { color: var(--link); text-decoration: none; }
-    .md a:hover { text-decoration: underline; }
-    .md strong { font-weight: 600; }
-    .md hr { border: none; border-top: 1px solid var(--border); margin: 22px 0; }
-    .md ul, .md ol { padding-left: 22px; margin-bottom: 12px; }
-    .md li { margin-bottom: 4px; }
-    .md li > ul, .md li > ol { margin-top: 4px; margin-bottom: 0; }
-    .md blockquote { border-left: 3px solid var(--accent); padding: 6px 16px; margin: 12px 0; color: var(--muted); font-style: italic; }
-    .md code {
-      font-family: 'Space Mono', monospace; font-size: 12.5px;
-      background: var(--code-bg); border: 1px solid var(--border);
-      padding: 1px 6px; border-radius: 3px;
+    .highlights-strip {
+      margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px;
     }
-    .md pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 16px; overflow-x: auto; margin: 14px 0; }
-    .md pre code { background: none; border: none; padding: 0; font-size: 12px; }
-    .md table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px; font-family: 'Space Mono', monospace; }
-    .md th { background: var(--code-bg); border: 1px solid var(--border); padding: 7px 12px; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-    .md td { border: 1px solid var(--border); padding: 7px 12px; vertical-align: top; }
-    .md tr:nth-child(even) td { background: var(--bg-hover); }
-    .md details { border: 1px solid var(--border); border-radius: 6px; margin: 10px 0; overflow: hidden; }
-    .md summary {
-      cursor: pointer; padding: 8px 14px;
-      font-family: 'Space Mono', monospace; font-size: 12px; color: var(--muted);
-      background: var(--code-bg); user-select: none; list-style: none;
-      display: flex; align-items: center; gap: 8px; transition: color 0.15s;
+    .hl-chip {
+      background: var(--bg-card-2); border: 1px solid var(--border);
+      color: var(--text-2); padding: 6px 11px; border-radius: 8px;
+      font-size: 12.5px; line-height: 1.4;
     }
-    .md summary::-webkit-details-marker { display: none; }
-    .md summary::before { content: '▶'; font-size: 8px; flex-shrink: 0; }
-    .md details[open] summary::before { content: '▼'; }
-    .md summary:hover { color: var(--text); }
-    .md details > *:not(summary) { padding: 12px 14px; }
 
-    /* ── Mobile ── */
-    #mob-toggle { display: none; }
-    @media (max-width: 680px) {
-      #hdr { padding: 0 12px; }
-      .hdr-right { gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-      .hdr-btn { padding: 4px 8px; }
-      .hdr-join { display: none; }
-      .hdr-icon { display: none; }
-      #rssLink { display: none; }
-      body { overflow: auto; }
-      #app { height: auto; min-height: 100vh; }
+    /* ── Overview Grid ── */
+    .overview-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px; margin-top: 18px;
+    }
+    .ov-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; cursor: pointer;
+      display: flex; flex-direction: column; gap: 10px;
+      transition: border-color 0.15s, transform 0.15s, background 0.15s;
+    }
+    .ov-card:hover { border-color: var(--accent-bd); transform: translateY(-1px); background: var(--bg-card-2); }
+    .ov-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ov-card-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .count-pill {
+      font-family: 'Space Mono', monospace; font-size: 11px;
+      padding: 2px 8px; border-radius: 99px;
+      background: var(--bg-card-2); border: 1px solid var(--border); color: var(--muted);
+    }
+    .ov-card-tldr { font-size: 13.5px; color: var(--text-2); line-height: 1.55; }
+    .ov-bullets { list-style: none; display: flex; flex-direction: column; gap: 5px; margin-top: 2px; }
+    .ov-bullets li {
+      font-size: 12.5px; color: var(--muted); padding-left: 14px; position: relative;
+      line-height: 1.45;
+    }
+    .ov-bullets li::before { content: "•"; color: var(--accent); position: absolute; left: 2px; }
+
+    /* ── Tabs & Filter Pills ── */
+    .tabs-bar {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin: 20px 0 18px; padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-pill {
+      background: var(--bg-card); border: 1px solid var(--border); color: var(--text-2);
+      padding: 7px 13px; border-radius: 99px; cursor: pointer;
+      font-size: 13px; font-weight: 500; font-family: inherit;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.15s;
+    }
+    .tab-pill:hover { border-color: var(--border-hi); color: var(--text); }
+    .tab-pill.active {
+      background: var(--accent-bg); border-color: var(--accent); color: var(--accent); font-weight: 600;
+    }
+    .pill-mini {
+      font-family: 'Space Mono', monospace; font-size: 10px;
+      opacity: 0.85;
+    }
+
+    /* ── Cards & Sections ── */
+    .sec-title {
+      font-size: 15px; font-weight: 700; margin: 24px 0 12px;
+      display: flex; align-items: center; gap: 8px; color: var(--text);
+    }
+    .card-grid { display: flex; flex-direction: column; gap: 12px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px 18px;
+      transition: border-color 0.15s;
+    }
+    .card:hover { border-color: var(--border-hi); }
+    .card.featured { border-color: var(--accent-bd); background: linear-gradient(180deg, var(--accent-bg), var(--bg-card) 48%); }
+
+    .card-top {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      margin-bottom: 8px;
+    }
+    .card-title-link {
+      font-size: 16px; font-weight: 600; color: var(--text); text-decoration: none;
+      line-height: 1.4;
+    }
+    .card-title-link:hover { color: var(--link); text-decoration: underline; }
+    .card-sub {
+      font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted);
+      margin-top: 3px; word-break: break-all;
+    }
+    .card-summary { font-size: 14px; color: var(--text-2); line-height: 1.65; margin: 8px 0 10px; }
+    .featured-reason {
+      font-size: 12.5px; color: var(--accent); background: var(--accent-bg);
+      padding: 6px 10px; border-radius: 6px; margin-bottom: 10px;
+    }
+
+    .card-foot {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .badge {
+      font-family: 'Space Mono', monospace; font-size: 11px;
+      padding: 2px 8px; border-radius: 6px;
+      background: var(--bg-card-2); border: 1px solid var(--border); color: var(--muted);
+    }
+    .badge.accent { background: var(--accent-bg); border-color: var(--accent-bd); color: var(--accent); }
+    .badge.green { background: var(--green-bg); border-color: transparent; color: var(--green); }
+    .badge.purple { background: var(--purple-bg); border-color: transparent; color: var(--purple); }
+
+    .card-actions { display: flex; align-items: center; gap: 8px; }
+    .action-link, .bookmark-btn {
+      font-family: 'Space Mono', monospace; font-size: 11px;
+      padding: 4px 9px; border-radius: 6px;
+      background: var(--bg-card-2); border: 1px solid var(--border);
+      color: var(--text-2); text-decoration: none; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .action-link:hover, .bookmark-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .bookmark-btn.saved { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
+
+    /* ── Repo Stats & Activity Lists ── */
+    .stats-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 18px; }
+    .stat-box {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 10px 14px; min-width: 110px;
+    }
+    .stat-val { font-family: 'Space Mono', monospace; font-size: 18px; font-weight: 700; color: var(--text); }
+    .stat-lbl { font-size: 11.5px; color: var(--muted); }
+
+    .activity-item {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      padding: 10px 12px; border-bottom: 1px solid var(--border);
+    }
+    .activity-item:last-child { border-bottom: none; }
+    .activity-title { font-size: 13.5px; color: var(--text); text-decoration: none; font-weight: 500; }
+    .activity-title:hover { color: var(--link); text-decoration: underline; }
+    .activity-meta { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .insights-box {
+      margin: 18px 0; padding: 16px 18px;
+      background: var(--bg-card-2); border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .insights-box h3 { font-size: 14px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+    .insights-box p { font-size: 14px; color: var(--text-2); line-height: 1.65; }
+
+    .empty-state {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 64px 20px; color: var(--muted); gap: 10px;
+    }
+    .empty-icon { font-size: 38px; opacity: 0.5; }
+
+    /* ── Mobile Responsive ── */
+    #mob-bar { display: none; }
+    @media (max-width: 760px) {
+      #app { height: auto; min-height: 100vh; overflow: visible; }
+      #hdr { position: sticky; top: 0; padding: 0 12px; }
       #body { flex-direction: column; overflow: visible; }
-      #cwrap { overflow: visible; }
       #sidebar {
         width: 100%; border-right: none; border-bottom: 1px solid var(--border);
-        max-height: 48px; overflow: hidden; padding: 0;
-        transition: max-height 0.3s ease;
+        max-height: 46px; transition: max-height 0.25s ease;
       }
-      #sidebar.open { max-height: 60vh; overflow-y: auto; padding: 0 0 8px; }
-      #mob-toggle {
-        display: flex; align-items: center; gap: 8px;
-        height: 48px; padding: 0 16px; cursor: pointer;
-        font-size: 11px; color: var(--muted); border-bottom: 1px solid transparent;
-        transition: color 0.15s;
+      #sidebar.open { max-height: 65vh; }
+      #mob-bar {
+        display: flex; align-items: center; justify-content: space-between;
+        height: 46px; padding: 0 14px; cursor: pointer;
+        font-family: 'Space Mono', monospace; font-size: 12px; color: var(--text-2);
+        flex-shrink: 0;
       }
-      #mob-toggle:hover { color: var(--text); }
-      #sidebar.open #mob-toggle { border-bottom-color: var(--border); }
-      .side-label { margin-top: 8px; }
-      #content { padding: 20px 16px 48px; }
-      .md { font-size: 15px; }
+      .side-top, #nav { display: none; }
+      #sidebar.open .side-top { display: block; }
+      #sidebar.open #nav { display: block; overflow-y: auto; }
+      #main { overflow: visible; padding: 18px 14px 56px; }
+      .page-title { font-size: 21px; }
+      .overview-grid { grid-template-columns: 1fr; }
+      .hide-mob { display: none; }
     }
   </style>
 </head>
 <body>
 <div id="app">
-  <div id="hdr">
-    <div class="brand">
-      <span class="brand-icon">📡</span>
-      <span>agents-<em>radar</em></span>
+  <header id="hdr">
+    <div class="brand" id="brandBtn">
+      <span>📡</span>
+      <span>agents<em>-radar</em></span>
+      <span class="signal"></span>
     </div>
     <div class="hdr-right">
-      <div class="signal"></div>
-      <a class="hdr-btn icon-only" href="https://github.com/duanyytop/agents-radar" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
-        </svg>
-      </a>
-      <a class="hdr-btn" href="https://t.me/agents_radar" target="_blank" rel="noopener noreferrer" title="Join Telegram"><span class="hdr-icon">✈</span><span class="hdr-join">Join</span>Telegram</a>
-      <a class="hdr-btn" href="https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=478g7865-04a8-4fab-a7f8-23af85ba927b" target="_blank" rel="noopener noreferrer" title="Join Feishu Group"><span class="hdr-icon">◈</span><span class="hdr-join">Join</span>Feishu<span class="hdr-join">Group</span></a>
-      <a id="rssLink" class="hdr-btn" href="./feed.xml" title="RSS Feed"><span class="hdr-icon">⊕</span>RSS</a>
-      <button id="themeBtn" class="hdr-btn"><span class="hdr-icon">◐</span><span class="hdr-label">LIGHT</span></button>
+      <button class="hdr-btn" id="bookmarksBtn" title="Saved items">
+        <span>★</span>
+        <span class="hide-mob" id="bmLabel">收藏</span>
+        <span class="badge-dot" id="bmCount" style="display:none">0</span>
+      </button>
+      <button class="hdr-btn" id="langBtn">中 / EN</button>
+      <button class="hdr-btn" id="themeBtn">LIGHT</button>
+      <a class="hdr-btn hide-mob" href="./feed.xml" target="_blank" rel="noopener">RSS</a>
     </div>
-  </div>
+  </header>
 
   <div id="body">
-    <div id="sidebar">
-      <div id="mob-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">
-        ☰ &nbsp;选择报告
+    <aside id="sidebar">
+      <div id="mob-bar">
+        <span id="mobCurrent">📅 选择日期 / 频道</span>
+        <span>▾</span>
       </div>
-      <div class="side-label">REPORTS</div>
-      <div class="search-wrap">
-        <input id="searchInput" type="search" placeholder="搜索全文，如 Claude">
-        <div id="searchStatus"></div>
+      <div class="side-top">
+        <input id="searchInput" type="search" placeholder="筛选当前页面内容…" autocomplete="off">
       </div>
-      <div id="nav"></div>
-    </div>
+      <nav id="nav"></nav>
+    </aside>
 
-    <div id="cwrap">
-      <div id="content">
-        <div class="msg"><div class="msg-icon">📡</div><div>正在加载…</div></div>
+    <main id="main">
+      <div id="container">
+        <div class="empty-state">
+          <div class="empty-icon">📡</div>
+          <div>正在加载数据…</div>
+        </div>
       </div>
-    </div>
+    </main>
   </div>
 </div>
 
 <script>
-marked.use({ breaks: true, gfm: true });
+(function () {
+  // ── Labels & i18n ──
+  const REPORT_META = {
+    overview:       { icon: '🧭', zh: '今日速览',         en: 'Daily Overview' },
+    'ai-cli':       { icon: '⌨️', zh: 'AI CLI 工具',      en: 'AI CLI Tools' },
+    'ai-infra':     { icon: '⚡', zh: 'AI 基础设施',      en: 'AI Infrastructure' },
+    'ai-trending':  { icon: '🔥', zh: 'GitHub 开源趋势',  en: 'GitHub Trending' },
+    'ai-hn':        { icon: '📰', zh: 'Hacker News',      en: 'Hacker News' },
+    'ai-ph':        { icon: '🚀', zh: 'Product Hunt',     en: 'Product Hunt' },
+    'ai-arxiv':     { icon: '📚', zh: 'ArXiv 论文',       en: 'ArXiv Papers' },
+    'ai-hf':        { icon: '🤗', zh: 'Hugging Face',     en: 'Hugging Face' },
+    'ai-community': { icon: '💬', zh: '技术社区',         en: 'Tech Community' },
+    'ai-web':       { icon: '🌐', zh: '大厂官方动态',     en: 'Official Blogs' },
+  };
 
-// Allow <details> and <summary> which DOMPurify strips by default
-DOMPurify.addHook('uponSanitizeElement', (node, data) => {
-  if (data.tagName === 'details' || data.tagName === 'summary') {
-    data.allowedTags[data.tagName] = true;
+  const UI = {
+    zh: {
+      searchPlaceholder: '搜索当前报告条目…',
+      bookmarks: '收藏',
+      emptyManifest: '暂无日报数据，等待首次运行生成 JSON。',
+      loadError: '加载数据失败',
+      comparison: '横向对比',
+      overview: '生态态势',
+      sharedThemes: '共同演进方向',
+      differentiation: '差异化对比',
+      trendSignals: '趋势信号',
+      conclusion: '核心结论',
+      releases: '版本发布',
+      hotIssues: '热点 Issues',
+      keyPrs: '关键 PRs',
+      discussions: '社区讨论',
+      all: '全部',
+      featured: '精选深读',
+      openSource: '来源',
+      items: '条',
+      repos: '个项目',
+      discuss: '讨论',
+      pdf: 'PDF',
+      save: '收藏',
+      saved: '已收藏',
+      bookmarksTitle: '我的收藏',
+      bookmarksEmpty: '还没有收藏任何条目，在浏览报告时点击「收藏」即可保存到本地。',
+      clearAll: '清空收藏',
+      noMatch: '没有匹配筛选条件的条目。',
+      noActivity: '过去 24 小时无公开活跃动态。',
+    },
+    en: {
+      searchPlaceholder: 'Filter items in current view…',
+      bookmarks: 'Saved',
+      emptyManifest: 'No digest data yet. Run the pipeline to generate JSON reports.',
+      loadError: 'Failed to load data',
+      comparison: 'Comparison',
+      overview: 'Ecosystem Overview',
+      sharedThemes: 'Shared Themes',
+      differentiation: 'Differentiation',
+      trendSignals: 'Trend Signals',
+      conclusion: 'Conclusion',
+      releases: 'Releases',
+      hotIssues: 'Hot Issues',
+      keyPrs: 'Key PRs',
+      discussions: 'Discussions',
+      all: 'All',
+      featured: 'Featured Picks',
+      openSource: 'Source',
+      items: 'items',
+      repos: 'repos',
+      discuss: 'Discuss',
+      pdf: 'PDF',
+      save: 'Save',
+      saved: 'Saved',
+      bookmarksTitle: 'Saved Items',
+      bookmarksEmpty: 'No saved items yet. Click "Save" on any card while reading.',
+      clearAll: 'Clear all',
+      noMatch: 'No items match the current filter.',
+      noActivity: 'No public activity in the last 24 hours.',
+    },
+  };
+
+  // ── State ──
+  let lang = localStorage.getItem('ar-lang') || 'zh';
+  let theme = localStorage.getItem('ar-theme') || 'dark';
+  let manifest = null;
+  let currentRoute = null; // { date, report } or { mode: 'bookmarks' }
+  let currentPayload = null;
+  let activeRepoTab = 'comparison';
+  let activeCategory = 'all';
+  let onlyFeatured = false;
+  let searchQuery = '';
+  const cache = new Map();
+
+  let bookmarks = [];
+  try {
+    bookmarks = JSON.parse(localStorage.getItem('ar-bookmarks') || '[]');
+    if (!Array.isArray(bookmarks)) bookmarks = [];
+  } catch { bookmarks = []; }
+
+  const $ = (id) => document.getElementById(id);
+  const t = (b) => {
+    if (!b) return '';
+    if (typeof b === 'string') return b;
+    return b[lang] || b.zh || b.en || '';
+  };
+  const ui = (k) => UI[lang][k] || k;
+  const esc = (s) =>
+    String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  // ── Theme & Lang Controls ──
+  function applyTheme(next) {
+    theme = next;
+    document.documentElement.dataset.theme = theme;
+    $('themeBtn').textContent = theme === 'dark' ? 'LIGHT' : 'DARK';
+    localStorage.setItem('ar-theme', theme);
   }
-});
-
-function renderMarkdown(raw) {
-  const html = marked.parse(raw);
-  return DOMPurify.sanitize(html, {
-    ADD_TAGS: ['details', 'summary'],
-    ADD_ATTR: ['open'],
-  });
-}
-
-const LABELS = {
-  'ai-cli':          'AI CLI 工具',
-  'ai-cli-en':       'AI CLI Tools',
-  'ai-agents':       'ADE 生态',
-  'ai-agents-en':    'ADE Ecosystem',
-  'ai-infra':        'AI 基础设施',
-  'ai-infra-en':     'AI Infrastructure',
-  'ai-web':          'OpenAI & Anthropic 官网动态',
-  'ai-web-en':       'OpenAI & Anthropic Updates',
-  'ai-trending':     'GitHub AI 趋势',
-  'ai-trending-en':  'GitHub AI Trends',
-  'ai-hn':           'HN 社区动态',
-  'ai-hn-en':        'HN Community Digest',
-  'ai-ph':           'Product Hunt AI',
-  'ai-ph-en':        'Product Hunt AI',
-  'ai-arxiv':        'ArXiv AI 研究',
-  'ai-arxiv-en':     'ArXiv AI Research',
-  'ai-hf':           'HF 热门模型',
-  'ai-hf-en':        'HF Trending Models',
-  'ai-community':    '技术社区 AI',
-  'ai-community-en': 'Tech Community AI',
-};
-
-// ── Theme ──
-const htmlEl = document.documentElement;
-const themeBtn = document.getElementById('themeBtn');
-let theme = localStorage.getItem('ar-theme') || 'dark';
-
-const themeIcon = themeBtn.querySelector('.hdr-icon');
-const themeLabel = themeBtn.querySelector('.hdr-label');
-
-function applyTheme(t) {
-  theme = t;
-  htmlEl.dataset.theme = t;
-  themeIcon.textContent = t === 'dark' ? '◐' : '●';
-  themeLabel.textContent = t === 'dark' ? 'LIGHT' : 'DARK';
-  localStorage.setItem('ar-theme', t);
-}
-applyTheme(theme);
-themeBtn.onclick = () => applyTheme(theme === 'dark' ? 'light' : 'dark');
-
-// ── Routing ──
-function getHash() {
-  const [date, report] = location.hash.slice(1).split('/');
-  return /^\d{4}-\d{2}-\d{2}$/.test(date) && report ? { date, report } : null;
-}
-
-// ── State ──
-let currentKey = null;
-let searchIndex = null;
-let searchReady = false;
-let searchQuery = '';
-let searchDebounce = null;
-
-const searchInput = document.getElementById('searchInput');
-const searchStatus = document.getElementById('searchStatus');
-
-function setSearchStatus(text) {
-  searchStatus.textContent = text || '';
-}
-
-function applyDateSearch(query) {
-  const needle = query.trim().toLowerCase();
-  let hits = 0;
-
-  document.querySelectorAll('.date-group').forEach((grp) => {
-    const hdr = grp.querySelector('.date-hdr');
-    if (!hdr) return;
-
-    if (!needle || !searchIndex) {
-      hdr.classList.remove('search-hit');
-      return;
+  function applyLang(next) {
+    lang = next;
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    $('langBtn').textContent = lang === 'zh' ? '中文' : 'EN';
+    $('bmLabel').textContent = ui('bookmarks');
+    $('searchInput').placeholder = ui('searchPlaceholder');
+    localStorage.setItem('ar-lang', lang);
+    if (manifest) renderNav();
+    renderCurrent();
+  }
+  function updateBookmarkBadge() {
+    const el = $('bmCount');
+    el.textContent = String(bookmarks.length);
+    el.style.display = bookmarks.length > 0 ? 'inline-flex' : 'none';
+  }
+  function saveBookmarks() {
+    localStorage.setItem('ar-bookmarks', JSON.stringify(bookmarks));
+    updateBookmarkBadge();
+  }
+  function isBookmarked(url) {
+    return bookmarks.some((b) => b.url === url);
+  }
+  function toggleBookmark(entry) {
+    const idx = bookmarks.findIndex((b) => b.url === entry.url);
+    if (idx >= 0) {
+      bookmarks.splice(idx, 1);
+    } else {
+      bookmarks.unshift({ ...entry, savedAt: new Date().toISOString() });
     }
-
-    const text = searchIndex.get(grp.dataset.date) || '';
-    const matched = text.includes(needle);
-    hdr.classList.toggle('search-hit', matched);
-    if (matched) hits += 1;
-  });
-
-  if (!needle) {
-    setSearchStatus('');
-  } else if (!searchReady) {
-    setSearchStatus('正在建立索引…');
-  } else {
-    setSearchStatus(`匹配 ${hits} 天`);
+    saveBookmarks();
+    renderCurrent();
   }
-}
 
-async function buildSearchIndex(dates) {
-  const index = new Map();
-  dates.forEach(({ date }) => index.set(date, ''));
-
-  // Flatten into a single task list and drain with a small worker pool so we
-  // never flood the browser's connection pool (a fetch storm here was starving
-  // the primary content fetch and causing "Failed to fetch" on initial load).
-  const tasks = [];
-  dates.forEach(({ date, reports }) => {
-    reports.forEach((report) => tasks.push({ date, report }));
-  });
-
-  const chunks = new Map(dates.map(({ date }) => [date, []]));
-  let cursor = 0;
-  const worker = async () => {
-    while (cursor < tasks.length) {
-      const { date, report } = tasks[cursor++];
-      try {
-        const res = await fetch(`./digests/${date}/${report}.md`);
-        if (res.ok) chunks.get(date).push(await res.text());
-      } catch {
-        /* ignore — missing report just won't be searchable */
-      }
+  applyTheme(theme);
+  updateBookmarkBadge();
+  $('themeBtn').onclick = () => applyTheme(theme === 'dark' ? 'light' : 'dark');
+  $('langBtn').onclick = () => applyLang(lang === 'zh' ? 'en' : 'zh');
+  $('brandBtn').onclick = () => {
+    if (manifest?.dates?.length) {
+      const first = manifest.dates[0];
+      navigate(first.date, first.hasOverview ? 'overview' : first.reports[0]);
     }
   };
-  const POOL = 6;
-  await Promise.all(Array.from({ length: POOL }, worker));
+  $('bookmarksBtn').onclick = () => {
+    currentRoute = { mode: 'bookmarks' };
+    history.pushState(null, '', '#bookmarks');
+    $('bookmarksBtn').classList.add('active');
+    renderNav();
+    renderCurrent();
+  };
+  $('mob-bar').onclick = () => $('sidebar').classList.toggle('open');
+  $('searchInput').oninput = (e) => {
+    searchQuery = e.target.value.trim().toLowerCase();
+    renderCurrent();
+  };
 
-  chunks.forEach((arr, date) => index.set(date, arr.join('\n').toLowerCase()));
-  return index;
-}
-
-function initSearch(dates) {
-  searchReady = false;
-  setSearchStatus('索引准备中…');
-
-  buildSearchIndex(dates).then((index) => {
-    searchIndex = index;
-    searchReady = true;
-    applyDateSearch(searchQuery);
-    if (!searchQuery.trim()) setSearchStatus('');
-  });
-}
-
-searchInput.addEventListener('input', () => {
-  searchQuery = searchInput.value;
-  clearTimeout(searchDebounce);
-  searchDebounce = setTimeout(() => applyDateSearch(searchQuery), 120);
-});
-
-function setContent(html) {
-  document.getElementById('content').innerHTML = html;
-}
-
-async function loadReport(date, report, push = true) {
-  const key = `${date}/${report}`;
-  if (key === currentKey) return;
-  currentKey = key;
-
-  // Retry of the same report (e.g. after a failed load) already has this
-  // hash in session history — pushing again would need a second back-press.
-  if (push && location.hash !== `#${key}`) history.pushState(null, '', `#${key}`);
-
-  // Sync sidebar
-  document.querySelectorAll('.rpt-btn').forEach(b => b.classList.toggle('active', b.dataset.key === key));
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.key === key));
-  document.querySelectorAll('.date-hdr').forEach(h => {
-    const grp = h.closest('.date-group');
-    const hasActive = grp.querySelector('.rpt-btn.active') || grp.querySelector('.lang-btn.active');
-    h.classList.toggle('lit', !!hasActive);
-  });
-  document.querySelectorAll('.month-hdr').forEach(h => {
-    const mGrp = h.closest('.month-group');
-    const hasActive = mGrp.querySelector('.lang-btn.active') || mGrp.querySelector('.rpt-btn.active');
-    h.classList.toggle('lit', !!hasActive);
-  });
-  document.querySelectorAll('.date-group').forEach(g => {
-    if (g.dataset.date === date) {
-      g.classList.add('open');
-      // Also open parent month group
-      const monthGrp = g.closest('.month-group');
-      if (monthGrp) monthGrp.classList.add('open');
-    }
-  });
-
-  // Close mobile sidebar and reset its inner scroll — a retained scrollTop
-  // pushes the toggle row out of the collapsed 48px strip, making the bar
-  // look like it vanished (and it can't be clicked to reopen). Only reset
-  // when an expanded mobile sidebar is actually being collapsed, so the
-  // scroll position of the desktop 300px list is preserved.
-  const sidebar = document.getElementById('sidebar');
-  const wasOpen = sidebar.classList.contains('open');
-  sidebar.classList.remove('open');
-  if (wasOpen) sidebar.scrollTop = 0;
-
-  const cwrap = document.getElementById('cwrap');
-  setContent('<div class="msg"><div class="msg-icon">⏳</div><div>Loading…</div></div>');
-  cwrap.scrollTop = 0;
-
-  try {
-    let res;
-    // Retry transient failures: network errors and statuses that may recover
-    // on their own (5xx, 429). A 4xx like 404 means the report is really
-    // missing (manifest/digests drift) — fail immediately instead of
-    // stalling the error behind three retries and backoff.
-    for (let attempt = 0; ; attempt++) {
-      try {
-        res = await fetch(`./digests/${date}/${report}.md`);
-        if (res.ok || (res.status < 500 && res.status !== 429) || attempt >= 2) break;
-      } catch (netErr) {
-        if (attempt >= 2) throw netErr;
-      }
-      await new Promise((r) => setTimeout(r, 300 * (attempt + 1)));
-    }
+  // ── Data Fetching ──
+  async function fetchJson(url) {
+    if (cache.has(url)) return cache.get(url);
+    const res = await fetch(url);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const raw = await res.text();
-    // Drop the response if the user has navigated to another report while
-    // this fetch was in flight, so a slow stale reply can't overwrite it.
-    if (currentKey !== key) return;
-    const safe = renderMarkdown(raw);
-    setContent(`<div class="md fade">${safe}</div>`);
-  } catch (e) {
-    // The user has already switched to another report — don't overwrite its
-    // content with this stale request's error.
-    if (currentKey !== key) return;
-    // Reset the guard so clicking the same report again retries; otherwise
-    // the early-return above turns every further click into a silent no-op
-    // and the only way out is loading a different report first.
-    currentKey = null;
-    setContent(`<div class="msg"><div class="msg-icon">⚠️</div><div>加载失败：${e.message}</div></div>`);
+    const data = await res.json();
+    cache.set(url, data);
+    return data;
   }
-}
 
-function buildDateGroup(date, reports, isFirst) {
-  const grp = document.createElement('div');
-  grp.className = 'date-group' + (isFirst ? ' open' : '');
-  grp.dataset.date = date;
-
-  const hdr = document.createElement('div');
-  hdr.className = 'date-hdr';
-  // Show only the day part (DD) since month is already in the parent header
-  const dayLabel = date.slice(8); // "03" from "2026-04-03"
-  const dateText = document.createTextNode(dayLabel + '\u00a0');
-  const arrSpan = document.createElement('span');
-  arrSpan.className = 'arr';
-  arrSpan.textContent = '▶';
-  hdr.appendChild(dateText);
-  hdr.appendChild(arrSpan);
-  hdr.onclick = () => grp.classList.toggle('open');
-
-  const list = document.createElement('div');
-  list.className = 'rpt-list';
-
-  const baseReports = reports.filter(r => !r.endsWith('-en'));
-  baseReports.forEach(r => {
-    const enKey = r + '-en';
-    const hasEn = reports.includes(enKey);
-
-    if (hasEn) {
-      const row = document.createElement('div');
-      row.className = 'rpt-row';
-
-      const label = document.createElement('span');
-      label.className = 'rpt-label';
-      const baseLabel = LABELS[r] || r;
-      label.textContent = baseLabel;
-      label.title = baseLabel;
-
-      const btns = document.createElement('div');
-      btns.className = 'lang-btns';
-
-      const zhBtn = document.createElement('button');
-      zhBtn.className = 'lang-btn';
-      zhBtn.dataset.key = `${date}/${r}`;
-      zhBtn.textContent = 'ZH';
-      zhBtn.onclick = () => loadReport(date, r);
-
-      const enBtn = document.createElement('button');
-      enBtn.className = 'lang-btn';
-      enBtn.dataset.key = `${date}/${enKey}`;
-      enBtn.textContent = 'EN';
-      enBtn.onclick = () => loadReport(date, enKey);
-
-      btns.append(zhBtn, enBtn);
-      row.append(label, btns);
-      list.appendChild(row);
-    } else {
-      const btn = document.createElement('button');
-      btn.className = 'rpt-btn';
-      btn.dataset.key = `${date}/${r}`;
-      btn.textContent = LABELS[r] || r;
-      btn.onclick = () => loadReport(date, r);
-      list.appendChild(btn);
+  // ── Routing ──
+  function parseHash() {
+    const raw = location.hash.slice(1);
+    if (raw === 'bookmarks') return { mode: 'bookmarks' };
+    const [date, report] = raw.split('/');
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date) && report) {
+      return { date, report: report.replace(/-en$/, '') };
     }
-  });
+    return null;
+  }
 
-  grp.append(hdr, list);
-  return grp;
-}
+  async function navigate(date, report, push = true) {
+    currentRoute = { date, report };
+    activeRepoTab = 'comparison';
+    activeCategory = 'all';
+    onlyFeatured = false;
+    $('bookmarksBtn').classList.remove('active');
+    $('sidebar').classList.remove('open');
 
-function buildNav(dates) {
-  const nav = document.getElementById('nav');
+    if (push) history.pushState(null, '', `#${date}/${report}`);
+    renderNav();
 
-  // Group dates by month (YYYY-MM)
-  const months = new Map();
-  dates.forEach((entry) => {
-    const month = entry.date.slice(0, 7); // "2026-04"
-    if (!months.has(month)) months.set(month, []);
-    months.get(month).push(entry);
-  });
+    const meta = REPORT_META[report] || { icon: '📄', zh: report, en: report };
+    $('mobCurrent').textContent = `${meta.icon} ${date} · ${meta[lang] || report}`;
 
-  let isFirstDate = true;
-  let isFirstMonth = true;
-  months.forEach((entries, month) => {
-    const mGrp = document.createElement('div');
-    mGrp.className = 'month-group' + (isFirstMonth ? ' open' : '');
+    $('container').innerHTML = `<div class="empty-state"><div class="empty-icon">📡</div><div>Loading…</div></div>`;
+    try {
+      const file = report === 'overview' ? 'overview.json' : `${report}.json`;
+      currentPayload = await fetchJson(`./digests/${date}/${file}`);
+      renderCurrent();
+    } catch (err) {
+      currentPayload = null;
+      $('container').innerHTML = `<div class="empty-state"><div class="empty-icon">⚠️</div><div>${esc(ui('loadError'))}: ${esc(err.message)}</div></div>`;
+    }
+  }
 
-    const mHdr = document.createElement('div');
-    mHdr.className = 'month-hdr';
-    const mText = document.createTextNode(month + '\u00a0');
-    const mArr = document.createElement('span');
-    mArr.className = 'arr';
-    mArr.textContent = '▶';
-    mHdr.appendChild(mText);
-    mHdr.appendChild(mArr);
-    mHdr.onclick = () => mGrp.classList.toggle('open');
+  // ── Sidebar Navigation ──
+  function renderNav() {
+    const nav = $('nav');
+    nav.innerHTML = '';
+    if (!manifest?.dates?.length) return;
 
-    const mBody = document.createElement('div');
-    mBody.className = 'month-body';
+    manifest.dates.forEach((entry, idx) => {
+      const isSelectedDate = currentRoute?.date === entry.date;
+      const grp = document.createElement('div');
+      grp.className = 'date-group' + (isSelectedDate || idx === 0 ? ' open' : '');
 
-    entries.forEach(({ date, reports }) => {
-      mBody.appendChild(buildDateGroup(date, reports, isFirstDate));
-      isFirstDate = false;
+      const hdr = document.createElement('div');
+      hdr.className = 'date-hdr' + (isSelectedDate ? ' lit' : '');
+      hdr.innerHTML = `<span>${esc(entry.date)}</span><span class="date-arr">▶</span>`;
+      hdr.onclick = () => grp.classList.toggle('open');
+
+      const list = document.createElement('div');
+      list.className = 'rpt-list';
+
+      const items = [...(entry.hasOverview ? ['overview'] : []), ...entry.reports];
+      items.forEach((rpt) => {
+        const meta = REPORT_META[rpt] || { icon: '📄', zh: rpt, en: rpt };
+        const btn = document.createElement('button');
+        const active = isSelectedDate && currentRoute?.report === rpt;
+        btn.className = 'rpt-btn' + (active ? ' active' : '');
+        btn.innerHTML = `<span class="rpt-btn-left"><span>${meta.icon}</span><span>${esc(meta[lang] || rpt)}</span></span>`;
+        btn.onclick = () => navigate(entry.date, rpt);
+        list.appendChild(btn);
+      });
+
+      grp.append(hdr, list);
+      nav.appendChild(grp);
+    });
+  }
+
+  // ── Renderers ──
+  function renderCurrent() {
+    if (!currentRoute) return;
+    if (currentRoute.mode === 'bookmarks') {
+      renderBookmarks();
+      return;
+    }
+    if (!currentPayload) return;
+
+    if (currentRoute.report === 'overview') {
+      renderOverview(currentPayload);
+    } else if (currentPayload.kind === 'repo') {
+      renderRepoReport(currentPayload);
+    } else if (currentPayload.kind === 'listing') {
+      renderListingReport(currentPayload);
+    }
+  }
+
+  function renderOverview(data) {
+    const q = searchQuery;
+    const reports = (data.reports || []).filter((r) => {
+      if (!q) return true;
+      const hay = [t(r.title), t(r.tldr), ...(r.highlights || []).map(t)].join(' ').toLowerCase();
+      return hay.includes(q);
     });
 
-    mGrp.append(mHdr, mBody);
-    nav.appendChild(mGrp);
-    isFirstMonth = false;
-  });
-}
+    const html = `
+      <div class="page-head">
+        <div class="page-meta">
+          <span>📅 ${esc(data.date)}</span>
+          <span>·</span>
+          <span>${reports.length} ${lang === 'zh' ? '个频道' : 'channels'}</span>
+          <span>·</span>
+          <span>JSON v${data.schemaVersion || 1}</span>
+        </div>
+        <h1 class="page-title">🧭 ${esc(REPORT_META.overview[lang])}</h1>
+      </div>
+      <div class="overview-grid">
+        ${reports.map((r) => {
+          const meta = REPORT_META[r.id] || { icon: '📄', zh: r.id, en: r.id };
+          const unit = r.kind === 'repo' ? ui('repos') : ui('items');
+          return `
+            <div class="ov-card" data-open-report="${esc(r.id)}">
+              <div class="ov-card-head">
+                <div class="ov-card-title"><span>${meta.icon}</span><span>${esc(t(r.title))}</span></div>
+                <span class="count-pill">${r.itemCount} ${esc(unit)}</span>
+              </div>
+              <div class="ov-card-tldr">${esc(t(r.tldr))}</div>
+              ${r.highlights?.length ? `
+                <ul class="ov-bullets">
+                  ${r.highlights.slice(0, 4).map((h) => `<li>${esc(t(h))}</li>`).join('')}
+                </ul>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
 
-window.addEventListener('popstate', () => {
-  const h = getHash();
-  if (h) loadReport(h.date, h.report, false);
-});
+    $('container').innerHTML = html;
+    document.querySelectorAll('[data-open-report]').forEach((el) => {
+      el.onclick = () => navigate(data.date, el.getAttribute('data-open-report'));
+    });
+  }
 
-// ── Init ──
-(async () => {
-  try {
-    const res = await fetch('./manifest.json');
-    if (!res.ok) throw new Error('manifest.json not found');
-    const { dates } = await res.json();
-    if (!dates?.length) throw new Error('manifest is empty');
+  function renderRepoReport(data) {
+    const meta = REPORT_META[data.id] || { icon: '📦', zh: data.id, en: data.id };
+    const tabs = [
+      { id: 'comparison', label: `🔍 ${ui('comparison')}`, count: null, hasRel: false },
+      ...(data.repos || []).map((r) => ({
+        id: r.id,
+        label: r.name,
+        count: r.stats.issues + r.stats.prs + r.stats.releases + r.stats.discussions,
+        hasRel: r.stats.releases > 0,
+      })),
+    ];
 
-    buildNav(dates);
+    let bodyHtml = '';
+    if (activeRepoTab === 'comparison') {
+      const c = data.comparison || {};
+      bodyHtml = `
+        <div class="insights-box">
+          <h3>${esc(ui('overview'))}</h3>
+          <p>${esc(t(c.overview))}</p>
+        </div>
 
-    // Load the visible report BEFORE kicking off search indexing. Indexing
-    // fetches every report across every date; doing it first would flood the
-    // connection pool and cause the primary content fetch to fail on initial
-    // load (the "Failed to fetch" seen on external deep-links / refresh).
-    const hash = getHash();
-    const first = dates[0];
-    if (hash && dates.find(d => d.date === hash.date && d.reports.includes(hash.report))) {
-      await loadReport(hash.date, hash.report, false);
-    } else if (first?.reports?.length) {
-      const r0 = first.reports[0];
-      history.replaceState(null, '', `#${first.date}/${r0}`);
-      await loadReport(first.date, r0, false);
+        ${c.sharedThemes?.length ? `
+          <div class="sec-title">🧭 ${esc(ui('sharedThemes'))}</div>
+          <div class="card-grid">
+            ${c.sharedThemes.map((th) => `
+              <div class="card">
+                <div class="card-top">
+                  <div style="font-weight:700;font-size:15px">${esc(t(th.topic))}</div>
+                  <div class="badges">${(th.repos || []).map((rn) => `<span class="badge accent">${esc(rn)}</span>`).join('')}</div>
+                </div>
+                <div class="card-summary" style="margin-bottom:0">${esc(t(th.detail))}</div>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+
+        ${c.differentiation?.length ? `
+          <div class="sec-title">⚖️ ${esc(ui('differentiation'))}</div>
+          <div class="card-grid">
+            ${c.differentiation.map((d) => `
+              <div class="card">
+                <div style="font-weight:700;font-size:14.5px;margin-bottom:6px">${esc(t(d.aspect))}</div>
+                <div class="card-summary" style="margin:0">${esc(t(d.analysis))}</div>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+
+        ${c.trendSignals?.length ? `
+          <div class="sec-title">📈 ${esc(ui('trendSignals'))}</div>
+          <div class="card-grid">
+            ${c.trendSignals.map((s) => `
+              <div class="card">
+                <div style="font-weight:700;font-size:14.5px;color:var(--accent);margin-bottom:6px">${esc(t(s.title))}</div>
+                <div class="card-summary" style="margin:0">${esc(t(s.detail))}</div>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+
+        ${t(c.conclusion) ? `
+          <div class="insights-box" style="margin-top:20px">
+            <h3>💡 ${esc(ui('conclusion'))}</h3>
+            <p>${esc(t(c.conclusion))}</p>
+          </div>
+        ` : ''}
+      `;
+    } else {
+      const repo = (data.repos || []).find((r) => r.id === activeRepoTab);
+      if (repo) {
+        const q = searchQuery;
+        const filterAct = (list) =>
+          (list || []).filter((i) => !q || `${i.title} ${i.author} ${(i.labels || []).join(' ')}`.toLowerCase().includes(q));
+
+        const hotIssues = filterAct(repo.hotIssues);
+        const keyPrs = filterAct(repo.keyPrs);
+        const discussions = filterAct(repo.discussions);
+
+        bodyHtml = `
+          <div class="card">
+            <div class="card-top">
+              <div>
+                <a class="card-title-link" href="${esc(repo.url)}" target="_blank" rel="noopener">${esc(repo.name)}</a>
+                <div class="card-sub">${esc(repo.repo)}</div>
+              </div>
+              <a class="action-link" href="${esc(repo.url)}" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+            <div class="card-summary">${esc(t(repo.tldr))}</div>
+            ${repo.highlights?.length ? `
+              <div class="highlights-strip">
+                ${repo.highlights.map((h) => `<span class="hl-chip">• ${esc(t(h))}</span>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-box"><div class="stat-val">${repo.stats.issues}</div><div class="stat-lbl">Issues (24h)</div></div>
+            <div class="stat-box"><div class="stat-val">${repo.stats.prs}</div><div class="stat-lbl">PRs (24h)</div></div>
+            <div class="stat-box"><div class="stat-val" style="${repo.stats.releases ? 'color:var(--green)' : ''}">${repo.stats.releases}</div><div class="stat-lbl">Releases</div></div>
+            ${repo.stats.discussions ? `<div class="stat-box"><div class="stat-val">${repo.stats.discussions}</div><div class="stat-lbl">Discussions</div></div>` : ''}
+          </div>
+
+          ${repo.sections?.length ? `
+            <div class="card-grid">
+              ${repo.sections.map((sec) => `
+                <div class="card">
+                  <div style="font-weight:700;font-size:15px;margin-bottom:6px;color:var(--accent)">${esc(t(sec.title))}</div>
+                  <div class="card-summary" style="margin:0">${esc(t(sec.body))}</div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          ${repo.releases?.length ? `
+            <div class="sec-title">🚀 ${esc(ui('releases'))}</div>
+            <div class="card" style="padding:4px 6px">
+              ${repo.releases.map((rel) => `
+                <div class="activity-item">
+                  <div>
+                    <a class="activity-title" href="${esc(rel.url)}" target="_blank" rel="noopener">${esc(rel.tag)} · ${esc(rel.name)}</a>
+                    <div class="activity-meta">${esc(rel.publishedAt)}</div>
+                  </div>
+                  <span class="badge green">RELEASE</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          ${hotIssues.length ? `
+            <div class="sec-title">🔥 ${esc(ui('hotIssues'))} (${hotIssues.length})</div>
+            <div class="card" style="padding:4px 6px">
+              ${hotIssues.map((i) => `
+                <div class="activity-item">
+                  <div>
+                    <a class="activity-title" href="${esc(i.url)}" target="_blank" rel="noopener">#${i.number} ${esc(i.title)}</a>
+                    <div class="activity-meta">@${esc(i.author)} · 💬 ${i.comments}${i.reactions ? ` · 👍 ${i.reactions}` : ''}${i.labels?.length ? ` · ${esc(i.labels.slice(0, 3).join(', '))}` : ''}</div>
+                  </div>
+                  <span class="badge ${i.state === 'open' ? 'green' : 'purple'}">${esc(i.state)}</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          ${keyPrs.length ? `
+            <div class="sec-title">🔀 ${esc(ui('keyPrs'))} (${keyPrs.length})</div>
+            <div class="card" style="padding:4px 6px">
+              ${keyPrs.map((p) => `
+                <div class="activity-item">
+                  <div>
+                    <a class="activity-title" href="${esc(p.url)}" target="_blank" rel="noopener">#${p.number} ${esc(p.title)}</a>
+                    <div class="activity-meta">@${esc(p.author)}${typeof p.comments === 'number' ? ` · 💬 ${p.comments}` : ''}</div>
+                  </div>
+                  <span class="badge ${p.state === 'open' ? 'green' : 'purple'}">${esc(p.state)}</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          ${discussions.length ? `
+            <div class="sec-title">💬 ${esc(ui('discussions'))} (${discussions.length})</div>
+            <div class="card" style="padding:4px 6px">
+              ${discussions.map((d) => `
+                <div class="activity-item">
+                  <div>
+                    <a class="activity-title" href="${esc(d.url)}" target="_blank" rel="noopener">#${d.number} ${esc(d.title)}</a>
+                    <div class="activity-meta">[${esc(d.category)}] @${esc(d.author)} · ▲ ${d.upvotes} · 💬 ${d.comments}</div>
+                  </div>
+                  ${d.answered ? '<span class="badge green">✓</span>' : ''}
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        `;
+      }
     }
 
-    initSearch(dates);
-  } catch (e) {
-    document.getElementById('nav').innerHTML =
-      '<div class="msg" style="height:80px;font-size:10px">⚠️ ' + e.message + '</div>';
-    setContent('<div class="msg"><div class="msg-icon">📡</div><div>无法加载 manifest.json</div></div>');
+    $('container').innerHTML = `
+      <div class="page-head">
+        <div class="page-meta">
+          <span>📅 ${esc(data.date)}</span>
+          <span>·</span>
+          <span>${(data.repos || []).length} ${esc(ui('repos'))}</span>
+        </div>
+        <h1 class="page-title">${meta.icon} ${esc(t(data.title))}</h1>
+        <div class="tldr-box">${esc(t(data.tldr))}</div>
+        ${data.highlights?.length ? `
+          <div class="highlights-strip">
+            ${data.highlights.map((h) => `<span class="hl-chip">⚡ ${esc(t(h))}</span>`).join('')}
+          </div>
+        ` : ''}
+      </div>
+      <div class="tabs-bar">
+        ${tabs.map((tb) => `
+          <button class="tab-pill${activeRepoTab === tb.id ? ' active' : ''}" data-repo-tab="${esc(tb.id)}">
+            <span>${esc(tb.label)}</span>
+            ${tb.count !== null ? `<span class="pill-mini">${tb.count}</span>` : ''}
+            ${tb.hasRel ? `<span class="pill-mini" style="color:var(--green)">●</span>` : ''}
+          </button>
+        `).join('')}
+      </div>
+      ${bodyHtml}
+    `;
+
+    document.querySelectorAll('[data-repo-tab]').forEach((btn) => {
+      btn.onclick = () => {
+        activeRepoTab = btn.getAttribute('data-repo-tab');
+        renderCurrent();
+      };
+    });
   }
+
+  function formatMetricBadges(m) {
+    if (!m) return '';
+    const out = [];
+    if (m.starsToday != null && m.starsToday > 0) out.push(`<span class="badge green">+${m.starsToday.toLocaleString()} ★ today</span>`);
+    if (m.stars != null) out.push(`<span class="badge">★ ${m.stars.toLocaleString()}</span>`);
+    if (m.points != null) out.push(`<span class="badge accent">▲ ${m.points}</span>`);
+    if (m.votes != null) out.push(`<span class="badge accent">▲ ${m.votes} votes</span>`);
+    if (m.likes != null) out.push(`<span class="badge accent">♥ ${m.likes.toLocaleString()}</span>`);
+    if (m.downloads != null) out.push(`<span class="badge">↓ ${m.downloads.toLocaleString()}</span>`);
+    if (m.reactions != null) out.push(`<span class="badge accent">♥ ${m.reactions}</span>`);
+    if (m.comments != null) out.push(`<span class="badge">💬 ${m.comments}</span>`);
+    if (m.readingTimeMinutes != null) out.push(`<span class="badge">${m.readingTimeMinutes} min</span>`);
+    return out.join('');
+  }
+
+  function renderListingReport(data) {
+    const meta = REPORT_META[data.id] || { icon: '📰', zh: data.id, en: data.id };
+    const q = searchQuery;
+    const allItems = data.items || [];
+    const featuredCount = allItems.filter((i) => i.featured).length;
+
+    const filtered = allItems.filter((item) => {
+      if (activeCategory !== 'all' && item.category !== activeCategory) return false;
+      if (onlyFeatured && !item.featured) return false;
+      if (q) {
+        const hay = [t(item.title), item.originalTitle, t(item.summary), ...(item.tags || [])].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    $('container').innerHTML = `
+      <div class="page-head">
+        <div class="page-meta">
+          <span>📅 ${esc(data.date)}</span>
+          <span>·</span>
+          <a href="${esc(data.sourceUrl)}" target="_blank" rel="noopener" style="color:var(--link);text-decoration:none">${esc(t(data.sourceName))} ↗</a>
+          <span>·</span>
+          <span>${allItems.length} / ${data.totalFetched} ${esc(ui('items'))}</span>
+        </div>
+        <h1 class="page-title">${meta.icon} ${esc(t(data.title))}</h1>
+        <div class="tldr-box">${esc(t(data.tldr))}</div>
+        ${data.highlights?.length ? `
+          <div class="highlights-strip">
+            ${data.highlights.map((h) => `<span class="hl-chip">⚡ ${esc(t(h))}</span>`).join('')}
+          </div>
+        ` : ''}
+      </div>
+
+      ${t(data.insights?.body) ? `
+        <div class="insights-box">
+          <h3>✨ ${esc(t(data.insights.title))}</h3>
+          <p>${esc(t(data.insights.body))}</p>
+        </div>
+      ` : ''}
+
+      <div class="tabs-bar">
+        <button class="tab-pill${activeCategory === 'all' && !onlyFeatured ? ' active' : ''}" data-cat="all">
+          <span>${esc(ui('all'))}</span><span class="pill-mini">${allItems.length}</span>
+        </button>
+        ${featuredCount ? `
+          <button class="tab-pill${onlyFeatured ? ' active' : ''}" data-featured="1">
+            <span>⭐ ${esc(ui('featured'))}</span><span class="pill-mini">${featuredCount}</span>
+          </button>
+        ` : ''}
+        ${(data.categories || []).map((c) => `
+          <button class="tab-pill${activeCategory === c.id && !onlyFeatured ? ' active' : ''}" data-cat="${esc(c.id)}">
+            <span>${esc(t(c.label))}</span><span class="pill-mini">${c.count}</span>
+          </button>
+        `).join('')}
+      </div>
+
+      <div class="card-grid">
+        ${filtered.length ? filtered.map((item, idx) => {
+          const saved = isBookmarked(item.url);
+          return `
+            <article class="card${item.featured ? ' featured' : ''}">
+              <div class="card-top">
+                <div>
+                  <a class="card-title-link" href="${esc(item.url)}" target="_blank" rel="noopener">${esc(t(item.title))}</a>
+                  ${item.originalTitle && item.originalTitle !== t(item.title) ? `<div class="card-sub">${esc(item.originalTitle)}</div>` : ''}
+                </div>
+                <span class="badge purple">${esc(t(item.categoryLabel))}</span>
+              </div>
+              ${item.featured && t(item.featuredReason) ? `<div class="featured-reason">⭐ ${esc(t(item.featuredReason))}</div>` : ''}
+              ${t(item.summary) ? `<div class="card-summary">${esc(t(item.summary))}</div>` : ''}
+              <div class="card-foot">
+                <div class="badges">
+                  ${formatMetricBadges(item.metrics)}
+                  ${item.language ? `<span class="badge">${esc(item.language)}</span>` : ''}
+                  ${item.author ? `<span class="badge">@${esc(item.author)}</span>` : ''}
+                </div>
+                <div class="card-actions">
+                  ${item.discussionUrl ? `<a class="action-link" href="${esc(item.discussionUrl)}" target="_blank" rel="noopener">${esc(ui('discuss'))} ↗</a>` : ''}
+                  ${item.pdfUrl ? `<a class="action-link" href="${esc(item.pdfUrl)}" target="_blank" rel="noopener">${esc(ui('pdf'))} ↗</a>` : ''}
+                  <button class="bookmark-btn${saved ? ' saved' : ''}" data-bm-idx="${idx}">${saved ? '★ ' + esc(ui('saved')) : '☆ ' + esc(ui('save'))}</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('') : `<div class="empty-state"><div class="empty-icon">🔍</div><div>${esc(ui('noMatch'))}</div></div>`}
+      </div>
+    `;
+
+    document.querySelectorAll('[data-cat]').forEach((btn) => {
+      btn.onclick = () => {
+        activeCategory = btn.getAttribute('data-cat');
+        onlyFeatured = false;
+        renderCurrent();
+      };
+    });
+    const featBtn = document.querySelector('[data-featured]');
+    if (featBtn) {
+      featBtn.onclick = () => {
+        onlyFeatured = !onlyFeatured;
+        if (onlyFeatured) activeCategory = 'all';
+        renderCurrent();
+      };
+    }
+    document.querySelectorAll('[data-bm-idx]').forEach((btn) => {
+      btn.onclick = () => {
+        const item = filtered[Number(btn.getAttribute('data-bm-idx'))];
+        if (!item) return;
+        toggleBookmark({
+          url: item.url,
+          discussionUrl: item.discussionUrl,
+          title: item.title,
+          summary: item.summary,
+          source: data.id,
+          date: data.date,
+        });
+      };
+    });
+  }
+
+  function renderBookmarks() {
+    const q = searchQuery;
+    const list = bookmarks.filter((b) => !q || `${t(b.title)} ${t(b.summary)}`.toLowerCase().includes(q));
+    $('container').innerHTML = `
+      <div class="page-head" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+        <h1 class="page-title">★ ${esc(ui('bookmarksTitle'))} (${bookmarks.length})</h1>
+        ${bookmarks.length ? `<button class="hdr-btn" id="clearBmBtn">${esc(ui('clearAll'))}</button>` : ''}
+      </div>
+      <div class="card-grid">
+        ${list.length ? list.map((b, idx) => `
+          <article class="card">
+            <div class="card-top">
+              <div>
+                <a class="card-title-link" href="${esc(b.url)}" target="_blank" rel="noopener">${esc(t(b.title))}</a>
+                <div class="card-sub">${esc(b.date || '')} · ${esc((REPORT_META[b.source] || {})[lang] || b.source || '')}</div>
+              </div>
+              <button class="bookmark-btn saved" data-rm-bm="${idx}">★ ${esc(ui('saved'))}</button>
+            </div>
+            ${t(b.summary) ? `<div class="card-summary" style="margin-bottom:0">${esc(t(b.summary))}</div>` : ''}
+          </article>
+        `).join('') : `<div class="empty-state"><div class="empty-icon">☆</div><div>${esc(ui('bookmarksEmpty'))}</div></div>`}
+      </div>
+    `;
+    const clearBtn = $('clearBmBtn');
+    if (clearBtn) {
+      clearBtn.onclick = () => { bookmarks = []; saveBookmarks(); renderCurrent(); };
+    }
+    document.querySelectorAll('[data-rm-bm]').forEach((btn) => {
+      btn.onclick = () => {
+        const item = list[Number(btn.getAttribute('data-rm-bm'))];
+        if (item) toggleBookmark(item);
+      };
+    });
+  }
+
+  // ── Init ──
+  window.addEventListener('popstate', () => {
+    const h = parseHash();
+    if (h?.mode === 'bookmarks') {
+      currentRoute = h;
+      renderNav();
+      renderCurrent();
+    } else if (h) {
+      navigate(h.date, h.report, false);
+    }
+  });
+
+  (async () => {
+    applyLang(lang);
+    try {
+      manifest = await fetchJson('./manifest.json');
+      if (!manifest?.dates?.length) {
+        $('container').innerHTML = `<div class="empty-state"><div class="empty-icon">📡</div><div>${esc(ui('emptyManifest'))}</div></div>`;
+        return;
+      }
+      const h = parseHash();
+      if (h?.mode === 'bookmarks') {
+        currentRoute = h;
+        $('bookmarksBtn').classList.add('active');
+        renderNav();
+        renderCurrent();
+        return;
+      }
+      const first = manifest.dates[0];
+      if (h) {
+        const match = manifest.dates.find((d) => d.date === h.date);
+        if (match && (h.report === 'overview' || match.reports.includes(h.report))) {
+          await navigate(h.date, h.report, false);
+          return;
+        }
+      }
+      await navigate(first.date, first.hasOverview ? 'overview' : first.reports[0], false);
+    } catch (err) {
+      $('container').innerHTML = `<div class="empty-state"><div class="empty-icon">⚠️</div><div>${esc(ui('loadError'))}: ${esc(err.message)}</div></div>`;
+    }
+  })();
 })();
 </script>
 </body>

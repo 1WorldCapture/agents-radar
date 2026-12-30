@@ -17,20 +17,22 @@ export function buildCliReportContent(
   utcStr: string,
   dateStr: string,
   footer: string,
-  skillsRepo: string,
+  skillsRepo?: string,
   lang: Lang = "zh",
 ): string {
+  const hasSkills = Boolean(skillsRepo && skillsSummary);
   const repoLinks =
     cliDigests.map((d) => `- [${d.config.name}](https://github.com/${d.config.repo})`).join("\n") +
-    `\n- [Claude Code Skills](https://github.com/${skillsRepo})`;
+    (hasSkills ? `\n- [Claude Code Skills](https://github.com/${skillsRepo})` : "");
 
   const title = `# ${CLI_REPORT.title[lang]} ${dateStr}\n\n`;
   const meta = CLI_REPORT.meta(utcStr, cliDigests.length, lang);
 
-  const skillsSection =
-    `## ${CLI_REPORT.skillsHeading[lang]}\n\n` +
-    `> ${CLI_REPORT.skillsSource[lang]}: [anthropics/skills](https://github.com/${skillsRepo})\n\n` +
-    `${skillsSummary}\n\n---\n\n`;
+  const skillsSection = hasSkills
+    ? `## ${CLI_REPORT.skillsHeading[lang]}\n\n` +
+      `> ${CLI_REPORT.skillsSource[lang]}: [${skillsRepo}](https://github.com/${skillsRepo})\n\n` +
+      `${skillsSummary}\n\n---\n\n`
+    : "";
 
   const toolSections = cliDigests
     .map((d) => {

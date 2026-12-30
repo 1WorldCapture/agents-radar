@@ -27,61 +27,6 @@ cli_repos:
     repo: earendil-works/pi
     name: Pi
     discussions: true
-  - id: qwen-code
-    repo: QwenLM/qwen-code
-    name: Qwen Code
-
-# ── Claude Code Skills ────────────────────────────────────────────────────────
-# Tracked separately without a date filter, sorted by community engagement.
-
-skills_repo: anthropics/skills
-
-# ── ADE (primary focus project) ──────────────────────────────────────────────
-# ADE: Agent Development Environment. These tools run and orchestrate coding
-# agents in parallel. The focus project gets a dedicated deep-dive. Set
-# paginated: true for high-volume repos.
-#
-# These ten are the top of Matt Gapp's Conductor-alternatives list
-# (https://x.com/mattgapp/status/2118172089131929959), in that ranking order.
-# Orca is the focus; the other nine are peers.
-
-ade:
-  id: orca
-  repo: stablyai/orca
-  name: Orca
-  paginated: true
-
-# ── ADE peer projects ─────────────────────────────────────────────────────────
-# Tracked alongside the focus ADE for cross-ecosystem comparison.
-
-ade_peers:
-  - id: t3code
-    repo: pingdotgg/t3code
-    name: T3 Code
-  - id: paseo
-    repo: getpaseo/paseo
-    name: Paseo
-  - id: orchestrator
-    repo: OrchestratorInc/agent-orchestrator
-    name: Orchestrator
-  - id: paradev
-    repo: ParadevAI/Paradev
-    name: Paradev
-  - id: cmux
-    repo: manaflow-ai/cmux
-    name: cmux
-  - id: emdash
-    repo: generalaction/emdash
-    name: Emdash
-  - id: maestro
-    repo: RunMaestro/Maestro
-    name: Maestro
-  - id: nimbalyst
-    repo: nimbalyst/nimbalyst
-    name: Nimbalyst
-  - id: zeron
-    repo: zeronsh/zeron
-    name: Zeron
 
 # ── AI infrastructure ─────────────────────────────────────────────────────────
 # Inference engines, gateways and fine-tuning frameworks that the agent/CLI

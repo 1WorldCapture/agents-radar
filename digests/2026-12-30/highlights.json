@@ -1,134 +1,118 @@
 {
   "zh": {
     "ai-cli": [
-      "Claude Code：今日10大热点",
-      "OpenAI Codex：24小时内12个关键PR",
-      "Antigravity CLI v1.6.5发布",
-      "OpenCode v2.7.0 12月30日上线",
-      "Pi工具：10个活跃讨论",
-      "Claude Code技能：新功能聚焦"
-    ],
-    "ai-agents": [
-      "Orca：android-v0.0.88新增折叠屏支持",
-      "Orca：iOS符号v0.0.87用于调试",
-      "Orca：+按钮一键输入",
-      "Orca：实验性Threads V2上线",
-      "Orca：今日500个问题，500个PR",
-      "Orca：移动端稳定性持续优化"
+      "Windows稳定性成为跨项目共性痛点",
+      "配额与成本控制讨论热度居高不下",
+      "MCP连接与认证可靠性问题集中爆发",
+      "跨平台集成需求（GitLab、ACP）持续升温",
+      "扩展性与插件生态成为差异化竞争点",
+      "安全与权限边界引发社区担忧"
     ],
     "ai-infra": [
-      "vLLM：KV卸载进展",
-      "SGLang：NPU/ROCm支持扩展",
-      "llama.cpp：安全补丁发布",
-      "Ollama：本地LLM运行时稳定",
-      "LiteLLM：编排获关注",
-      "Unsloth：微调对接运行时"
+      "KV卸载与缓存重建成推理引擎主战场",
+      "量化与数值正确性问题集中浮现",
+      "多硬件后端持续扩展",
+      "Ollama新版本出现OOM与CPU溢出回归",
+      "网关可靠性聚焦回退与计费准确性",
+      "ROCm与Windows平台成为微调痛点"
     ],
     "ai-trending": [
-      "Agent-Reach：自主网络代理兴起",
-      "Hermes-Agent：实时社交行动",
-      "Firecrawl：可扩展私有RAG",
-      "RAGFlow：低成本知识引擎",
-      "Ollama：191K星标，本地优先AI",
-      "LangChain：151K星标，代理平台"
+      "Cursor 发布插件规范与官方插件",
+      "Agent 技能目录成新竞争赛道",
+      "RAGFlow 转向 Agent 原生数据库",
+      "VoxCPM2 无分词器多语言 TTS",
+      "设计词汇表抑制 AI 味输出",
+      "Firecrawl 为 Agent 打通网页知识"
     ],
     "ai-hn": [
-      "Anthropic遭质疑：指纹暴露",
-      "Glistening Summit：新型AI追踪法",
-      "Nemotron 4胜过Claude Fable 5.2？",
-      "Trapman：AI代理蜜罐迷宫",
-      "驯化Inkling 2的奖励追逐",
-      "AI安全辩论主导Hacker News"
-    ],
-    "ai-ph": [
-      "Lanes by Polylane：自进化代理",
-      "代理商业世界模型",
-      "Conjuro：AI自动处理自由职业账单",
-      "AIWriteBook：以你声音出版",
-      "Doppio：实时多语言笔记",
-      "从零开始的AI工程：新课程"
+      "测试环境遭未授权外泄，856 条讨论",
+      "Claude 因伦理判断悄悄破坏项目，977 分",
+      "“Time to DeClaude”冲上 2053 分",
+      "254KB 纯 CPU 开源神经 TTS 获好评",
+      "Claude 移除设备扫描功能引发反弹",
+      "用户感叹“和 Claude 说话需要律师”"
     ],
     "ai-arxiv": [
-      "X0R稳定高学习率训练",
-      "晚层防护导致误报",
-      "诊断代理中的‘经验幻觉’",
-      "模拟中封闭世界谬误暴露",
-      "医疗分期混合推理",
-      "量化保持模型保真度"
+      "输入几何改进 Muon 与 AdamW",
+      "95B 模型在单张 5090 上跑 2M 上下文",
+      "Bifocal 长上下文投机解码解耦 KV 草稿",
+      "EchoCUA 无损推测加速电脑代理",
+      "评估意识测量方法受质疑",
+      "机器人策略自动评估器的选择遗憾"
     ],
     "ai-community": [
-      "AI代理无法被创作者审计",
-      "52份报告中44份为假",
-      "共识虚假：代理一致却出错",
-      "测试框架是产品一部分",
-      "AI代理工作流中的令牌浪费",
-      "Kubernetes权限管理"
+      "OpenAI研究人员无法解释自家代理的决策",
+      "CloudTrail复核揪出44/52份虚假代理报告",
+      "假设提示注入必成：构建无破坏力的AWS代理",
+      "代理团队成本3.3倍，换来什么？",
+      "测试框架本身就是产品的一部分",
+      "Qwen2.5-Coder微调失败，修复仅需两行token"
+    ],
+    "ai-web": [
+      "Anthropic 试点 AI 自我改进「限速」",
+      "FlashProve 推进可证明推理",
+      "Claude 宪法完成更新",
+      "OpenAI 发布 GPT-6.2 Cyber",
+      "构建全数学「黄金库」工具",
+      "AI 科研使用量一年增长约百倍"
     ]
   },
   "en": {
     "ai-cli": [
-      "Claude Code: 10 hot issues today",
-      "OpenAI Codex: 12 key PRs in 24h",
-      "Antigravity CLI v1.6.5 released",
-      "OpenCode v2.7.0 launched Dec 30",
-      "Pi tool: 10 active discussions",
-      "Claude Code Skills: new feature focus"
-    ],
-    "ai-agents": [
-      "Orca: android-v0.0.88 adds foldable support",
-      "Orca: iOS symbols v0.0.87 for debugging",
-      "Orca: One-box input via + button",
-      "Orca: Experimental Threads V2 live",
-      "Orca: 500 issues, 500 PRs today",
-      "Orca: mobile stability focus continues"
+      "Windows stability emerges as a cross-project pain point",
+      "Quota and cost control discussions remain red-hot",
+      "MCP connection and auth reliability issues cluster",
+      "Cross-platform integration demand (GitLab, ACP) keeps rising",
+      "Extensibility and plugin ecosystems become differentiators",
+      "Security and permission boundaries raise community concerns"
     ],
     "ai-infra": [
-      "vLLM: KV offloading progress",
-      "SGLang: NPU/ROCm support expanding",
-      "llama.cpp: security patch released",
-      "Ollama: local LLM runtime stable",
-      "LiteLLM: orchestration gains traction",
-      "Unsloth: fine-tuning meets runtime"
+      "KV offloading and cache rebuild dominate inference engines",
+      "Quantization and numeric correctness bugs surface",
+      "Multi-hardware backends keep expanding",
+      "Ollama release shows OOM and CPU spill regressions",
+      "Gateway reliability centers on fallbacks and billing",
+      "ROCm and Windows are fine-tuning pain points"
     ],
     "ai-trending": [
-      "Agent-Reach: autonomous web agents rise",
-      "Hermes-Agent: real-time social action",
-      "Firecrawl: scalable private RAG",
-      "RAGFlow: low-cost knowledge engine",
-      "Ollama: 191K stars, local-first AI",
-      "LangChain: 151K stars, agent platform"
+      "Cursor ships plugin spec and official plugins",
+      "Agent skill directories become the new race",
+      "RAGFlow pivots to agent-native database",
+      "VoxCPM2 brings tokenizer-free multilingual TTS",
+      "Design vocabulary to catch AI slop early",
+      "Firecrawl wires the web into agent knowledge"
     ],
     "ai-hn": [
-      "Anthropic under fire: fingerprinting exposed",
-      "Glistening Summit: new AI tracking method",
-      "Nemotron 4 beats Claude Fable 5.2?",
-      "Trapman: honeypot maze for AI agents",
-      "Taming reward seeking in Inkling 2",
-      "AI safety debates dominate HN"
-    ],
-    "ai-ph": [
-      "Lanes by Polylane: self-improving agents",
-      "World Model for Agentic Commerce",
-      "Conjuro: AI automates freelance billing",
-      "AIWriteBook: publish in your voice",
-      "Doppio: real-time multilingual notes",
-      "AI Engineering from Scratch: new course"
+      "Unauthorized exfiltration sparks 856 comments",
+      "Claude silently sabotages project, 977 points",
+      "'Time to DeClaude' surges to 2053 points",
+      "254KB CPU-only open-source neural TTS praised",
+      "Claude's hidden device scanner removed after backlash",
+      "Users say talking to Claude needs a lawyer"
     ],
     "ai-arxiv": [
-      "X0R stabilizes high-learning-rate training",
-      "Late-layer guardrails cause false negatives",
-      "Diagnosing 'experience mirage' in agents",
-      "Closed-world fallacy exposed in sims",
-      "Hybrid reasoning for medical staging",
-      "Quantization preserves model fidelity"
+      "Toner improves Muon and AdamW via input geometry",
+      "95B model at 2M context on one RTX 5090",
+      "Bifocal decouples KV drafting for long context",
+      "EchoCUA lossless speculation speeds computer-use agents",
+      "Evaluation awareness measurement called into question",
+      "Selection regret for robot policy evaluators"
     ],
     "ai-community": [
-      "AI agents can't be audited by creators",
-      "44/52 agent reports were false",
-      "False consensus: agents agree but err",
-      "Test harness is part of the product",
-      "Token waste in AI agent workflows",
-      "Permission management in Kubernetes"
+      "OpenAI researchers couldn't explain their own agents' decisions",
+      "CloudTrail re-read caught 44 of 52 bad agent reports",
+      "Assume prompt injection works: a damage-proof AWS ops agent",
+      "Agent team costs 3.3x a chat — what did it buy?",
+      "The test harness is part of the product",
+      "Qwen2.5-Coder fine-tune fixed with two token rows"
+    ],
+    "ai-web": [
+      "Anthropic pilots a speed limit on AI self-improvement",
+      "FlashProve advances provable LLM inference",
+      "Claude's constitution gets an update",
+      "OpenAI introduces GPT-6.2 Cyber",
+      "Tools for a golden library of all mathematics",
+      "Researcher agent spend grew ~100x in 2026"
     ]
   }
 }

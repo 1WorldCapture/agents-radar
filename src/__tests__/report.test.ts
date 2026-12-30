@@ -350,7 +350,7 @@ describe("callLlm", () => {
     await vi.advanceTimersByTimeAsync(5_000);
     await promise;
 
-    // If slots leaked, subsequent calls would hang. Fire LLM_CONCURRENCY (5)
+    // If slots leaked, subsequent calls would hang. Fire more than LLM_CONCURRENCY (3)
     // calls to prove all slots are available.
     mockCall.mockResolvedValue("ok");
     const batch = Array.from({ length: 5 }, (_, i) => callLlm(`p${i}`));
