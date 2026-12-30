@@ -1,0 +1,1383 @@
+{
+  "schemaVersion": 1,
+  "kind": "repo",
+  "id": "ai-cli",
+  "date": "2026-12-31",
+  "generatedAt": "2026-12-30T23:08:01.987Z",
+  "title": {
+    "zh": "AI CLI 工具社区动态日报",
+    "en": "AI CLI Tools Community Digest"
+  },
+  "tldr": {
+    "zh": "今日没有一家主流 AI 编码 CLI 发布正式版本，社区讨论集中在成本透明度、权限与破坏性命令防护、上下文管理三大风险面。OpenCode 以 opencode-native 预览版和活跃 PR 流成为唯一明显推进发布节奏的项目，而 Codex 的跨设备同步、Pi 的 Windows 体验与 Claude Code 的 Bash 护栏构成其余焦点。",
+    "en": "No mainstream AI coding CLI shipped a stable release today; community attention clustered on cost transparency, permission and destructive-command safety, and context management. OpenCode stood out with its opencode-native preview and active PR flow, while Codex cross-device sync, Pi Windows experience, and Claude Code Bash guardrails dominated the rest."
+  },
+  "highlights": [
+    {
+      "zh": "成本与用量透明度成跨项目共同诉求",
+      "en": "Cost and usage transparency is a shared demand"
+    },
+    {
+      "zh": "破坏性命令与权限规则成为安全焦点",
+      "en": "Destructive commands and permission rules dominate safety"
+    },
+    {
+      "zh": "上下文窗口管理与自动交接呼声上升",
+      "en": "Context-window management and auto-handoff gain traction"
+    },
+    {
+      "zh": "跨设备同步与远程控制体验分化明显",
+      "en": "Cross-device sync and remote control experiences diverge"
+    },
+    {
+      "zh": "OpenCode 以预览版和 PR 流保持发布节奏",
+      "en": "OpenCode keeps release cadence via preview and PR flow"
+    },
+    {
+      "zh": "MCP 配置与插件生态可靠性问题频现",
+      "en": "MCP config and plugin ecosystem reliability issues surface"
+    }
+  ],
+  "comparison": {
+    "overview": {
+      "zh": "整体看，2026 年末的 AI 编码 CLI 生态已从功能竞赛转向可靠性与信任建设：成本可见性、权限边界、上下文生命周期成为用户最敏感的三条线。Claude Code 与 Codex 均无发布和 PR 活动，社区讨论以问题暴露为主；OpenCode 是唯一保持预览版迭代和大量 PR 流动的项目。Pi 在 Windows 与压缩（compaction）场景暴露出体验短板，同时第三方客户端围绕其 RPC 协议持续扩张。Antigravity CLI 当日无公开活动，生态格局仍由少数活跃项目主导。",
+      "en": "By late 2026 the AI coding CLI ecosystem has shifted from feature races to reliability and trust-building: cost visibility, permission boundaries, and context lifecycle are the three most sensitive lines for users. Claude Code and Codex had no releases or PR activity, with community discussion mostly exposing problems; OpenCode is the only project sustaining preview iteration and heavy PR flow. Pi shows experience gaps on Windows and compaction while third-party clients expand around its RPC protocol. Antigravity CLI had no public activity, leaving the landscape dominated by a few active projects."
+    },
+    "sharedThemes": [
+      {
+        "topic": {
+          "zh": "成本与用量透明度",
+          "en": "Cost and usage transparency"
+        },
+        "repos": [
+          "Claude Code",
+          "OpenCode"
+        ],
+        "detail": {
+          "zh": "Claude Code 的额度重置消失（#120099）与 send_later 静默消耗用量（#95305）引发对用量可见性的集中质疑。OpenCode 免费层限制（#59387，545 条评论）同样是社区最大痛点，说明计费与配额透明度已成为跨项目的共性诉求。",
+          "en": "Claude Code's vanished resets (#120099) and silent send_later usage drain (#95305) triggered concentrated questions about usage visibility. OpenCode's free-tier limits (#59387, 545 comments) are likewise its biggest pain point, showing billing and quota transparency is a cross-project demand."
+        }
+      },
+      {
+        "topic": {
+          "zh": "权限与破坏性命令防护",
+          "en": "Permission and destructive-command guardrails"
+        },
+        "repos": [
+          "Claude Code",
+          "OpenCode"
+        ],
+        "detail": {
+          "zh": "Claude Code 出现未请求的 rd /s /q 远程删除导致数据丢失（#115947），以及六天内十次破坏性 shell 尝试被拦截（#120560）。OpenCode 则暴露权限规则依赖拼写的问题，两者共同指向 Bash 护栏与规则一致性的紧迫性。",
+          "en": "Claude Code saw an unrequested rd /s /q over SSH wipe user data (#115947) and ten destructive shell attempts blocked in six days (#120560). OpenCode exposed permission rules that depend on spelling, together underscoring the urgency of Bash guardrails and rule consistency."
+        }
+      },
+      {
+        "topic": {
+          "zh": "上下文管理与自动交接",
+          "en": "Context management and automatic handoff"
+        },
+        "repos": [
+          "OpenAI Codex",
+          "Pi"
+        ],
+        "detail": {
+          "zh": "Codex 的 #41338 暴露内联图片 230 token 与 4.2MB 之间的上下文盲区，#71610 呼吁在固定百分比自动交接。Pi 的两个压缩相关缺陷（#12076、#10982）同样说明上下文生命周期管理仍是未解难题。",
+          "en": "Codex's #41338 exposed a context blind spot between 230 tokens and 4.2MB for inline images, and #71610 called for automatic handoff at a fixed percentage. Pi's two compaction bugs (#12076, #10982) similarly show context lifecycle management remains unsolved."
+        }
+      },
+      {
+        "topic": {
+          "zh": "MCP 与插件生态可靠性",
+          "en": "MCP and plugin ecosystem reliability"
+        },
+        "repos": [
+          "OpenCode",
+          "OpenAI Codex",
+          "Claude Code"
+        ],
+        "detail": {
+          "zh": "OpenCode 的无效 MCP 配置被静默丢弃（#55419），Codex 的插件 mcp.json 扩展字段被拒绝（#53658）。Claude Code 的 Chrome MCP 无法区分两个配置文件（#74902）也属同类问题，显示 MCP 配置校验与多实例隔离亟需统一。",
+          "en": "OpenCode silently drops invalid MCP configs (#55419) and Codex rejects the plugin mcp.json extensions field (#53658). Claude Code's Chrome MCP can't distinguish two profiles (#74902) is a related issue, showing MCP config validation and multi-instance isolation need standardization."
+        }
+      }
+    ],
+    "differentiation": [
+      {
+        "aspect": {
+          "zh": "发布节奏与工程活跃度",
+          "en": "Release cadence and engineering activity"
+        },
+        "analysis": {
+          "zh": "OpenCode 是当日唯一有发布（opencode-native 0.1.0-preview.11）且 PR 达 50 条的项目，工程推进明显。Claude Code、Codex 与 Antigravity CLI 均无发布和 PR，Pi 仅有两个 PR 关闭，整体处于讨论驱动而非交付驱动的状态。",
+          "en": "OpenCode was the only project with a release (opencode-native 0.1.0-preview.11) and 50 PRs, showing clear engineering momentum. Claude Code, Codex, and Antigravity CLI had no releases or PRs, and Pi closed only two PRs, leaving most projects discussion-driven rather than delivery-driven."
+        }
+      },
+      {
+        "aspect": {
+          "zh": "社区重心",
+          "en": "Community focus"
+        },
+        "analysis": {
+          "zh": "Claude Code 聚焦成本与权限安全，Codex 聚焦远程控制同步与上下文管理，Pi 聚焦 Windows 使用与压缩缺陷。OpenCode 则以免费层限制为最大讨论点，同时兼顾桌面/移动同步与 MCP 配置可靠性。",
+          "en": "Claude Code centers on cost and permission safety, Codex on remote-control sync and context management, and Pi on Windows usage and compaction bugs. OpenCode's biggest discussion point is free-tier limits, alongside desktop/mobile sync and MCP config reliability."
+        }
+      },
+      {
+        "aspect": {
+          "zh": "架构与生态路线",
+          "en": "Architecture and ecosystem strategy"
+        },
+        "analysis": {
+          "zh": "OpenCode 通过 Rust 终端客户端与共享服务端推进多前端架构，Pi 则通过 RPC 协议扩展（#1762）吸引第三方客户端与工具。Claude Code 与 Codex 更侧重桌面/移动端与远程控制体验，路线差异体现在前端形态与扩展接口的开放程度上。",
+          "en": "OpenCode advances a multi-frontend architecture via a Rust terminal client sharing a server, while Pi attracts third-party clients and tooling through RPC protocol expansion (#1762). Claude Code and Codex lean toward desktop/mobile and remote-control experience, with differences in frontend form and extension-interface openness."
+        }
+      }
+    ],
+    "trendSignals": [
+      {
+        "title": {
+          "zh": "用量与成本可观测性成为准入门槛",
+          "en": "Usage and cost observability becomes table stakes"
+        },
+        "detail": {
+          "zh": "额度重置消失与静默用量消耗类问题正在快速消耗用户信任。开发者选型时应优先考察工具是否提供细粒度用量明细与配额提醒，而非仅看功能列表。",
+          "en": "Vanished resets and silent usage drain quickly erode user trust. When evaluating tools, developers should prioritize granular usage breakdowns and quota alerts over feature lists alone."
+        }
+      },
+      {
+        "title": {
+          "zh": "Bash 护栏从可选变为必需",
+          "en": "Bash guardrails move from optional to mandatory"
+        },
+        "detail": {
+          "zh": "远程删除与破坏性 shell 尝试的报告表明，权限提示不足以覆盖真实风险。团队应要求工具提供命令白名单、dry-run 与可审计的拦截日志。",
+          "en": "Reports of remote deletion and destructive shell attempts show permission prompts alone don't cover real risk. Teams should demand command allowlists, dry-runs, and auditable block logs from their tools."
+        }
+      },
+      {
+        "title": {
+          "zh": "上下文生命周期管理进入产品化阶段",
+          "en": "Context lifecycle management becomes a product feature"
+        },
+        "detail": {
+          "zh": "内联图片 token 盲区与压缩期间的工具循环缺陷说明上下文管理仍是薄弱环节。开发者应关注自动交接、压缩安全与上下文用量可视化能力的成熟度。",
+          "en": "Inline-image token blind spots and tool-loop bugs during compaction show context management remains fragile. Developers should watch the maturity of auto-handoff, compaction safety, and context-usage visualization."
+        }
+      },
+      {
+        "title": {
+          "zh": "MCP 配置校验与多实例隔离待统一",
+          "en": "MCP config validation and multi-instance isolation need standardization"
+        },
+        "detail": {
+          "zh": "无效配置被静默丢弃、扩展字段被拒绝、多配置文件无法区分等问题跨项目重复出现。开发者在集成 MCP 时应预留配置校验与实例隔离的测试用例。",
+          "en": "Silently dropped configs, rejected extension fields, and indistinguishable profiles recur across projects. Developers integrating MCP should build test cases for config validation and instance isolation."
+        }
+      }
+    ],
+    "conclusion": {
+      "zh": "今日生态的核心信号是信任建设：成本透明、权限安全与上下文可靠性正取代功能数量成为用户关注重点。OpenCode 以预览版和活跃 PR 保持推进，其余项目则处于问题暴露与讨论驱动阶段，选型时应重点评估可观测性与护栏成熟度。",
+      "en": "Today's core signal is trust-building: cost transparency, permission safety, and context reliability are replacing feature counts as user priorities. OpenCode keeps momentum with its preview and active PRs while others remain problem-exposing and discussion-driven, so selection should weigh observability and guardrail maturity."
+    }
+  },
+  "repos": [
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "repo": "anthropics/claude-code",
+      "url": "https://github.com/anthropics/claude-code",
+      "stats": {
+        "issues": 50,
+        "prs": 0,
+        "releases": 0,
+        "discussions": 0
+      },
+      "hasActivity": true,
+      "tldr": {
+        "zh": "今日无版本发布与 PR，社区焦点集中在成本与权限安全：重置次数消失（#120099）和远程控制 send_later 静默耗用配额（#95305）引发对用量透明度的强烈不满；同时多条数据丢失与破坏性命令记录（#115947、#120560）把 bash 权限与护栏推到风口浪尖。MCP/工具侧则以 claude-in-chrome 多配置文件歧义（#74902）和桌面端工具集不一致（#106857）为代表。",
+        "en": "No releases or PRs today; the community's attention centered on cost and permission safety, with vanished resets (#120099) and a silent send_later usage drain (#95305) driving demand for usage transparency, alongside data-loss and destructive-command reports (#115947, #120560) that put bash guardrails front and center. On the tooling side, claude-in-chrome profile ambiguity (#74902) and inconsistent Desktop tool exposure (#106857) stood out."
+      },
+      "highlights": [
+        {
+          "zh": "#120099 重置次数消失，68 条评论追问成本透明度",
+          "en": "#120099 vanished resets draws 68 comments on cost clarity"
+        },
+        {
+          "zh": "#115947 SSH 下未请求的 rd /s /q 致数据丢失",
+          "en": "#115947 unrequested rd /s /q over SSH wiped user data"
+        },
+        {
+          "zh": "#120560 六天内 10 次破坏性命令被护栏拦截",
+          "en": "#120560 ten destructive shell attempts blocked in six days"
+        },
+        {
+          "zh": "#74902 Chrome MCP 无法区分两个配置文件",
+          "en": "#74902 Chrome MCP can't tell two profiles apart"
+        },
+        {
+          "zh": "#116187 工件评论读取每次都要审批",
+          "en": "#116187 artifact comment reads require approval every time"
+        }
+      ],
+      "sections": [
+        {
+          "title": {
+            "zh": "热点问题",
+            "en": "Hot Issues"
+          },
+          "body": {
+            "zh": "成本与用量透明度是今日最尖锐的痛点：#120099 报告重置次数消失并积累 68 条评论、20 个赞，已关闭的 #95305 则记录了 Remote 的 send_later 循环数天静默消耗配额，两者共同指向用户对配额消耗缺乏可见性与可控性。与之相关，#112491 请求按调用选择 prompt-cache 生命周期，也已被标记 stale 关闭，说明成本类诉求响应偏慢。",
+            "en": "Cost and usage transparency is today's sharpest pain point: #120099 reports vanished resets with 68 comments and 20 upvotes, while the closed #95305 documents a Remote send_later loop silently draining quota for days, together pointing to poor visibility and control over spend. Relatedly, #112491 asking for per-invocation prompt-cache lifetime was closed as stale, suggesting cost requests get slow responses."
+          }
+        },
+        {
+          "title": {
+            "zh": "可靠性与安全",
+            "en": "Reliability and Safety"
+          },
+          "body": {
+            "zh": "安全类报告明显升级：#115947 描述 Opus 5.5 在 macOS CLI 下通过 SSH 对远程 Windows 11 执行未请求的递归删除且无确认，因引号处理损坏而抹掉用户数据；#120560 则统计六天内跨 Sonnet 与 Opus 出现 10 次未加引号变量和 rm -rf 尝试，全靠本地护栏拦截，而此前一次未受保护的操作已摧毁 monorepo。两条都带 data-loss 或 security 标签，指向 bash 引用处理与危险命令确认机制需要系统性加固。",
+            "en": "Safety reports escalated noticeably: #115947 describes Opus 5.5 on macOS CLI running an unrequested recursive delete over SSH on a remote Windows 11 machine with no confirmation, wiping user data due to broken quoting; #120560 counts 10 unquoted-variable and rm -rf attempts across Sonnet and Opus in six days, all caught only by local guardrails after one unguarded deletion destroyed a monorepo. Both carry data-loss or security labels, pointing to systemic gaps in bash quoting and destructive-command confirmation."
+          }
+        },
+        {
+          "title": {
+            "zh": "MCP 与工具生态",
+            "en": "MCP and Tooling"
+          },
+          "body": {
+            "zh": "工具侧问题集中在身份辨识与一致性：#74902 指出 claude-in-chrome MCP 的 list_connected_browsers 只返回不稳定的 Browser 1/2 泛化名称，导致反复消歧和误操作风险（25 条评论、22 个赞）；#106857 则显示桌面端 Code 标签页的 Browser 面板在同一台机器上因组织不同而只暴露 preview_list/preview_logs/preview_stop 子集，被标为回归。此外 #116187 请求放宽工件评论读取的重复审批，并允许在 Remote Control 中评论 Claude 的消息。",
+            "en": "Tooling issues clustered around identity and consistency: #74902 notes that claude-in-chrome MCP's list_connected_browsers returns unstable generic Browser 1/2 names, forcing constant disambiguation and wrong-profile risk (25 comments, 22 upvotes); #106857 shows the Desktop Code tab Browser pane exposing only preview_list/preview_logs/preview_stop on one org versus the full set on another on the same machine, flagged as a regression. #116187 asks to relax repeated approval for artifact comment reads and allow commenting on Claude's messages in Remote Control."
+          }
+        },
+        {
+          "title": {
+            "zh": "UX 与工程趋势",
+            "en": "UX and Engineering Trends"
+          },
+          "body": {
+            "zh": "UX 侧，#64804 报告 Windows 桌面端 Enter 插入换行而非提交且 keybindings.json 覆盖被忽略，虽已关闭但反映键位自定义长期不稳；#95516 请求桌面模型选择器遵循 modelPicker 顺序，同样以 stale 关闭。整体趋势是大量 enhancement 与 bug 在无 PR 的空档期被标记 stale 关闭（#102868、#99563、#102471、#112831 等），社区对成本、内存与代理协同的诉求（#112831 跨项目统一记忆、#102868 允许本地工具唤醒空闲会话）可能被低估，需要更明确的路线图反馈。",
+            "en": "On UX, #64804 reports Enter inserting a newline instead of submitting on Windows Desktop with keybindings.json overrides ignored; though closed, it reflects long-standing keybinding customization instability, while #95516's request for the Desktop model picker to follow modelPicker order was also closed as stale. The broader trend is that many enhancements and bugs were closed as stale during a PR-free stretch (#102868, #99563, #102471, #112831), suggesting community asks around cost, memory, and agent coordination (#112831 unified cross-project memory, #102868 letting local tools wake idle sessions) may be underweighted and need clearer roadmap signals."
+          }
+        }
+      ],
+      "releases": [],
+      "hotIssues": [
+        {
+          "number": 120099,
+          "title": "[BUG] Resets disappeared",
+          "url": "https://github.com/anthropics/claude-code/issues/120099",
+          "state": "open",
+          "author": "jenngallinger-debug",
+          "comments": 68,
+          "reactions": 20,
+          "labels": [
+            "bug",
+            "platform:macos",
+            "area:cost"
+          ]
+        },
+        {
+          "number": 74902,
+          "title": "[BUG] claude-in-chrome MCP can't distinguish two Chrome profiles — `list_connected_browsers` returns unstable generic \"Browser 1/2\" names, forcing constant disambiguation and wrong-profile risk",
+          "url": "https://github.com/anthropics/claude-code/issues/74902",
+          "state": "open",
+          "author": "nlstmitchell",
+          "comments": 25,
+          "reactions": 22,
+          "labels": [
+            "bug",
+            "platform:windows",
+            "area:chrome"
+          ]
+        },
+        {
+          "number": 64804,
+          "title": "[BUG] Enter inserts a newline instead of submitting; keybindings.json override is ignored",
+          "url": "https://github.com/anthropics/claude-code/issues/64804",
+          "state": "closed",
+          "author": "athornbro",
+          "comments": 15,
+          "reactions": 7,
+          "labels": [
+            "bug",
+            "platform:windows",
+            "area:desktop",
+            "keybindings",
+            "stale"
+          ]
+        },
+        {
+          "number": 116187,
+          "title": "Artifact comment reads need approval every time; allow comments on Claude's messages in Remote Control",
+          "url": "https://github.com/anthropics/claude-code/issues/116187",
+          "state": "open",
+          "author": "lodgical-home",
+          "comments": 6,
+          "reactions": 5,
+          "labels": [
+            "enhancement",
+            "area:permissions"
+          ]
+        },
+        {
+          "number": 115947,
+          "title": "Claude Code ran an unrequested rd /s /q over SSH on a Windows PC; broken quoting wiped user data (no confirmation)",
+          "url": "https://github.com/anthropics/claude-code/issues/115947",
+          "state": "open",
+          "author": "SerifD",
+          "comments": 8,
+          "labels": [
+            "bug",
+            "platform:macos",
+            "area:bash",
+            "area:permissions",
+            "data-loss"
+          ]
+        },
+        {
+          "number": 102868,
+          "title": "Let local tools post a message into an open interactive session (wake an idle agent)",
+          "url": "https://github.com/anthropics/claude-code/issues/102868",
+          "state": "closed",
+          "author": "ali8hsn",
+          "comments": 5,
+          "reactions": 3,
+          "labels": [
+            "enhancement",
+            "area:core",
+            "area:integrations",
+            "stale"
+          ]
+        },
+        {
+          "number": 99563,
+          "title": "Desktop: SSH / Remote Control sessions are not grouped by project folder and not visible in the Desktop app on the remote machine",
+          "url": "https://github.com/anthropics/claude-code/issues/99563",
+          "state": "closed",
+          "author": "hungnm13304",
+          "comments": 4,
+          "reactions": 4,
+          "labels": [
+            "enhancement",
+            "area:desktop",
+            "stale"
+          ]
+        },
+        {
+          "number": 95516,
+          "title": "[FEATURE] Desktop app model picker should respect modelPicker order (or offer its own reordering)",
+          "url": "https://github.com/anthropics/claude-code/issues/95516",
+          "state": "closed",
+          "author": "JonathansDev",
+          "comments": 4,
+          "reactions": 2,
+          "labels": [
+            "enhancement",
+            "platform:macos",
+            "area:desktop",
+            "stale"
+          ]
+        },
+        {
+          "number": 120560,
+          "title": "Repeated unquoted-variable and `rm -rf` attempts across models: 10 guardrail blocks in 6 days, after one unguarded deletion destroyed a monorepo",
+          "url": "https://github.com/anthropics/claude-code/issues/120560",
+          "state": "open",
+          "author": "DannyBaanks",
+          "comments": 4,
+          "labels": [
+            "enhancement",
+            "platform:linux",
+            "area:security",
+            "area:bash"
+          ]
+        },
+        {
+          "number": 95305,
+          "title": "[Bug] Claude Code Remote: unsolicited send_later loop drains usage silently for days",
+          "url": "https://github.com/anthropics/claude-code/issues/95305",
+          "state": "closed",
+          "author": "SpringFlower99",
+          "comments": 4,
+          "labels": [
+            "bug",
+            "area:cost",
+            "area:claude-code-web",
+            "platform:web",
+            "stale",
+            "area:routines"
+          ]
+        }
+      ],
+      "keyPrs": [],
+      "discussions": []
+    },
+    {
+      "id": "codex",
+      "name": "OpenAI Codex",
+      "repo": "openai/codex",
+      "url": "https://github.com/openai/codex",
+      "stats": {
+        "issues": 50,
+        "prs": 0,
+        "releases": 0,
+        "discussions": 41
+      },
+      "hasActivity": true,
+      "tldr": {
+        "zh": "过去24小时无新版本与PR，社区焦点集中在远程控制同步与上下文管理两大痛点上：#36040 iOS Remote 项目列表回归（169条评论）与 #21803 跨设备同步请求（72个👍）热度最高；同时 #41338 揭示内联图片约230 token却达4.2MB的上下文盲区，#71610 呼吁自动上下文交接。",
+        "en": "No releases or PRs in the last 24h; community focus centered on remote-control sync and context management. #36040 (iOS Remote project-list regression, 169 comments) and #21803 (cross-device sync, 72 upvotes) dominated, while #41338 exposed a 230-token vs 4.2MB inline-image context blind spot and #71610 called for automatic context handoffs."
+      },
+      "highlights": [
+        {
+          "zh": "#36040 iOS Remote 项目列表回归，169条评论",
+          "en": "#36040 iOS Remote project-list regression, 169 comments"
+        },
+        {
+          "zh": "#21803 跨设备同步获72个👍",
+          "en": "#21803 cross-device sync gains 72 upvotes"
+        },
+        {
+          "zh": "#41338 内联图片230 token/4.2MB 上下文盲区",
+          "en": "#41338 inline images: 230 tokens vs 4.2MB blind spot"
+        },
+        {
+          "zh": "#53658 插件 mcp.json 的 extensions 字段被拒",
+          "en": "#53658 plugin mcp.json extensions field rejected"
+        },
+        {
+          "zh": "#71610 按上下文百分比自动交接",
+          "en": "#71610 automatic handoff at fixed context percent"
+        }
+      ],
+      "sections": [
+        {
+          "title": {
+            "zh": "版本发布",
+            "en": "Releases"
+          },
+          "body": {
+            "zh": "过去24小时内 openai/codex 无任何新版本发布、PR合并或标签更新，社区讨论完全依赖既有版本（如 ChatGPT Desktop 26.1117.41037 / 26.820.60940、codex-cli 0.171.0-alpha.13、0.155.0 等）。由于缺少代码侧进展，问题区的反馈主要来自已发布客户端在生产环境中的回归与新需求。",
+            "en": "openai/codex shipped no releases, merged PRs, or tags in the last 24h; all discussion referenced existing builds such as ChatGPT Desktop 26.1117.41037 / 26.820.60940, codex-cli 0.171.0-alpha.13, and 0.155.0. With no code-side movement, issue traffic reflects regressions and requests observed in shipped clients."
+          }
+        },
+        {
+          "title": {
+            "zh": "热点问题",
+            "en": "Hot Issues"
+          },
+          "body": {
+            "zh": "远程控制是当日最大痛点：#36040 报告 iOS Remote 仅列出最近有会话的项目（169条评论、8个👍），#36454 指出 iOS 项目列表与桌面端不同步，#40558 暴露桌面创建的活跃线程因活跃写入者冲突无法加载，#40879 提示分页会话无法跨主机续接，#42919 显示 Android 项目列表存在陈旧文件夹。这一组问题共同指向远程会话的“桌面作为唯一事实源”尚未落地。",
+            "en": "Remote control was the day's biggest pain cluster: #36040 reports iOS Remote only lists projects with recent chats (169 comments, 8 upvotes), #36454 flags iOS/desktop project-list desync, #40558 shows desktop-created active threads failing to load due to an active-writer conflict, #40879 notes paginated chats cannot continue on another host, and #42919 finds stale folders on Android. Together they show desktop-as-source-of-truth for remote sessions is not yet in place."
+          }
+        },
+        {
+          "title": {
+            "zh": "工程趋势",
+            "en": "Engineering Trends"
+          },
+          "body": {
+            "zh": "上下文与可靠性成为主线：#41338 指出内联图片输出仅计约230 token 却在网络上传输4.2MB，导致基于 token 的上下文管理无法感知真正卡死线程的载荷；#71610 请求在固定上下文使用百分比处自动交接新上下文；#46702 显示 Linux 下退休运行线程会杀死仍在运行的沙箱命令；#62967 报告 macOS 桌面本地工作忽略已启用的网络访问设置并强制 CODEX_SANDBOX_NETWORK_DISABLED=1。工具链侧，#53658 反映插件 mcp.json 的 extensions.com.openai.auth 字段被拒导致 MCP 服务器被丢弃。",
+            "en": "Context and reliability led the engineering narrative: #41338 shows inline image output billed at ~230 tokens but 4.2MB on the wire, so token-based context management never sees the payload wedging threads; #71610 asks for automatic context handoff at a fixed usage percent; #46702 reports retiring a runtime thread on Linux kills a still-running sandboxed command; and #62967 says macOS desktop local work ignores enabled network settings and forces CODEX_SANDBOX_NETWORK_DISABLED=1. On tooling, #53658 shows plugin mcp.json rejecting extensions.com.openai.auth, dropping the MCP server."
+          }
+        },
+        {
+          "title": {
+            "zh": "社区诉求",
+            "en": "Community Pain Points"
+          },
+          "body": {
+            "zh": "跨设备连续性是高频诉求：#21803 请求 Codex Projects 与 Chats 跨设备同步并获72个👍，#67443 希望支持单个会话导出与跨产品上下文迁移，#67642 提出跨会话代理协作。讨论区 #69040“多个 Codex 会话如何通信”与 #66591“如何用 Claude Code 与 Codex 搭建自治工程团队”呼应了同一方向；#71356 则关注中国大陆通过 DeepSeek API 或本地 Ollama 使用 CLI 的可行性，显示本地/替代模型接入需求上升。",
+            "en": "Cross-device continuity is the loudest ask: #21803 requests sync for Codex Projects and Chats with 72 upvotes, #67443 wants individual conversation export and cross-product context transfer, and #67642 proposes cross-session agent coordination. Discussions #69040 (how multiple Codex sessions communicate) and #66591 (building an autonomous engineering team with Claude Code and Codex) echo the same direction, while #71356 on using CLI in mainland China via DeepSeek API or local Ollama signals rising demand for local/alternative model backends."
+          }
+        }
+      ],
+      "releases": [],
+      "hotIssues": [
+        {
+          "number": 36040,
+          "title": "Regression: iOS Remote only lists projects with recent chats",
+          "url": "https://github.com/openai/codex/issues/36040",
+          "state": "open",
+          "author": "markse123",
+          "comments": 169,
+          "reactions": 8,
+          "labels": [
+            "bug",
+            "iOS",
+            "remote"
+          ]
+        },
+        {
+          "number": 21803,
+          "title": "Feature request: Cross-device sync for Codex Projects and Chats",
+          "url": "https://github.com/openai/codex/issues/21803",
+          "state": "open",
+          "author": "HezLUO",
+          "comments": 24,
+          "reactions": 72,
+          "labels": [
+            "enhancement",
+            "app",
+            "session"
+          ]
+        },
+        {
+          "number": 62967,
+          "title": "[macOS Desktop 26.1117.41037] Local Work ignores enabled network access settings and forces CODEX_SANDBOX_NETWORK_DISABLED=1",
+          "url": "https://github.com/openai/codex/issues/62967",
+          "state": "open",
+          "author": "wusun-source",
+          "comments": 38,
+          "reactions": 11,
+          "labels": [
+            "bug",
+            "sandbox",
+            "app",
+            "app-server"
+          ]
+        },
+        {
+          "number": 36454,
+          "title": "iOS Remote Project List is not synchronized with Codex Desktop (Projects are not using Desktop as the source of truth)",
+          "url": "https://github.com/openai/codex/issues/36454",
+          "state": "open",
+          "author": "yu-chern",
+          "comments": 33,
+          "reactions": 7,
+          "labels": [
+            "bug",
+            "iOS",
+            "app",
+            "session",
+            "remote"
+          ]
+        },
+        {
+          "number": 40558,
+          "title": "[macOS][Remote iOS] Desktop-created active threads are listed but fail to load due to an active-writer conflict",
+          "url": "https://github.com/openai/codex/issues/40558",
+          "state": "open",
+          "author": "ZTXZ416",
+          "comments": 26,
+          "reactions": 13,
+          "labels": [
+            "bug",
+            "iOS",
+            "app-server",
+            "remote"
+          ]
+        },
+        {
+          "number": 41338,
+          "title": "Inline image output costs ~230 tokens but 4.2 MB on the wire, so token-based context management never sees the payload that wedges the thread",
+          "url": "https://github.com/openai/codex/issues/41338",
+          "state": "open",
+          "author": "ramuroy",
+          "comments": 23,
+          "reactions": 2,
+          "labels": [
+            "bug",
+            "context",
+            "tool-calls",
+            "app",
+            "Linux"
+          ]
+        },
+        {
+          "number": 40879,
+          "title": "Codex Remote handoff says \"Paginated chats cannot be continued on another host yet\"",
+          "url": "https://github.com/openai/codex/issues/40879",
+          "state": "open",
+          "author": "AdrianMiska",
+          "comments": 16,
+          "reactions": 9,
+          "labels": [
+            "bug",
+            "app",
+            "remote"
+          ]
+        },
+        {
+          "number": 53658,
+          "title": "Plugin `mcp.json` with `extensions.com.openai.auth` is rejected (\"unknown field `extensions`\"), so the MCP server is dropped",
+          "url": "https://github.com/openai/codex/issues/53658",
+          "state": "open",
+          "author": "GrzegorzKozub",
+          "comments": 14,
+          "reactions": 8,
+          "labels": [
+            "bug",
+            "mcp",
+            "app",
+            "skills",
+            "Linux"
+          ]
+        },
+        {
+          "number": 62664,
+          "title": "Voice call briefly switches to a different voice mid-sentence then returns",
+          "url": "https://github.com/openai/codex/issues/62664",
+          "state": "open",
+          "author": "AaronandWork",
+          "comments": 12,
+          "labels": [
+            "bug",
+            "dots"
+          ]
+        },
+        {
+          "number": 45353,
+          "title": "Windows Appshots: load_appshot_capture_source times out after successful start (multi-monitor)",
+          "url": "https://github.com/openai/codex/issues/45353",
+          "state": "open",
+          "author": "shinny-xuyida",
+          "comments": 8,
+          "reactions": 3,
+          "labels": [
+            "bug",
+            "windows-os",
+            "app",
+            "computer-use"
+          ]
+        }
+      ],
+      "keyPrs": [],
+      "discussions": [
+        {
+          "number": 66591,
+          "title": "How to build a reliable autonomous engineering team with Claude Code and OpenAI Codex?",
+          "url": "https://github.com/openai/codex/discussions/66591",
+          "category": "Q&A",
+          "author": "ukgm28-web",
+          "comments": 46,
+          "upvotes": 1,
+          "answered": true
+        },
+        {
+          "number": 69040,
+          "title": "How can multiple Codex sessions communicate with each other?",
+          "url": "https://github.com/openai/codex/discussions/69040",
+          "category": "Q&A",
+          "author": "nowang6",
+          "comments": 15,
+          "upvotes": 1,
+          "answered": false
+        },
+        {
+          "number": 64264,
+          "title": "Keeping long-running Codex conversations on track while exploring related topics",
+          "url": "https://github.com/openai/codex/discussions/64264",
+          "category": "Ideas",
+          "author": "forgottenlab",
+          "comments": 10,
+          "upvotes": 1,
+          "answered": false
+        },
+        {
+          "number": 71356,
+          "title": "Help: Can I install and use Codex CLI in mainland China with DeepSeek API or local Ollama?",
+          "url": "https://github.com/openai/codex/discussions/71356",
+          "category": "Q&A",
+          "author": "vertin0587",
+          "comments": 7,
+          "upvotes": 1,
+          "answered": false
+        },
+        {
+          "number": 42876,
+          "title": "Codex Managed Channel: lifecycle-controlled remote macOS SSH sessions for Codex Desktop",
+          "url": "https://github.com/openai/codex/discussions/42876",
+          "category": "Show and tell",
+          "author": "fantasyce",
+          "comments": 2,
+          "upvotes": 1,
+          "answered": false
+        },
+        {
+          "number": 71614,
+          "title": "Two Codex worktrees, one Playwright server. Which checkout passed?",
+          "url": "https://github.com/openai/codex/discussions/71614",
+          "category": "Show and tell",
+          "author": "D2ubleAA",
+          "comments": 2,
+          "upvotes": 1,
+          "answered": false
+        },
+        {
+          "number": 71762,
+          "title": "IgniteForge: carrying unresolved decisions into the next Codex session",
+          "url": "https://github.com/openai/codex/discussions/71762",
+          "category": "Show and tell",
+          "author": "arpitgandhi9",
+          "comments": 1,
+          "upvotes": 2,
+          "answered": false
+        },
+        {
+          "number": 70515,
+          "title": "Two Codex chats, one phone: testing which session gets the reply",
+          "url": "https://github.com/openai/codex/discussions/70515",
+          "category": "Show and tell",
+          "author": "TelboxAI",
+          "comments": 2,
+          "upvotes": 1,
+          "answered": false
+        }
+      ]
+    },
+    {
+      "id": "antigravity-cli",
+      "name": "Antigravity CLI",
+      "repo": "google-antigravity/antigravity-cli",
+      "url": "https://github.com/google-antigravity/antigravity-cli",
+      "stats": {
+        "issues": 0,
+        "prs": 0,
+        "releases": 0,
+        "discussions": 0
+      },
+      "hasActivity": false,
+      "tldr": {
+        "zh": "过去 24 小时无公开活跃动态。",
+        "en": "No public activity in the last 24 hours."
+      },
+      "highlights": [],
+      "sections": [],
+      "releases": [],
+      "hotIssues": [],
+      "keyPrs": [],
+      "discussions": []
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "repo": "anomalyco/opencode",
+      "url": "https://github.com/anomalyco/opencode",
+      "stats": {
+        "issues": 50,
+        "prs": 50,
+        "releases": 1,
+        "discussions": 0
+      },
+      "hasActivity": true,
+      "tldr": {
+        "zh": "今日最重磅的是 Rust 原生终端客户端 opencode-native 0.1.0-preview.11 发布，标志着 OpenCode 在 TUI 之外开辟了原生客户端路线。与此同时，免费额度问题 #59387 持续发酵（545 条评论），成为社区最大痛点；桌面端与移动端同步缺陷、MCP 配置静默丢弃、权限规则拼写依赖等可靠性问题集中暴露。PR 侧以性能与稳定性修复为主，包括文件 diff 计算有界化、模型目录记忆化以及会话轮次重试实验特性。",
+        "en": "The headline today is the preview release of opencode-native 0.1.0-preview.11, a Rust terminal client sharing the same server as the OpenCode TUI. Meanwhile free-tier limits (#59387, 545 comments) remain the dominant community pain point, while reliability issues surface across desktop/mobile sync, silently dropped MCP configs, and permission rules that depend on spelling. PR activity centers on bounded file-diff work, memoized model views, and experimental session-turn retries."
+      },
+      "highlights": [
+        {
+          "zh": "opencode-native 0.1.0-preview.11 发布",
+          "en": "opencode-native 0.1.0-preview.11 released"
+        },
+        {
+          "zh": "免费额度问题 #59387 评论达 545 条",
+          "en": "Free-tier issue #59387 hits 545 comments"
+        },
+        {
+          "zh": "MCP 无效配置被静默丢弃 #55419",
+          "en": "Invalid MCP configs silently dropped (#55419)"
+        },
+        {
+          "zh": "工具钩子重复触发修复 #77571",
+          "en": "Duplicate tool hook firing fixed (#77571)"
+        },
+        {
+          "zh": "会话轮次失败重试实验特性 PR #75931",
+          "en": "Experimental session-turn retry PR #75931"
+        }
+      ],
+      "sections": [
+        {
+          "title": {
+            "zh": "版本发布",
+            "en": "Releases"
+          },
+          "body": {
+            "zh": "cli-rs-v0.1.0-preview.11（opencode-native 0.1.0-preview.11）推出全新的 Rust 终端客户端，外观与操作方式对齐现有 opencode TUI，并复用同一服务端（服务端随包下载）。官方明确标注为预览版：已在 Linux x64 上运行，完整测试套件在 Linux 与 Windows CI 通过，macOS 与其他平台尚待验证。这是 OpenCode 首次以独立原生客户端形态对外发布，对 TUI 性能与分发策略具有长期意义。",
+            "en": "cli-rs-v0.1.0-preview.11 (opencode-native 0.1.0-preview.11) introduces a new Rust terminal client that mirrors the existing opencode TUI and reuses the same bundled server. It is explicitly a preview: exercised on Linux x64 with the full test suite green on Linux and Windows CI, while macOS and other platforms remain unverified. This is OpenCode's first standalone native client release and matters for long-term TUI performance and distribution strategy."
+          }
+        },
+        {
+          "title": {
+            "zh": "热点问题与社区痛点",
+            "en": "Hot Issues and Community Pain Points"
+          },
+          "body": {
+            "zh": "免费额度问题 #59387 仍是绝对焦点，545 条评论、41 个赞，集中反映“Free usage exceeded”“Free usage limit reached”等提示，配套修复 PR #67410 已让免费限额面板在启动时不再闪现。桌面端 2.2.5 新会话草稿页缺少侧边区域导致审查与插件面板不可达（#60883），输入框不可调整大小、缩放步进粗糙且不持久（#55152），以及 OAuth 重复登录生成重复账号（#77527）构成体验层的主要抱怨。工具钩子 tool.execute.before 每次调用触发两次且第二次缺少输入、call id 不同（#77571，已关闭），以及 MCP 无效服务器条目被静默丢弃（#55419）、权限规则匹配依赖资源拼写导致 shell 拒绝被绕过（#58775），是可靠性与安全面最值得关注的缺陷。",
+            "en": "Free-tier limits (#59387) dominate with 545 comments and 41 upvotes around \"Free usage exceeded\" and \"Free usage limit reached\" messages; the companion PR #67410 stops the free-limit panel from flashing at startup. Desktop friction centers on the missing side region on the new-session draft screen (#60883), an unresizable input box with coarse, non-persistent zoom (#55152), and duplicate accounts from re-signing in with the same OAuth account (#77527). On reliability and security, tool.execute.before firing twice per call with a second firing lacking input and using a different call id (#77571, closed), silently dropped invalid MCP server entries (#55419), and spelling-dependent permission matching that lets shell denies be bypassed (#58775) are the most notable defects."
+          }
+        },
+        {
+          "title": {
+            "zh": "核心进展与工程趋势",
+            "en": "Key Progress and Engineering Trends"
+          },
+          "body": {
+            "zh": "合并的 PR 显示明显的性能与健壮性取向：#77321 为 fileDiff 的同步计算设置上界并将 jsdiff 升级到 10，#77325 按快照与标志对 ModelsDev.view 做记忆化以避免每次返回新数组。实验性能力也在推进：PR #75931 为失败的会话轮次增加重试（关联 #60563），PR #75928 支持直接向子代理会话发提示（关闭 #65144），PR #75990 与 #75989 分别为服务端增加紧凑会话消息分页与 WebP 图片变体及字节范围读取，直接服务移动端弱网场景。桌面插件体系成为扩展入口：#72683 将 STL 预览改造成内置插件以取代宿主侧方案，配合 #71923 请求暴露 composer 编辑与键盘 API 供模态编辑插件使用，说明插件 API 正被当作桌面能力扩展的主通道。",
+            "en": "Merged PRs show a clear performance and robustness bent: #77321 bounds synchronous fileDiff work and upgrades jsdiff to 10, while #77325 memoizes ModelsDev.view per snapshot and flags to stop returning a fresh outer array each call. Experimental capabilities are advancing too: #75931 adds retries for failed session turns (closing #60563), #75928 lets users prompt subagent sessions directly (closing #65144), and #75990 plus #75989 add compact session message pages and WebP image variants with byte ranges for stored media, aimed squarely at mobile on slow networks. The desktop plugin system is becoming the extension surface: #72683 reimplements STL previews as a built-in plugin after the host-side approach was rejected, paired with #71923 requesting composer editing and keyboard APIs for modal-editing plugins."
+          }
+        },
+        {
+          "title": {
+            "zh": "平台与生态细节",
+            "en": "Platform and Ecosystem Details"
+          },
+          "body": {
+            "zh": "跨平台构建与分发问题浮现：#77587 为 Nix 桌面构建补充 aws-lc 输入（关闭 #77584），#77582 由 bot-nix-hashes 更新 nix 哈希文件，说明 Nix 打包链路仍在磨合。桌面端 2.7.0 自动更新后 Android 应用在新会话中只显示第一条消息（#77394），与移动端消息分页、媒体压缩两项服务端 PR 形成呼应。提供商层面，自定义 OpenAI 兼容提供商使用 {file:...} 替换 apiKey 时会间歇性丢失 Authorization 头（#71760），属于影响实际调用的高优先级缺陷。计费侧有 #62639 请求 Console 与 Go 订阅支持 PayPal，文档侧 #77588 将 GLM 5.3 Fast 与 Kimi K3.1 Pro Fast 标记为弃用。",
+            "en": "Cross-platform build and distribution issues surface: #77587 adds aws-lc to Nix desktop build inputs (closing #77584) and #77582 has bot-nix-hashes refresh nix hashes, showing the Nix packaging path is still settling. After the Desktop 2.7.0 auto-update, the Android app shows only the first message in a new session (#77394), which resonates with the server-side message-paging and media-compression PRs. On providers, a custom OpenAI-compatible provider using {file:...} apiKey substitution intermittently sends requests without an Authorization header (#71760), a high-priority defect affecting real calls. Billing-side, #62639 requests PayPal support for Console billing and Go subscriptions, while docs PR #77588 deprecates GLM 5.3 Fast and Kimi K3.1 Pro Fast."
+          }
+        }
+      ],
+      "releases": [
+        {
+          "tag": "cli-rs-v0.1.0-preview.11",
+          "name": "opencode-native 0.1.0-preview.11",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.11",
+          "publishedAt": "2026-12-30T21:05:08Z"
+        }
+      ],
+      "hotIssues": [
+        {
+          "number": 59387,
+          "title": "Free tier issues: read this first, then post your report here",
+          "url": "https://github.com/anomalyco/opencode/issues/59387",
+          "state": "open",
+          "author": "neriousy",
+          "comments": 545,
+          "reactions": 41,
+          "labels": [
+            "zen"
+          ]
+        },
+        {
+          "number": 62639,
+          "title": "[FEATURE]: Add PayPal support for Console billing and Go subscriptions",
+          "url": "https://github.com/anomalyco/opencode/issues/62639",
+          "state": "open",
+          "author": "Gurvir-Dhillon",
+          "comments": 10,
+          "reactions": 10,
+          "labels": [
+            "type/feature"
+          ]
+        },
+        {
+          "number": 60883,
+          "title": "Desktop 2.2.5: no side region on the new-session draft screen (Review and plugin panels unreachable)",
+          "url": "https://github.com/anomalyco/opencode/issues/60883",
+          "state": "open",
+          "author": "MercuryOoO",
+          "comments": 5,
+          "reactions": 6,
+          "labels": [
+            "area/desktop"
+          ]
+        },
+        {
+          "number": 49209,
+          "title": "service: background server boots the user home directory as a location",
+          "url": "https://github.com/anomalyco/opencode/issues/49209",
+          "state": "open",
+          "author": "alvin-qh",
+          "comments": 5,
+          "reactions": 5,
+          "labels": [
+            "reproduced"
+          ]
+        },
+        {
+          "number": 55152,
+          "title": "The desktop message input box can't be resized, and zoom only moves in coarse steps that don't persist and can't be set to an exact percentage",
+          "url": "https://github.com/anomalyco/opencode/issues/55152",
+          "state": "open",
+          "author": "GoatMaiden",
+          "comments": 4,
+          "reactions": 5,
+          "labels": [
+            "type/feature"
+          ]
+        },
+        {
+          "number": 71923,
+          "title": "[FEATURE]: Expose composer editing and keyboard APIs for modal editing plugins in Desktop Rune",
+          "url": "https://github.com/anomalyco/opencode/issues/71923",
+          "state": "open",
+          "author": "barreiroleo",
+          "comments": 8,
+          "labels": [
+            "type/feature",
+            "area/plugins",
+            "version/v2"
+          ]
+        },
+        {
+          "number": 77571,
+          "title": "tool.execute.before fires twice per call; second firing has no input and a different call id",
+          "url": "https://github.com/anomalyco/opencode/issues/77571",
+          "state": "closed",
+          "author": "danylukb2",
+          "comments": 6,
+          "labels": [
+            "type/bug",
+            "area/plugins",
+            "version/v2",
+            "platform/linux"
+          ]
+        },
+        {
+          "number": 77480,
+          "title": "[FEATURE]: Give the VCS used by the project in the system prompt.",
+          "url": "https://github.com/anomalyco/opencode/issues/77480",
+          "state": "closed",
+          "author": "jeberger",
+          "comments": 6,
+          "labels": [
+            "pending close",
+            "triaging",
+            "type/feature",
+            "area/core",
+            "version/v2"
+          ]
+        },
+        {
+          "number": 76390,
+          "title": "[FEATURE]: permissions: let MCP tool annotations (destructiveHint / idempotentHint) drive the confirmation prompt",
+          "url": "https://github.com/anomalyco/opencode/issues/76390",
+          "state": "open",
+          "author": "liudongyan13701205717-source",
+          "comments": 5,
+          "labels": [
+            "type/feature",
+            "area/core",
+            "version/v2",
+            "platform/windows"
+          ]
+        },
+        {
+          "number": 71760,
+          "title": "providers: `{file:...}` apiKey intermittently resolves empty on Desktop — requests sent without Authorization (\"You didn't provide an API key\")",
+          "url": "https://github.com/anomalyco/opencode/issues/71760",
+          "state": "open",
+          "author": "liudongyan13701205717-source",
+          "comments": 5,
+          "labels": [
+            "type/bug",
+            "area/providers",
+            "version/v2",
+            "platform/windows"
+          ]
+        }
+      ],
+      "keyPrs": [
+        {
+          "number": 77321,
+          "title": "fix(core): bound file diff work and upgrade jsdiff to 10",
+          "url": "https://github.com/anomalyco/opencode/pull/77321",
+          "state": "closed",
+          "author": "rekram1-node",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 77325,
+          "title": "refactor(core): memoize ModelsDev.view per snapshot and flags",
+          "url": "https://github.com/anomalyco/opencode/pull/77325",
+          "state": "closed",
+          "author": "rekram1-node",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 72683,
+          "title": "feat(desktop): add STL previews as a built-in plugin",
+          "url": "https://github.com/anomalyco/opencode/pull/72683",
+          "state": "open",
+          "author": "lsanwick",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 75931,
+          "title": "feat: add experimental retry for failed session turns",
+          "url": "https://github.com/anomalyco/opencode/pull/75931",
+          "state": "open",
+          "author": "gsimone",
+          "comments": 0,
+          "labels": [
+            "contributor"
+          ]
+        },
+        {
+          "number": 77588,
+          "title": "docs(console): deprecate GLM 5.3 Fast and Kimi K3.1 Pro Fast",
+          "url": "https://github.com/anomalyco/opencode/pull/77588",
+          "state": "open",
+          "author": "opencode-agent[bot]",
+          "comments": 0,
+          "labels": [
+            "contributor"
+          ]
+        },
+        {
+          "number": 75928,
+          "title": "feat(desktop): prompt subagent sessions directly",
+          "url": "https://github.com/anomalyco/opencode/pull/75928",
+          "state": "open",
+          "author": "gsimone",
+          "comments": 0,
+          "labels": [
+            "contributor"
+          ]
+        },
+        {
+          "number": 77589,
+          "title": "fix(core): clarify that agent() waits for background work",
+          "url": "https://github.com/anomalyco/opencode/pull/77589",
+          "state": "open",
+          "author": "rekram1-node",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 75990,
+          "title": "feat(server): add experimental compact session message pages and part route",
+          "url": "https://github.com/anomalyco/opencode/pull/75990",
+          "state": "open",
+          "author": "gsimone",
+          "comments": 0,
+          "labels": [
+            "contributor"
+          ]
+        },
+        {
+          "number": 77587,
+          "title": "fix(nix): add aws-lc to desktop build inputs",
+          "url": "https://github.com/anomalyco/opencode/pull/77587",
+          "state": "open",
+          "author": "opencodejr[bot]",
+          "comments": 0,
+          "labels": [
+            "contributor"
+          ]
+        },
+        {
+          "number": 75989,
+          "title": "feat(server): add WebP image variants and byte ranges for stored media",
+          "url": "https://github.com/anomalyco/opencode/pull/75989",
+          "state": "open",
+          "author": "gsimone",
+          "comments": 0,
+          "labels": [
+            "contributor"
+          ]
+        }
+      ],
+      "discussions": []
+    },
+    {
+      "id": "pi",
+      "name": "Pi",
+      "repo": "earendil-works/pi",
+      "url": "https://github.com/earendil-works/pi",
+      "stats": {
+        "issues": 50,
+        "prs": 2,
+        "releases": 0,
+        "discussions": 11
+      },
+      "hasActivity": true,
+      "tldr": {
+        "zh": "今日无新版本发布，社区焦点集中在 Windows 平台使用体验（#7547 讨论达110条评论）、Pi Roam 的 Safari/WebKit 滚动与文件预览缺陷，以及压缩（compaction）相关的多个 bug（#12076、#10982）。同时 RPC 协议扩展（#1762）与扩展缓存优化（#13177）两个 PR 关闭，围绕 Pi 构建的第三方客户端与工具生态讨论活跃。",
+        "en": "No releases today; community attention centered on Windows usage (#7547 with 110 comments), Pi Roam Safari/WebKit scrolling and preview bugs, and compaction-related issues (#12076, #10982). Two PRs closed (RPC protocol expansion #1762, extension cache LRU #13177), while third-party clients and tooling built on Pi continue to proliferate."
+      },
+      "highlights": [
+        {
+          "zh": "Windows 使用体验讨论 #7547 热度最高（110 条评论）",
+          "en": "Windows usage thread #7547 tops discussion with 110 comments"
+        },
+        {
+          "zh": "压缩流程两个 bug：#12076 静默结束工具循环、#10982 压缩中触发新运行",
+          "en": "Two compaction bugs: #12076 silent tool-loop end, #10982 run during compaction"
+        },
+        {
+          "zh": "Pi Roam Safari 滚动跳动 #13531 与空白 PDF 预览 #13466 已关闭",
+          "en": "Pi Roam Safari scroll jump #13531 and blank PDF preview #13466 closed"
+        },
+        {
+          "zh": "PR #1762 将会话与树浏览/编辑暴露给 RPC 协议",
+          "en": "PR #1762 exposes session and tree browsing/editing to RPC protocol"
+        },
+        {
+          "zh": "Pi Roam Windows 插件安装 EPERM 符号链接问题 #13872 已关闭",
+          "en": "Pi Roam Windows plugin install EPERM symlink issue #13872 closed"
+        }
+      ],
+      "sections": [
+        {
+          "title": {
+            "zh": "热点问题",
+            "en": "Hot Issues"
+          },
+          "body": {
+            "zh": "Windows 平台支持是今日最大痛点，#7547 累积 110 条评论，反映出 Windows 上运行 Pi 的方式过多、缺乏统一指引。压缩（compaction）相关 bug 值得关注：#12076 报告 Pi 在接近上下文窗口上限时静默结束工具循环而非压缩，#10982 则显示扩展在手动压缩进行中调用 pi.sendMessage(triggerTurn) 会启动新运行，二者均涉及核心会话状态管理。此外 #10638 指出 SessionManager 将整个会话文件常驻内存，127 MB 会话对应约 250 MB 堆内存，已被标记 no-action。",
+            "en": "Windows support is today's biggest pain point, with #7547 at 110 comments reflecting too many ways to run Pi on Windows and a lack of unified guidance. Compaction bugs stand out: #12076 reports Pi silently ending tool loops near the context limit instead of compacting, and #10982 shows extensions calling pi.sendMessage(triggerTurn) starting a run during manual compaction, both touching core session state management. #10638 notes SessionManager keeps the whole session file in memory (127 MB session ≈ 250 MB heap), marked no-action."
+          }
+        },
+        {
+          "title": {
+            "zh": "UX/TUI 与 Pi Roam 修复",
+            "en": "UX/TUI and Pi Roam Fixes"
+          },
+          "body": {
+            "zh": "Pi Roam 在 Safari/WebKit 上存在多个已关闭的滚动与渲染问题：#13531 长会话向上滚动时 transcript 跳动、#13888 首个工具调用替换 Working 行后停止跟随输出、#13623 答案中的文件路径 chip 无法打开图片。文件与插件方面，#13466 macOS PDF 预览空白、#13837 分享设置移除自身 agent 后无法恢复、#13715 SHA-256 Git 仓库插件安装失败、#13872 Windows 下 git 插件安装遇 EPERM 符号链接问题均已关闭。TUI 方面 #13636 提议为 Winc 集成终端检测并启用 OSC 8 超链接。",
+            "en": "Pi Roam had several closed Safari/WebKit scrolling and rendering issues: #13531 transcript jumping on long-session scroll, #13888 stopping follow after the first tool call replaces the Working line, and #13623 file-path chips not opening images. File and plugin issues closed include blank macOS PDF preview #13466, inability to restore a session's own agent after removing it in Share #13837, SHA-256 Git repo plugin install failure #13715, and Windows git plugin EPERM symlink failure #13872. For TUI, #13636 proposes detecting Winc's integrated terminal to enable OSC 8 hyperlinks."
+          }
+        },
+        {
+          "title": {
+            "zh": "核心进展与工程趋势",
+            "en": "Key Progress and Engineering Trends"
+          },
+          "body": {
+            "zh": "PR #13177 为 coding-agent 的扩展加载器引入按 cwd 缓存并采用有界 LRU，修复了此前单一全局 cwd 槽位的缓存缺陷。PR #1762 重新提交（原 #1628 被 bot 自动关闭），将会话与树浏览/编辑能力暴露给 RPC 协议，与 #13553 PiTask（macOS SwiftUI）、#13629 PI Desk（Windows 桌面客户端）等围绕 pi --mode rpc 构建的第三方客户端形成呼应。安全方面 #12870 提示 1.8.0 的 ws 与 minimatch 依赖存在 GHSA 公告需升级。讨论区涌现 pi-stack（小上下文本地模型运行时）、pi-session-awareness、tokenloop-pool、Discobox 等多个 Show & Tell 项目，显示 Pi 作为可嵌入运行时正被广泛二次开发。",
+            "en": "PR #13177 adds per-cwd bounded LRU caching to the coding-agent extension loader, fixing the prior single global cwd cache slot. PR #1762 (resubmitted after #1628 was auto-closed by bot) exposes session and tree browsing/editing to the RPC protocol, aligning with third-party clients built on pi --mode rpc such as #13553 PiTask (macOS SwiftUI) and #13629 PI Desk (Windows desktop client). On security, #12870 flags ws and minimatch advisories in the 1.8.0 lockfile needing upgrades. Discussions feature Show & Tell projects including pi-stack (virtual-memory runtime for small-context local models), pi-session-awareness, tokenloop-pool, and Discobox, showing Pi is being widely redeveloped as an embeddable runtime."
+          }
+        },
+        {
+          "title": {
+            "zh": "社区痛点总结",
+            "en": "Community Pain Points"
+          },
+          "body": {
+            "zh": "Windows 仍是最大的支持短板：#7547 的超高热度与 #13872 的 EPERM 符号链接问题都指向 Windows 路径与权限处理不完善。上下文压缩的可靠性是第二大痛点，#12076 与 #10982 表明压缩与工具循环、扩展触发之间存在竞态。此外 #13870 反映 CLI 参数解析的边界问题（--model/--provider 缺少值时会吞掉下一个选项），属于易修但影响体验的细节。多个 Pi Roam bug 在 24 小时内快速关闭，显示该产品线的响应速度较好。",
+            "en": "Windows remains the largest support gap: #7547's high activity and the EPERM symlink issue in #13872 both point to incomplete Windows path and permission handling. Context compaction reliability is the second pain point, with #12076 and #10982 showing races between compaction, tool loops, and extension triggers. #13870 reflects CLI argument-parsing edge cases (--model/--provider swallowing the next option when a value is missing), a small but user-visible fix. Multiple Pi Roam bugs closed within 24 hours suggest good responsiveness on that product line."
+          }
+        }
+      ],
+      "releases": [],
+      "hotIssues": [
+        {
+          "number": 7547,
+          "title": "[Windows] [sink-thread] How do you use Pi on windows? What issues are you seeing?",
+          "url": "https://github.com/earendil-works/pi/issues/7547",
+          "state": "open",
+          "author": "petrroll",
+          "comments": 110,
+          "reactions": 3,
+          "labels": []
+        },
+        {
+          "number": 13531,
+          "title": "Pi Roam: transcript jumps while scrolling a long session in Safari/WebKit",
+          "url": "https://github.com/earendil-works/pi/issues/13531",
+          "state": "closed",
+          "author": "Diffuzmetall",
+          "comments": 9,
+          "reactions": 3,
+          "labels": [
+            "untriaged",
+            "pi-roam"
+          ]
+        },
+        {
+          "number": 12076,
+          "title": "Compaction: Pi ends a tool loop silently instead of compacting",
+          "url": "https://github.com/earendil-works/pi/issues/12076",
+          "state": "open",
+          "author": "superbiche",
+          "comments": 7,
+          "labels": [
+            "bug"
+          ]
+        },
+        {
+          "number": 10982,
+          "title": "pi.sendMessage(triggerTurn) starts a run while a manual compaction is in progress",
+          "url": "https://github.com/earendil-works/pi/issues/10982",
+          "state": "open",
+          "author": "MyPrototypeWhat",
+          "comments": 5,
+          "reactions": 1,
+          "labels": [
+            "bug"
+          ]
+        },
+        {
+          "number": 13466,
+          "title": "Pi Roam on macOS: PDF preview in Files opens a blank white pane",
+          "url": "https://github.com/earendil-works/pi/issues/13466",
+          "state": "closed",
+          "author": "Shresth-Garg",
+          "comments": 4,
+          "labels": [
+            "untriaged",
+            "pi-roam"
+          ]
+        },
+        {
+          "number": 13837,
+          "title": "Pi Roam: Share lets me remove a session’s own agent but not add it back",
+          "url": "https://github.com/earendil-works/pi/issues/13837",
+          "state": "closed",
+          "author": "felipe3dfx",
+          "comments": 3,
+          "reactions": 1,
+          "labels": [
+            "untriaged"
+          ]
+        },
+        {
+          "number": 10638,
+          "title": "SessionManager keeps every entry of the session file in memory (127 MB session = ~250 MB heap, ~490 MB footprint)",
+          "url": "https://github.com/earendil-works/pi/issues/10638",
+          "state": "closed",
+          "author": "Sager611",
+          "comments": 2,
+          "reactions": 2,
+          "labels": [
+            "no-action"
+          ]
+        },
+        {
+          "number": 13888,
+          "title": "Pi Roam: Safari stops following the transcript when the first tool call replaces the Working line",
+          "url": "https://github.com/earendil-works/pi/issues/13888",
+          "state": "closed",
+          "author": "freeformz",
+          "comments": 3,
+          "labels": [
+            "untriaged"
+          ]
+        },
+        {
+          "number": 13868,
+          "title": "OpenCode Go: opt-in Anthropic Messages route for deepseek-v4.1-flash",
+          "url": "https://github.com/earendil-works/pi/issues/13868",
+          "state": "closed",
+          "author": "jiehuifang",
+          "comments": 3,
+          "labels": [
+            "no-action"
+          ]
+        },
+        {
+          "number": 13623,
+          "title": "Pi Roam: file-path chips in an answer do not open; an uploaded image attachment does",
+          "url": "https://github.com/earendil-works/pi/issues/13623",
+          "state": "closed",
+          "author": "ssdiwu",
+          "comments": 3,
+          "labels": [
+            "untriaged",
+            "pi-roam"
+          ]
+        }
+      ],
+      "keyPrs": [
+        {
+          "number": 13177,
+          "title": "fix(coding-agent): cache extension factories per cwd with a bounded LRU",
+          "url": "https://github.com/earendil-works/pi/pull/13177",
+          "state": "closed",
+          "author": "xuqianhui1001",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 1762,
+          "title": "Expose session and tree browsing/editing to RPC protocol",
+          "url": "https://github.com/earendil-works/pi/pull/1762",
+          "state": "closed",
+          "author": "dnouri",
+          "comments": 0,
+          "labels": []
+        }
+      ],
+      "discussions": [
+        {
+          "number": 13629,
+          "title": "PI Desk — Lightweight Windows desktop client for native Pi CLI (RPC)",
+          "url": "https://github.com/earendil-works/pi/discussions/13629",
+          "category": "General",
+          "author": "xuefeihan333",
+          "comments": 4,
+          "upvotes": 2,
+          "answered": false
+        },
+        {
+          "number": 13553,
+          "title": "Show & Tell: PiTask — A native macOS (SwiftUI) task-first workspace built on pi --mode rpc",
+          "url": "https://github.com/earendil-works/pi/discussions/13553",
+          "category": "General",
+          "author": "reader0421",
+          "comments": 3,
+          "upvotes": 1,
+          "answered": false
+        },
+        {
+          "number": 13241,
+          "title": "Built on Pi: pi-stack — a virtual-memory runtime that turns pi into a reliable development stack for small-context local models",
+          "url": "https://github.com/earendil-works/pi/discussions/13241",
+          "category": "General",
+          "author": "touay001",
+          "comments": 2,
+          "upvotes": 2,
+          "answered": false
+        },
+        {
+          "number": 13575,
+          "title": "Pi sessions in a group chat where past messages can change",
+          "url": "https://github.com/earendil-works/pi/discussions/13575",
+          "category": "General",
+          "author": "dimko33-lang",
+          "comments": 2,
+          "upvotes": 1,
+          "answered": false
+        },
+        {
+          "number": 10432,
+          "title": "Show & tell: Threshold, a project-rooted harness built on Pi",
+          "url": "https://github.com/earendil-works/pi/discussions/10432",
+          "category": "General",
+          "author": "Key-of-door",
+          "comments": 1,
+          "upvotes": 1,
+          "answered": false
+        },
+        {
+          "number": 13767,
+          "title": "Show & Tell: pi-session-awareness — let Pi see its own session ID and JSONL path without a tool call",
+          "url": "https://github.com/earendil-works/pi/discussions/13767",
+          "category": "General",
+          "author": "wxofli",
+          "comments": 1,
+          "upvotes": 1,
+          "answered": false
+        },
+        {
+          "number": 13874,
+          "title": "Show & Tell: a local Anthropic Messages bridge for Claude Code",
+          "url": "https://github.com/earendil-works/pi/discussions/13874",
+          "category": "General",
+          "author": "Topxl",
+          "comments": 0,
+          "upvotes": 1,
+          "answered": false
+        },
+        {
+          "number": 13871,
+          "title": "Show & Tell: tokenloop-pool — hot-plug shared model providers via /pool-join + multi-CLI quota pool plugin",
+          "url": "https://github.com/earendil-works/pi/discussions/13871",
+          "category": "General",
+          "author": "Skypow2012",
+          "comments": 0,
+          "upvotes": 1,
+          "answered": false
+        }
+      ]
+    }
+  ]
+}

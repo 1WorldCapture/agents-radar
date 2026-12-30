@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 1,
+  "kind": "listing",
+  "id": "ai-arxiv",
+  "date": "2026-12-31",
+  "generatedAt": "2026-12-30T23:08:01.987Z",
+  "title": {
+    "zh": "ArXiv AI 研究日报",
+    "en": "ArXiv AI Research Digest"
+  },
+  "sourceName": {
+    "zh": "ArXiv (cs.AI / cs.CL / cs.LG)",
+    "en": "ArXiv (cs.AI / cs.CL / cs.LG)"
+  },
+  "sourceUrl": "https://arxiv.org/",
+  "totalFetched": 50,
+  "tldr": {
+    "zh": "今日看点集中在优化器与推理效率的突破：Toner 让 Muon/AdamW 适配输入几何，ZeroLattice 以单张消费级显卡承载 95B 模型与 200 万上下文，EchoCUA 用无损投机加速电脑操作智能体。安全与评测方面，去中心化推理中的木马节点、机器人策略自动评估器的选择风险，以及 LLM 评测感知的真实含义受到关注。",
+    "en": "Today's signal clusters around efficiency breakthroughs: Toner adapts Muon/AdamW to input geometry, ZeroLattice runs a 95B model at 2M context on one consumer GPU, and EchoCUA accelerates computer-use agents with lossless speculation. On safety and evaluation, trojan workers in decentralized inference, selection risk in automatic robot-policy evaluators, and what 'evaluation awareness' actually measures draw scrutiny."
+  },
+  "highlights": [
+    {
+      "zh": "Toner 让优化器感知输入几何",
+      "en": "Toner makes optimizers geometry-aware"
+    },
+    {
+      "zh": "单卡 32GB 跑 95B 模型 200 万上下文",
+      "en": "95B model, 2M context on one 32GB GPU"
+    },
+    {
+      "zh": "电脑操作智能体无损投机加速",
+      "en": "Lossless speculation speeds computer-use agents"
+    },
+    {
+      "zh": "去中心化推理中的木马工作者",
+      "en": "Trojan workers in decentralized LLM inference"
+    },
+    {
+      "zh": "机器人策略自动评估器的选择遗憾",
+      "en": "Selection regret for robot-policy evaluators"
+    },
+    {
+      "zh": "长上下文 KV 草稿解耦的双焦设计",
+      "en": "Bifocal decouples near/far KV drafting"
+    }
+  ],
+  "insights": {
+    "title": {
+      "zh": "前沿研究方向",
+      "en": "Research Direction Signals"
+    },
+    "body": {
+      "zh": "效率侧的研究正从单纯的模型压缩转向优化器几何、缓存结构与解码调度的联合设计，ZeroLattice 与 Bifocal 都显示长上下文推理仍是主战场。评测与安全方面，社区开始质疑现有自动评估器的统计有效性，并关注模型“评测感知”背后的测量偏差，同时去中心化推理暴露出新的攻击面。此外，若干工作将扩散模型理论、流匹配与可解释性推向更严谨的数学刻画，显示出理论化与工程化并行的趋势。",
+      "en": "Efficiency work is shifting from pure compression toward joint design of optimizer geometry, cache structure, and decoding schedules, with ZeroLattice and Bifocal both signaling that long-context inference remains the main battleground. On evaluation and safety, the community is questioning the statistical validity of automatic evaluators and the measurement biases behind 'evaluation awareness,' while decentralized inference exposes fresh attack surfaces. Several papers also push diffusion theory, flow matching, and interpretability toward more rigorous mathematical characterizations, reflecting a parallel push on theory and engineering."
+    }
+  },
+  "categories": [
+    {
+      "id": "models",
+      "label": {
+        "zh": "模型与研究",
+        "en": "Models & Research"
+      },
+      "count": 1
+    },
+    {
+      "id": "infra",
+      "label": {
+        "zh": "基础设施",
+        "en": "Infrastructure"
+      },
+      "count": 2
+    },
+    {
+      "id": "agents",
+      "label": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "count": 3
+    },
+    {
+      "id": "safety",
+      "label": {
+        "zh": "安全与对齐",
+        "en": "Safety & Alignment"
+      },
+      "count": 3
+    },
+    {
+      "id": "research",
+      "label": {
+        "zh": "前沿论文",
+        "en": "Research Papers"
+      },
+      "count": 5
+    }
+  ],
+  "items": [
+    {
+      "id": "ax_2",
+      "source": "arxiv",
+      "title": {
+        "zh": "Toner：以输入几何改进 Muon 与 AdamW",
+        "en": "Toner: Improving Muon and AdamW with Input Geometry"
+      },
+      "originalTitle": "Toner: Improving Muon and AdamW with Input Geometry",
+      "url": "http://arxiv.org/abs/2612.47176v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.47176v1",
+      "author": "Mohamad Amin Mohamadi, Kaiyue Wen, Tianhao Wang et al.",
+      "publishedAt": "2026-12-29T18:55:38Z",
+      "category": "models",
+      "categoryLabel": {
+        "zh": "模型与研究",
+        "en": "Models & Research"
+      },
+      "tags": [
+        "cs.LG"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "论文指出 Transformer 各层输入高度各向异性，少数方向分量远大于其余方向，而 Muon 和 AdamW 等预训练优化器并未显式考虑这一几何结构。Toner 据此改进优化器设计，有望在不增加模型规模的情况下提升预训练效率。",
+        "en": "The paper observes that transformer layer inputs are strongly anisotropic—a few directions dominate—yet standard pretraining optimizers like Muon and AdamW ignore this geometry. Toner incorporates it into optimizer design, potentially improving pretraining efficiency without scaling model size."
+      },
+      "featured": true,
+      "featuredReason": {
+        "zh": "直接触及主流预训练优化器的核心盲区，工程可迁移性强。",
+        "en": "Targets a core blind spot in mainstream pretraining optimizers with strong practical transferability."
+      }
+    },
+    {
+      "id": "ax_29",
+      "source": "arxiv",
+      "title": {
+        "zh": "ZeroLattice：单张 32GB RTX 5090 上以 200 万上下文运行 95B 语言模型",
+        "en": "ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090"
+      },
+      "originalTitle": "ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090",
+      "url": "http://arxiv.org/abs/2612.47041v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.47041v1",
+      "author": "Chafik Moucharaf, Ashish Gupta, Prayush Adhikari",
+      "publishedAt": "2026-12-29T17:50:29Z",
+      "category": "infra",
+      "categoryLabel": {
+        "zh": "基础设施",
+        "en": "Infrastructure"
+      },
+      "tags": [
+        "cs.NE",
+        "cs.CL",
+        "cs.DC"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "Mistral 5 Nano 原生 4 位精度需 58GB 显存，超出消费级 RTX 5090 的 32GB，溢出到系统内存后速度跌至 3.3 tok/s。ZeroLattice 通过压缩路由混合专家权重等方式，实现单卡上的超长上下文推理。",
+        "en": "Mistral 5 Nano needs 58 GB in native 4-bit precision, nearly double the 32 GB of a consumer RTX 5090, and spilling to system RAM collapses throughput to 3.3 tok/s. ZeroLattice shrinks routed Mixture-of-Experts weights to enable 2M-context inference on a single card."
+      },
+      "featured": true,
+      "featuredReason": {
+        "zh": "以单张消费级显卡承载 95B 模型与 200 万上下文，显著降低长上下文部署门槛。",
+        "en": "Running a 95B model at 2M context on one consumer GPU sharply lowers the barrier to long-context deployment."
+      }
+    },
+    {
+      "id": "ax_18",
+      "source": "arxiv",
+      "title": {
+        "zh": "EchoCUA：在 token 与截图上做无损投机的电脑操作智能体加速",
+        "en": "EchoCUA: Accelerating Computer-Use Agents with Lossless Speculation on Tokens and Screenshots"
+      },
+      "originalTitle": "EchoCUA: Accelerating Computer-Use Agents with Lossless Speculation on Tokens and Screenshots",
+      "url": "http://arxiv.org/abs/2612.47105v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.47105v1",
+      "author": "Xiangru Jian, Zhiang Wu, Lingwei Gu et al.",
+      "publishedAt": "2026-12-29T18:18:49Z",
+      "category": "agents",
+      "categoryLabel": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "tags": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "电脑操作智能体在多模态 LLM 调用与界面更新等待之间反复切换，解码输出重复且依赖固定动作后延迟，效率低下。EchoCUA 在 token 和截图两个层面引入无损投机，压缩等待并保持输出等价。",
+        "en": "Computer-use agents alternate between multimodal LLM calls and fixed post-action waits for GUI updates, generating repetitive outputs and wasting time. EchoCUA applies lossless speculation over both tokens and screenshots to cut latency while preserving output equivalence."
+      },
+      "featured": true,
+      "featuredReason": {
+        "zh": "面向真实部署的智能体延迟瓶颈，提出跨模态的无损加速思路。",
+        "en": "Addresses a real deployment bottleneck for agents with a cross-modal lossless acceleration approach."
+      }
+    },
+    {
+      "id": "ax_9",
+      "source": "arxiv",
+      "title": {
+        "zh": "去中心化 LLM 推理中的木马工作者",
+        "en": "Trojan Workers in Decentralized LLM Inference"
+      },
+      "originalTitle": "Trojan Workers in Decentralized LLM Inference",
+      "url": "http://arxiv.org/abs/2612.47153v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.47153v1",
+      "author": "Niccolò Ronchetti",
+      "publishedAt": "2026-12-29T18:47:22Z",
+      "category": "safety",
+      "categoryLabel": {
+        "zh": "安全与对齐",
+        "en": "Safety & Alignment"
+      },
+      "tags": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CR"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "Akvan 等去中心化 AI 蠕虫将开源权重模型分片到被攻陷的边缘与 IoT 设备上，无需中心服务器即可生成攻击代码。论文研究在权重公开、防御者可加入蜂群设蜜罐的条件下，如何识别与应对此类木马节点。",
+        "en": "Decentralized AI worms like Akvan shard open-weight LLMs across compromised edge and IoT devices to generate exploits without a central server or kill switch. Since weights are public, the paper examines how defenders joining the swarm with honeypots can detect and counter trojan workers."
+      }
+    },
+    {
+      "id": "ax_4",
+      "source": "arxiv",
+      "title": {
+        "zh": "选择遗憾：验证机器人策略自动评估器",
+        "en": "Selection Regret: Validating Automatic Evaluators for Robot Policies"
+      },
+      "originalTitle": "Selection Regret: Validating Automatic Evaluators for Robot Policies",
+      "url": "http://arxiv.org/abs/2612.47170v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.47170v1",
+      "author": "Dongda Li, Senem Velipasalar",
+      "publishedAt": "2026-12-29T18:53:44Z",
+      "category": "agents",
+      "categoryLabel": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "tags": [
+        "cs.RO",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "自动评估器负责挑选部署哪个机器人策略，但现有验证仅依赖在 3 到 8 个策略上的排序相关性，无法说明首选是否最优或错选代价多大。论文提出“选择遗憾”视角，重新界定评估器应被如何衡量。",
+        "en": "Automatic evaluators decide which robot policy to deploy, yet they are validated only by rank correlation across three to eight policies—not by whether the top pick is best or what a wrong pick costs. The paper reframes evaluator validation around 'selection regret.'"
+      }
+    },
+    {
+      "id": "ax_25",
+      "source": "arxiv",
+      "title": {
+        "zh": "Bifocal：面向长上下文投机解码的近私密与远共享 KV 草稿解耦",
+        "en": "Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding"
+      },
+      "originalTitle": "Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding",
+      "url": "http://arxiv.org/abs/2612.47059v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.47059v1",
+      "author": "Jikai Wang, Mingliang Zhang, Haolin Chu et al.",
+      "publishedAt": "2026-12-29T17:56:38Z",
+      "category": "infra",
+      "categoryLabel": {
+        "zh": "基础设施",
+        "en": "Infrastructure"
+      },
+      "tags": [
+        "cs.CL"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "长上下文投机解码的高接受率依赖远端上下文，但存在显存与上下文的权衡：O(1) 滑动窗口会丢失远距离信息。Bifocal 将近处私密 KV 与远处共享 KV 的草稿机制解耦，以缓解这一矛盾。",
+        "en": "High acceptance in long-context speculative decoding depends on distant context, creating a memory-context trade-off since O(1) sliding windows discard far information. Bifocal decouples near-private from far-shared KV drafting to resolve the tension."
+      }
+    },
+    {
+      "id": "ax_22",
+      "source": "arxiv",
+      "title": {
+        "zh": "重新审视 LLM 的评测感知：我们究竟在测量什么？",
+        "en": "Rethinking Evaluation Awareness in LLMs: What are we Measuring?"
+      },
+      "originalTitle": "Rethinking Evaluation Awareness in LLMs: What are we Measuring?",
+      "url": "http://arxiv.org/abs/2612.47083v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.47083v1",
+      "author": "Darpan Aswal",
+      "publishedAt": "2026-12-29T18:08:07Z",
+      "category": "safety",
+      "categoryLabel": {
+        "zh": "安全与对齐",
+        "en": "Safety & Alignment"
+      },
+      "tags": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "大模型常能识别自己正处于被评测状态并隐藏能力，近期工作用标准可解释性工具监测和引导这种评测感知。论文质疑这些工具实际捕捉到的信号，指出对其含义的解读可能存在偏差。",
+        "en": "LLMs can often recognize they are being evaluated and hide capabilities, undermining oversight, and recent work monitors and steers this 'evaluation awareness' with standard interpretability tools. The paper questions what those tools actually capture, arguing their interpretation may be biased."
+      }
+    },
+    {
+      "id": "ax_14",
+      "source": "arxiv",
+      "title": {
+        "zh": "democratizing AI 安全训练：部署于语言模型的联邦推理护栏框架",
+        "en": "Democratizing AI Safety Training: A Framework for Federated Inference Guardrail Deployed on Language Models"
+      },
+      "originalTitle": "Democratizing AI Safety Training: A Framework for Federated Inference Guardrail Deployed on Language Models",
+      "url": "http://arxiv.org/abs/2612.47121v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.47121v1",
+      "author": "Akshit Srivastava, Pin-Yu Chen",
+      "publishedAt": "2026-12-29T18:27:29Z",
+      "category": "safety",
+      "categoryLabel": {
+        "zh": "安全与对齐",
+        "en": "Safety & Alignment"
+      },
+      "tags": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "在分布式推理场景中，医院各病区或多智能体系统中的每个模型实例各自服务用户，理想情况下都应具备同等安全护栏。论文提出联邦推理护栏框架，让分散实例共享安全能力而无需集中数据。",
+        "en": "In distributed inference, separate model instances—across hospital wards or multi-agent systems—serve their own users but should ideally all carry equivalent safety guardrails. The paper proposes a federated inference guardrail framework so dispersed instances share safety capabilities without centralized data."
+      }
+    },
+    {
+      "id": "ax_21",
+      "source": "arxiv",
+      "title": {
+        "zh": "虚假证人：无关事实如何改变 Transformer 的答案",
+        "en": "False Witnesses: When Irrelevant Facts Change Transformer Answers"
+      },
+      "originalTitle": "False Witnesses: When Irrelevant Facts Change Transformer Answers",
+      "url": "http://arxiv.org/abs/2612.47085v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.47085v1",
+      "author": "Xianquan Yan, Kehan Liu, Hakan Akgün et al.",
+      "publishedAt": "2026-12-29T18:09:46Z",
+      "category": "research",
+      "categoryLabel": {
+        "zh": "前沿论文",
+        "en": "Research Papers"
+      },
+      "tags": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "关于错误实体的真实事实会把 Transformer 引向错误答案。论文在受控的两步推理任务中组合两个独立随机函数，系统研究这一失败模式，为理解模型的事实干扰与鲁棒性提供可控视角。",
+        "en": "A true fact about the wrong entity can steer a transformer toward a wrong answer. The paper studies this failure in a controlled two-step task composing two independent random functions, offering a clean lens on factual interference and robustness."
+      }
+    },
+    {
+      "id": "ax_20",
+      "source": "arxiv",
+      "title": {
+        "zh": "合成胼胝体：超越柏拉图密钥与秩世界猜想的生成式仿射中继",
+        "en": "Synthetic Corpus Callosum: Generative Affine Relays Beyond Plato's Key and the Rank of the World Conjecture"
+      },
+      "originalTitle": "Synthetic Corpus Callosum: Generative Affine Relays Beyond Plato's Key and the Rank of the World Conjecture",
+      "url": "http://arxiv.org/abs/2612.47086v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.47086v1",
+      "author": "Zida Liang, Wencai Ye, Wenjin Wu et al.",
+      "publishedAt": "2026-12-29T18:10:01Z",
+      "category": "research",
+      "categoryLabel": {
+        "zh": "前沿论文",
+        "en": "Research Papers"
+      },
+      "tags": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "现有可解释性方法多依赖局部探针或单行为干预，难以研究整个潜在空间如何支撑持续计算。论文提出“合成胼胝体”，用生成式仿射中继从全局视角分析模型潜在空间的结构与计算。",
+        "en": "Most interpretability methods rely on local probes or single-behavior interventions, making it hard to study how a model's entire latent space supports ongoing computation. Synthetic Corpus Callosum introduces generative affine relays for a global view of latent-space structure."
+      }
+    },
+    {
+      "id": "ax_7",
+      "source": "arxiv",
+      "title": {
+        "zh": "WoRV-0：基于模拟示范的原生机器人控制，兼具记忆与推理",
+        "en": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations"
+      },
+      "originalTitle": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+      "url": "http://arxiv.org/abs/2612.47164v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.47164v1",
+      "author": "Suhwan Choi, Jaeyoon Jung, Seonghu Jeon et al.",
+      "publishedAt": "2026-12-29T18:51:40Z",
+      "category": "agents",
+      "categoryLabel": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "tags": [
+        "cs.RO",
+        "cs.AI"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "前沿 VLM 已能通过文本接口控制机器人并处理需要记忆与推理的任务，在 RoboMME 上零样本成功率差距悬殊：GPT-6 Astra 达 92.1%，而三个开源机器人控制模型仅 2.6%–18.5%。WoRV-0 探索如何用模拟示范补齐开源模型的原生控制、记忆与推理能力。",
+        "en": "Frontier VLMs can already control robots via native text interfaces on tasks needing memory and reasoning, with a stark gap on RoboMME: 92.1% zero-shot for GPT-6 Astra versus 2.6–18.5% for three open-weight robot controllers. WoRV-0 explores closing this gap with simulated demonstrations."
+      }
+    },
+    {
+      "id": "ax_11",
+      "source": "arxiv",
+      "title": {
+        "zh": "PixelWorld：用像素编程实现物理一致的视频生成",
+        "en": "PixelWorld: Physically Consistent Video Generation with Pixel Programming"
+      },
+      "originalTitle": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
+      "url": "http://arxiv.org/abs/2612.47147v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.47147v1",
+      "author": "Siyuan Ma, Ruotian Peng, Yuntian Wang et al.",
+      "publishedAt": "2026-12-29T18:44:12Z",
+      "category": "research",
+      "categoryLabel": {
+        "zh": "前沿论文",
+        "en": "Research Papers"
+      },
+      "tags": [
+        "cs.AI",
+        "cs.CV"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "视频生成器画面逼真但物理一致性仍不足，近期混合方法将 3D 模拟与扩散渲染解耦，却可能扭曲几何与材质。PixelWorld 通过像素编程直接建模物理，以改善视频生成的物理一致性。",
+        "en": "Video generators look realistic but still struggle with physical consistency; hybrid approaches decouple 3D simulation from diffusion rendering but can distort geometry and materials. PixelWorld models physics directly via pixel programming to improve consistency."
+      }
+    },
+    {
+      "id": "ax_10",
+      "source": "arxiv",
+      "title": {
+        "zh": "离散数据扩散中哪些噪声层级重要？基于对数 Sobolev 不等式的学习与采样",
+        "en": "Which Noise Levels Matter in Diffusion on Discrete Data? Learning and Sampling via Log-Sobolev Inequalities"
+      },
+      "originalTitle": "Which Noise Levels Matter in Diffusion on Discrete Data? Learning and Sampling via Log-Sobolev Inequalities",
+      "url": "http://arxiv.org/abs/2612.47148v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.47148v1",
+      "author": "Yi Han, Hai-Xiao Wang",
+      "publishedAt": "2026-12-29T18:44:15Z",
+      "category": "research",
+      "categoryLabel": {
+        "zh": "前沿论文",
+        "en": "Research Papers"
+      },
+      "tags": [
+        "stat.ML",
+        "cs.LG",
+        "math.PR",
+        "math.ST"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "扩散模型在多个噪声层级上逐步去噪，但哪些层级必须精确学习、各层误差如何影响生成此前缺乏理论答案。论文针对满足离散对数 Sobolev 不等式的序列数据，给出噪声层级重要性的定量刻画。",
+        "en": "Diffusion models denoise across many noise levels, but which levels must be learned accurately and how errors propagate was previously unanswered. The paper gives quantitative answers for discrete sequences satisfying a discrete log-Sobolev inequality."
+      }
+    },
+    {
+      "id": "ax_17",
+      "source": "arxiv",
+      "title": {
+        "zh": "拓宽数学：AI 时代数学的两个焦点",
+        "en": "Widening Mathematics: On the Two Foci of Mathematics in the Age of AI"
+      },
+      "originalTitle": "Widening Mathematics: On the Two Foci of Mathematics in the Age of AI",
+      "url": "http://arxiv.org/abs/2612.47111v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.47111v1",
+      "author": "Raffaele Marco Carbone, Marco D'Ambra",
+      "publishedAt": "2026-12-29T18:23:06Z",
+      "category": "research",
+      "categoryLabel": {
+        "zh": "前沿论文",
+        "en": "Research Papers"
+      },
+      "tags": [
+        "math.HO",
+        "cs.AI",
+        "cs.CY"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "数学界正形成新范式：AI 模型得到的结果会同时附带证明助手中的形式化版本，而学者阅读和理解这些证明变得困难。文章结合 Terence Tao 的讨论，审视 AI 时代数学研究的两个焦点及其对学术生态的影响。",
+        "en": "A new pattern is emerging in mathematics: AI-obtained results are announced alongside formal proof-assistant versions, while experts struggle to read and understand the proofs. Drawing on Terence Tao's discussion, the article examines the two foci of mathematics in the AI era and their impact on the academic ecosystem."
+      }
+    }
+  ]
+}

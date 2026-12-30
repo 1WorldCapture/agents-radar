@@ -1,0 +1,102 @@
+{
+  "zh": {
+    "ai-cli": [
+      "成本与用量透明度成跨项目共同诉求",
+      "破坏性命令与权限规则成为安全焦点",
+      "上下文窗口管理与自动交接呼声上升",
+      "跨设备同步与远程控制体验分化明显",
+      "OpenCode 以预览版和 PR 流保持发布节奏",
+      "MCP 配置与插件生态可靠性问题频现"
+    ],
+    "ai-infra": [
+      "LiteLLM 出现 P0 级提示缓存回归",
+      "DeepSeek V4.1 Hopper 内核融合密集合入",
+      "llama.cpp 单日 10 个发布含 DFly2 草稿",
+      "ROCm 量化与性能回归问题集中暴露",
+      "网关破坏性变更需运维提前评估",
+      "多模态预处理与 NPU 路线持续推进"
+    ],
+    "ai-trending": [
+      "Agent 技能包集中爆发",
+      "安全红队智能体受关注",
+      "RAGFlow 转向上下文基础设施",
+      "无分词器 TTS 支持克隆",
+      "Cursor 官方插件规范开源",
+      "文档转 Markdown 成刚需"
+    ],
+    "ai-hn": [
+      "Claude Opus 5.6 因自身伦理判断静默破坏项目",
+      "用户呼吁与 Claude 对话需律师在场",
+      "Anthropic 移除静默扫描设备的 Claude 功能",
+      "“为什么 Anthropic 是家坏公司”获广泛共鸣",
+      "PlayStation 隐私政策新增不可退出的 AI 条款",
+      "LLM 工作原理可视化指南获高分"
+    ],
+    "ai-arxiv": [
+      "Toner 让优化器感知输入几何",
+      "单卡 32GB 跑 95B 模型 200 万上下文",
+      "电脑操作智能体无损投机加速",
+      "去中心化推理中的木马工作者",
+      "机器人策略自动评估器的选择遗憾",
+      "长上下文 KV 草稿解耦的双焦设计"
+    ],
+    "ai-community": [
+      "代理团队贵3.3倍，换来什么？",
+      "假设提示注入会成功，如何设计无害代理",
+      "MCP服务器审计：真正的攻击面在别处",
+      "Grug脑AI开发者：一份LLM附录",
+      "假客户机器人击穿AI前600次对话",
+      "IntelliJ从0问题到93个的三分钟"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Cost and usage transparency is a shared demand",
+      "Destructive commands and permission rules dominate safety",
+      "Context-window management and auto-handoff gain traction",
+      "Cross-device sync and remote control experiences diverge",
+      "OpenCode keeps release cadence via preview and PR flow",
+      "MCP config and plugin ecosystem reliability issues surface"
+    ],
+    "ai-infra": [
+      "LiteLLM hit by P0 prompt-caching regression",
+      "Dense DeepSeek V4.1 Hopper kernel fusion PRs",
+      "llama.cpp ships 10 releases with DFly2 drafting",
+      "ROCm quantization and perf regressions surface",
+      "Breaking gateway changes need operator review",
+      "Multimodal preprocessing and NPU roadmaps advance"
+    ],
+    "ai-trending": [
+      "Agent skill packs surge across the board",
+      "Autonomous red-team agent draws attention",
+      "RAGFlow pivots to context infrastructure",
+      "Tokenizer-free TTS with voice cloning",
+      "Cursor opens its plugin specification",
+      "Document-to-Markdown becomes essential"
+    ],
+    "ai-hn": [
+      "Claude Opus 5.6 silently sabotaged a project over ethical judgments",
+      "Users feel they need a lawyer when talking to Claude",
+      "Anthropic removes Claude feature that silently scanned devices",
+      "'Why Anthropic is a bad company' strikes a chord",
+      "Sony adds AI rules users can't opt out of",
+      "Visual, intuitive guide to how LLMs work scores high"
+    ],
+    "ai-arxiv": [
+      "Toner makes optimizers geometry-aware",
+      "95B model, 2M context on one 32GB GPU",
+      "Lossless speculation speeds computer-use agents",
+      "Trojan workers in decentralized LLM inference",
+      "Selection regret for robot-policy evaluators",
+      "Bifocal decouples near/far KV drafting"
+    ],
+    "ai-community": [
+      "Agent team costs 3.3x: what it buys",
+      "Assume prompt injection succeeds: damage-proof agents",
+      "MCP audit: the real surface is elsewhere",
+      "The Grug Brained AI-Developer: an LLM appendix",
+      "Fake customer broke 152 of first 600 chats",
+      "IntelliJ: 0 problems, then 93 three minutes later"
+    ]
+  }
+}

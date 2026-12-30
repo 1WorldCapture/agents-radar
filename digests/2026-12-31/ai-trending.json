@@ -1,0 +1,588 @@
+{
+  "schemaVersion": 1,
+  "kind": "listing",
+  "id": "ai-trending",
+  "date": "2026-12-31",
+  "generatedAt": "2026-12-30T23:08:01.987Z",
+  "title": {
+    "zh": "AI 开源趋势日报",
+    "en": "AI Open Source Trends"
+  },
+  "sourceName": {
+    "zh": "GitHub Trending & Search",
+    "en": "GitHub Trending & Search"
+  },
+  "sourceUrl": "https://github.com/trending",
+  "totalFetched": 97,
+  "tldr": {
+    "zh": "今日 GitHub 趋势由 Agent 技能生态主导：从设计词汇表、工程技能包到红队与交易智能体，技能框架正成为新的分发层。同时 RAG、文档解析与网页抓取等上下文基础设施持续升温，语音与多模态模型也在补齐 Agent 的能力边界。",
+    "en": "Today's trending list is dominated by the agent skills ecosystem—design vocabularies, engineering skill packs, and red-team or trading agents—signaling that skill frameworks are becoming the new distribution layer. Context infrastructure such as RAG, document parsing, and web crawling keeps heating up, while speech and multimodal models fill in the edges of agent capability."
+  },
+  "highlights": [
+    {
+      "zh": "Agent 技能包集中爆发",
+      "en": "Agent skill packs surge across the board"
+    },
+    {
+      "zh": "安全红队智能体受关注",
+      "en": "Autonomous red-team agent draws attention"
+    },
+    {
+      "zh": "RAGFlow 转向上下文基础设施",
+      "en": "RAGFlow pivots to context infrastructure"
+    },
+    {
+      "zh": "无分词器 TTS 支持克隆",
+      "en": "Tokenizer-free TTS with voice cloning"
+    },
+    {
+      "zh": "Cursor 官方插件规范开源",
+      "en": "Cursor opens its plugin specification"
+    },
+    {
+      "zh": "文档转 Markdown 成刚需",
+      "en": "Document-to-Markdown becomes essential"
+    }
+  ],
+  "insights": {
+    "title": {
+      "zh": "今日开源趋势信号",
+      "en": "Open Source Trend Signals"
+    },
+    "body": {
+      "zh": "今日榜单最鲜明的信号是“技能”正在取代模型本身成为 Agent 生态的分发单元：设计词汇、工程实践、营销与增长技能都以可插拔包的形式出现，说明开发者更关心如何约束和引导编码 Agent 的行为。与此同时，RAGFlow 把自身重新定位为 agent-native 数据库，Firecrawl 与 MinerU 继续加码上下文供给，反映出 RAG 正从检索层演进为 Agent 的记忆与知识底座。安全侧，Decepticon 这类自主红队 Agent 上榜，表明攻防自动化开始进入主流视野。语音方向的 VoxCPM2 以无分词器架构主打多语言与克隆，是多模态补位的一个值得留意的样本。整体情绪偏工程实用主义：少谈模型参数，多谈如何让 Agent 稳定产出可交付结果。",
+      "en": "The clearest signal today is that skills, not models, are becoming the distribution unit of the agent ecosystem: design vocabularies, engineering practices, and marketing growth packs all ship as pluggable bundles, showing developers care more about constraining and steering coding agents. Meanwhile RAGFlow repositioning itself as an agent-native database, alongside Firecrawl and MinerU doubling down on context supply, shows RAG evolving from a retrieval layer into agents' memory and knowledge substrate. On security, an autonomous red-team agent like Decepticon trending suggests offensive and defensive automation is entering the mainstream. On speech, VoxCPM2's tokenizer-free architecture with multilingual and cloning support is a notable multimodal sample. Overall sentiment is engineering pragmatism: less talk about parameters, more about making agents reliably ship deliverable results."
+    }
+  },
+  "categories": [
+    {
+      "id": "tools",
+      "label": {
+        "zh": "工具与工程",
+        "en": "Tools & Engineering"
+      },
+      "count": 4
+    },
+    {
+      "id": "agents",
+      "label": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "count": 8
+    },
+    {
+      "id": "models",
+      "label": {
+        "zh": "模型与研究",
+        "en": "Models & Research"
+      },
+      "count": 1
+    },
+    {
+      "id": "rag",
+      "label": {
+        "zh": "RAG 与数据",
+        "en": "RAG & Data"
+      },
+      "count": 3
+    },
+    {
+      "id": "apps",
+      "label": {
+        "zh": "应用与产品",
+        "en": "Apps & Products"
+      },
+      "count": 1
+    }
+  ],
+  "items": [
+    {
+      "id": "tr_1",
+      "source": "github-trending",
+      "title": {
+        "zh": "cursor/plugins：Cursor 官方插件规范与插件集",
+        "en": "cursor/plugins: Cursor Plugin Spec and Official Plugins"
+      },
+      "originalTitle": "cursor/plugins",
+      "url": "https://github.com/cursor/plugins",
+      "language": "TypeScript",
+      "category": "tools",
+      "categoryLabel": {
+        "zh": "工具与工程",
+        "en": "Tools & Engineering"
+      },
+      "tags": [
+        "TypeScript"
+      ],
+      "metrics": {
+        "stars": 0,
+        "starsToday": 2631,
+        "forks": 0
+      },
+      "summary": {
+        "zh": "Cursor 开源了插件规范及官方插件，为编辑器内的 Agent 能力扩展提供了标准化接口。对希望把自有工具链接入 Cursor 的团队而言，这是一个明确的集成入口。",
+        "en": "Cursor open-sourced its plugin specification and official plugins, standardizing how agent capabilities extend inside the editor. For teams wiring their own toolchains into Cursor, this is a clear integration entry point."
+      },
+      "featured": true,
+      "featuredReason": {
+        "zh": "编辑器厂商主动开放插件规范，可能重塑 Agent 工具生态的接入方式。",
+        "en": "An editor vendor opening its plugin spec could reshape how agent tools integrate."
+      }
+    },
+    {
+      "id": "tr_2",
+      "source": "github-trending",
+      "title": {
+        "zh": "agent-sprite-forge：用 Agent 技能生成 2D 游戏美术",
+        "en": "agent-sprite-forge: Agent Skills That Generate 2D Game Art"
+      },
+      "originalTitle": "0x0funky/agent-sprite-forge",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "language": "Python",
+      "category": "agents",
+      "categoryLabel": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "tags": [
+        "Python"
+      ],
+      "metrics": {
+        "stars": 0,
+        "starsToday": 2252,
+        "forks": 0
+      },
+      "summary": {
+        "zh": "把一句需求转成角色、动作、地图乃至可在浏览器直接游玩的 2D 游戏，展示了 Agent 技能在创意生产上的组合潜力。它也是“技能即产品”思路的一个有趣样本。",
+        "en": "It turns a single request into characters, moves, maps, and even browser-playable 2D games, showing the compositional potential of agent skills in creative production. It is also a fun sample of the 'skills as product' idea."
+      }
+    },
+    {
+      "id": "tr_3",
+      "source": "github-trending",
+      "title": {
+        "zh": "mattpocock/skills：来自 .agents 目录的工程师技能",
+        "en": "mattpocock/skills: Engineering Skills Straight from .agents"
+      },
+      "originalTitle": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "language": "Shell",
+      "category": "agents",
+      "categoryLabel": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "tags": [
+        "Shell"
+      ],
+      "metrics": {
+        "stars": 0,
+        "starsToday": 1703,
+        "forks": 0
+      },
+      "summary": {
+        "zh": "作者直接公开自己的 .agents 目录，把日常工程实践沉淀为可复用的 Agent 技能。这类“个人技能库”正在成为编码 Agent 使用经验的主要传播形式。",
+        "en": "The author publishes his .agents directory, distilling daily engineering practice into reusable agent skills. Such personal skill libraries are becoming the main way coding-agent know-how spreads."
+      }
+    },
+    {
+      "id": "tr_4",
+      "source": "github-trending",
+      "title": {
+        "zh": "OpenBMB/VoxCPM：无分词器的多语言语音生成",
+        "en": "OpenBMB/VoxCPM: Tokenizer-Free Multilingual Speech Generation"
+      },
+      "originalTitle": "OpenBMB/VoxCPM",
+      "url": "https://github.com/OpenBMB/VoxCPM",
+      "language": "Python",
+      "category": "models",
+      "categoryLabel": {
+        "zh": "模型与研究",
+        "en": "Models & Research"
+      },
+      "tags": [
+        "Python"
+      ],
+      "metrics": {
+        "stars": 0,
+        "starsToday": 487,
+        "forks": 0
+      },
+      "summary": {
+        "zh": "VoxCPM2 采用无分词器架构，主打多语言语音生成、创意音色设计与高保真克隆。在语音模型普遍依赖离散 token 的当下，这一路线选择值得关注。",
+        "en": "VoxCPM2 uses a tokenizer-free architecture focused on multilingual speech generation, creative voice design, and true-to-life cloning. With most speech models relying on discrete tokens, this architectural choice is worth watching."
+      },
+      "featured": true,
+      "featuredReason": {
+        "zh": "无分词器 TTS 路线稀缺，且语音克隆正成为 Agent 交互的关键一环。",
+        "en": "Tokenizer-free TTS is rare, and voice cloning is becoming key to agent interaction."
+      }
+    },
+    {
+      "id": "tr_5",
+      "source": "github-trending",
+      "title": {
+        "zh": "pbakaus/impeccable：给编码 Agent 的设计词汇表",
+        "en": "pbakaus/impeccable: A Design Vocabulary for Coding Agents"
+      },
+      "originalTitle": "pbakaus/impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "language": "Rust",
+      "category": "tools",
+      "categoryLabel": {
+        "zh": "工具与工程",
+        "en": "Tools & Engineering"
+      },
+      "tags": [
+        "Rust"
+      ],
+      "metrics": {
+        "stars": 0,
+        "starsToday": 1077,
+        "forks": 0
+      },
+      "summary": {
+        "zh": "用 polish、bolder、critique、audit 等指令化词汇来约束和评审 Agent 的界面产出，意在拦截“AI 味”十足的粗糙设计。它把设计评审变成可调用的 Agent 技能。",
+        "en": "It constrains and reviews agent UI output with command-like vocabulary such as polish, bolder, critique, and audit, aiming to catch AI slop before it ships. It turns design review into an invokable agent skill."
+      }
+    },
+    {
+      "id": "tr_6",
+      "source": "github-trending",
+      "title": {
+        "zh": "BitterSecurity/Decepticon：自主红队攻击 Agent",
+        "en": "BitterSecurity/Decepticon: Autonomous Red-Team Hacking Agent"
+      },
+      "originalTitle": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "language": "Python",
+      "category": "agents",
+      "categoryLabel": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "tags": [
+        "Python"
+      ],
+      "metrics": {
+        "stars": 0,
+        "starsToday": 2028,
+        "forks": 0
+      },
+      "summary": {
+        "zh": "面向红队场景的自主攻击 Agent，把渗透测试的侦察、利用与验证流程交由模型驱动。它的热度说明攻防自动化正在从研究议题走向工程实践。",
+        "en": "An autonomous offensive agent for red teams that puts reconnaissance, exploitation, and validation under model control. Its traction shows attack-defense automation moving from research topic to engineering practice."
+      },
+      "featured": true,
+      "featuredReason": {
+        "zh": "安全红队 Agent 的上榜，标志着 Agent 应用边界向高风险专业领域扩张。",
+        "en": "A trending red-team agent marks agent applications expanding into high-stakes domains."
+      }
+    },
+    {
+      "id": "tr_7",
+      "source": "github-trending",
+      "title": {
+        "zh": "infiniflow/ragflow：从 RAG 引擎到 Agent 原生数据库",
+        "en": "infiniflow/ragflow: From RAG Engine to Agent-Native Database"
+      },
+      "originalTitle": "infiniflow/ragflow",
+      "url": "https://github.com/infiniflow/ragflow",
+      "language": "Go",
+      "category": "rag",
+      "categoryLabel": {
+        "zh": "RAG 与数据",
+        "en": "RAG & Data"
+      },
+      "tags": [
+        "Go"
+      ],
+      "metrics": {
+        "stars": 0,
+        "starsToday": 626,
+        "forks": 0
+      },
+      "summary": {
+        "zh": "RAGFlow 将自身重新定位为 agent-native 数据库，把检索增强生成引擎升级为上下文基础设施。这反映出 RAG 项目的竞争焦点正从检索质量转向上下文治理。",
+        "en": "RAGFlow repositions itself as an agent-native database, upgrading a RAG engine into context infrastructure. This reflects RAG projects shifting competition from retrieval quality to context governance."
+      }
+    },
+    {
+      "id": "tr_9",
+      "source": "github-trending",
+      "title": {
+        "zh": "marketingskills：面向 AI Agent 的营销技能包",
+        "en": "marketingskills: Marketing Skills for Claude Code and AI Agents"
+      },
+      "originalTitle": "coreyhaines31/marketingskills",
+      "url": "https://github.com/coreyhaines31/marketingskills",
+      "language": "JavaScript",
+      "category": "agents",
+      "categoryLabel": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "tags": [
+        "JavaScript"
+      ],
+      "metrics": {
+        "stars": 0,
+        "starsToday": 409,
+        "forks": 0
+      },
+      "summary": {
+        "zh": "覆盖 CRO、文案、SEO、分析与增长工程的营销技能集，让编码 Agent 也能承接增长类工作。它是技能包向非工程职能扩散的一个明确信号。",
+        "en": "A marketing skill set covering CRO, copywriting, SEO, analytics, and growth engineering so coding agents can take on growth work. It is a clear signal of skill packs spreading into non-engineering functions."
+      }
+    },
+    {
+      "id": "tr_10",
+      "source": "github-trending",
+      "title": {
+        "zh": "opendatalab/MinerU：复杂文档转 LLM 友好格式",
+        "en": "opendatalab/MinerU: Complex Documents to LLM-Ready Markdown"
+      },
+      "originalTitle": "opendatalab/MinerU",
+      "url": "https://github.com/opendatalab/MinerU",
+      "language": "Python",
+      "category": "rag",
+      "categoryLabel": {
+        "zh": "RAG 与数据",
+        "en": "RAG & Data"
+      },
+      "tags": [
+        "Python"
+      ],
+      "metrics": {
+        "stars": 0,
+        "starsToday": 487,
+        "forks": 0
+      },
+      "summary": {
+        "zh": "把 PDF、Office 等复杂文档转换为 LLM 可直接消费的 Markdown 或 JSON，服务于 Agentic 工作流的数据入口。文档解析质量仍是 RAG 效果的天花板之一。",
+        "en": "It converts complex PDFs and Office documents into LLM-ready Markdown or JSON, feeding agentic workflows at the data entry point. Parsing quality remains one of the ceilings on RAG effectiveness."
+      }
+    },
+    {
+      "id": "tr_11",
+      "source": "github-trending",
+      "title": {
+        "zh": "firecrawl/firecrawl：让 Agent 读懂整个网络",
+        "en": "firecrawl/firecrawl: Knowledge Infrastructure for Smarter Agents"
+      },
+      "originalTitle": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "language": "TypeScript",
+      "category": "rag",
+      "categoryLabel": {
+        "zh": "RAG 与数据",
+        "en": "RAG & Data"
+      },
+      "tags": [
+        "TypeScript"
+      ],
+      "metrics": {
+        "stars": 0,
+        "starsToday": 504,
+        "forks": 0
+      },
+      "summary": {
+        "zh": "Firecrawl 定位为 Agent 的知识基础设施，把网页与自有 Alexandria 资料库接入 Agent 的上下文。它代表了“为 Agent 准备数据”这一基础设施赛道的持续升温。",
+        "en": "Firecrawl positions itself as knowledge infrastructure connecting agents to the web and to its Alexandria library. It represents the sustained heating of the 'prepare data for agents' infrastructure category."
+      }
+    },
+    {
+      "id": "tr_12",
+      "source": "github-trending",
+      "title": {
+        "zh": "obra/superpowers：可用的 Agent 技能框架与方法论",
+        "en": "obra/superpowers: An Agentic Skills Framework and Methodology"
+      },
+      "originalTitle": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "language": "Shell",
+      "category": "agents",
+      "categoryLabel": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "tags": [
+        "Shell"
+      ],
+      "metrics": {
+        "stars": 0,
+        "starsToday": 580,
+        "forks": 0
+      },
+      "summary": {
+        "zh": "一个把技能框架与软件开发方法论打包在一起的项目，强调“确实能用”。在技能概念泛滥的当下，它尝试给出可执行的组织方式。",
+        "en": "A project bundling an agentic skills framework with a software development methodology, emphasizing that it actually works. Amid skill-concept inflation, it tries to offer an executable way to organize them."
+      }
+    },
+    {
+      "id": "tr_14",
+      "source": "github-trending",
+      "title": {
+        "zh": "Moltskin-Browser：为 AI Agent 打造的指纹浏览器",
+        "en": "Moltskin-Browser: Anti-Detect Fingerprint Browser for AI Agents"
+      },
+      "originalTitle": "yushui2022/Moltskin-Browser",
+      "url": "https://github.com/yushui2022/Moltskin-Browser",
+      "language": "Python",
+      "category": "tools",
+      "categoryLabel": {
+        "zh": "工具与工程",
+        "en": "Tools & Engineering"
+      },
+      "tags": [
+        "Python"
+      ],
+      "metrics": {
+        "stars": 0,
+        "starsToday": 600,
+        "forks": 0
+      },
+      "summary": {
+        "zh": "基于定制 Chromium 的开源指纹浏览器，提供隔离配置、代理与本地运行时，专门服务于 Claude、GPT/Codex 及 MCP 类 Agent。它把浏览器自动化从脚本层提升为环境层。",
+        "en": "An open-source anti-detect browser built on patched Chromium, offering isolated profiles, proxies, and a local runtime tailored for Claude, GPT/Codex, and MCP agents. It lifts browser automation from scripting to environment level."
+      }
+    },
+    {
+      "id": "tr_15",
+      "source": "github-trending",
+      "title": {
+        "zh": "NousResearch/hermes-agent：会随你成长的 Agent",
+        "en": "NousResearch/hermes-agent: The Agent That Grows With You"
+      },
+      "originalTitle": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "language": "Python",
+      "category": "agents",
+      "categoryLabel": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "tags": [
+        "Python"
+      ],
+      "metrics": {
+        "stars": 0,
+        "starsToday": 779,
+        "forks": 0
+      },
+      "summary": {
+        "zh": "NousResearch 推出的个人 Agent 项目，主打随使用不断演进的长期能力积累。它延续了该团队在开放模型与 Agent 方向上的研究风格。",
+        "en": "A personal agent project from NousResearch focused on capabilities that accumulate and evolve with use over time. It continues the team's research style around open models and agents."
+      }
+    },
+    {
+      "id": "sr_30",
+      "source": "github-search",
+      "title": {
+        "zh": "Agent-Reach：给 Agent 一双看遍互联网的眼睛",
+        "en": "Agent-Reach: Give Your Agent Eyes on the Whole Internet"
+      },
+      "originalTitle": "Panniantong/Agent-Reach",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "language": "Python",
+      "category": "tools",
+      "categoryLabel": {
+        "zh": "工具与工程",
+        "en": "Tools & Engineering"
+      },
+      "tags": [
+        "ai-agent",
+        "Python"
+      ],
+      "metrics": {
+        "stars": 131229
+      },
+      "summary": {
+        "zh": "一个 CLI 让 Agent 读取并搜索 Twitter、Reddit、YouTube、GitHub、Bilibili、小红书等平台，且无需支付 API 费用。它切中了 Agent 获取实时社交数据时的高成本痛点。",
+        "en": "One CLI lets agents read and search Twitter, Reddit, YouTube, GitHub, Bilibili, and XiaoHongShu with zero API fees. It hits the pain point of costly real-time social data for agents."
+      }
+    },
+    {
+      "id": "sr_36",
+      "source": "github-search",
+      "title": {
+        "zh": "HKUDS/nanobot：轻量级开源个人 Agent",
+        "en": "HKUDS/nanobot: A Lightweight Open-Source Personal Agent"
+      },
+      "originalTitle": "HKUDS/nanobot",
+      "url": "https://github.com/HKUDS/nanobot",
+      "language": "Python",
+      "category": "agents",
+      "categoryLabel": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "tags": [
+        "ai-agent",
+        "Python"
+      ],
+      "metrics": {
+        "stars": 51103
+      },
+      "summary": {
+        "zh": "HKUDS 推出的轻量个人 Agent，主打低门槛部署与日常任务自动化。在个人 Agent 赛道日益拥挤的当下，轻量定位是其主要差异点。",
+        "en": "A lightweight personal agent from HKUDS emphasizing low-barrier deployment and everyday task automation. With the personal-agent space crowding, its lightweight positioning is the main differentiator."
+      }
+    },
+    {
+      "id": "sr_37",
+      "source": "github-search",
+      "title": {
+        "zh": "zhayujie/CowAgent：开源个人 AI 助手与 Agent Harness",
+        "en": "zhayujie/CowAgent: Open-Source Personal Assistant and Agent Harness"
+      },
+      "originalTitle": "zhayujie/CowAgent",
+      "url": "https://github.com/zhayujie/CowAgent",
+      "language": "Python",
+      "category": "agents",
+      "categoryLabel": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "tags": [
+        "ai-agent",
+        "Python"
+      ],
+      "metrics": {
+        "stars": 48619
+      },
+      "summary": {
+        "zh": "支持任务规划、工具与技能调用、基于记忆与知识的自我进化，并覆盖多智能体、多模型与多渠道。一行安装与轻量可扩展是其主要卖点。",
+        "en": "It supports task planning, tool and skill invocation, and self-evolution through memory and knowledge, spanning multi-agent, multi-model, and multi-channel use. One-line install and lightweight extensibility are its main selling points."
+      }
+    },
+    {
+      "id": "sr_39",
+      "source": "github-search",
+      "title": {
+        "zh": "freefall：语音加屏幕的 macOS 桌面 Agent",
+        "en": "freefall: Voice and Screen Agent for macOS"
+      },
+      "originalTitle": "walidboulanouar/freefall",
+      "url": "https://github.com/walidboulanouar/freefall",
+      "language": "Python",
+      "category": "apps",
+      "categoryLabel": {
+        "zh": "应用与产品",
+        "en": "Apps & Products"
+      },
+      "tags": [
+        "ai-agent",
+        "Python"
+      ],
+      "metrics": {
+        "stars": 47731
+      },
+      "summary": {
+        "zh": "面向 macOS 的语音与屏幕 Agent，你说它点，且可对接任意模型。它代表了桌面端“看见并操作屏幕”这一 Agent 形态的早期探索。",
+        "en": "A macOS voice-and-screen agent that clicks what you say and works with any model. It represents early exploration of the desktop agent form that sees and operates the screen."
+      }
+    }
+  ]
+}

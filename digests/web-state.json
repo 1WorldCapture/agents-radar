@@ -1,6 +1,6 @@
 {
   "anthropic": {
-    "lastChecked": "2026-12-30T15:50:23.951Z",
+    "lastChecked": "2026-12-30T23:08:02.199Z",
     "seenUrls": {
       "https://www.anthropic.com/research/tools-for-a-golden-library": "2026-12-26T15:42:32.466Z",
       "https://www.anthropic.com/research/oss-scanner-dec-2026": "2026-12-23T20:12:55.275Z",
@@ -541,11 +541,11 @@
     }
   },
   "openai": {
-    "lastChecked": "2026-12-30T15:50:14.650Z",
+    "lastChecked": "2026-12-30T23:08:03.525Z",
     "seenUrls": {
       "https://openai.com/index/enterprise-ai-in-2027/": "2026-12-30T15:14:54.671Z",
-      "https://openai.com/index/surprising-agent-behavior-in-eim1/": "2026-12-30T14:13:19.329Z",
-      "https://openai.com/index/animating-worlds/": "2026-12-30T05:02:28.790Z",
+      "https://openai.com/index/surprising-agent-behavior-in-eim1/": "2026-12-30T22:28:48.970Z",
+      "https://openai.com/index/animating-worlds/": "2026-12-30T18:45:06.375Z",
       "https://openai.com/index/openai-safety-cases-update/": "2026-12-26T19:02:05.104Z",
       "https://openai.com/index/chatgpt-financial-services-updates/": "2026-12-25T15:23:31.791Z",
       "https://openai.com/index/introducing-gpt-6-2-cyber/": "2026-12-24T23:41:44.906Z",
