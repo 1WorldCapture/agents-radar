@@ -2,7 +2,8 @@
 <html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#090B10" id="themeColorMeta">
   <title>📡 agents-radar</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -323,29 +324,84 @@
     }
     .empty-icon { font-size: 38px; opacity: 0.5; }
 
-    /* ── Mobile Responsive ── */
+    /* ── Tablet & Mobile Responsive ── */
     #mob-bar { display: none; }
+    #mob-channels { display: none; }
+
+    @media (max-width: 1024px) {
+      #sidebar { width: 235px; }
+      #main { padding: 22px 22px 64px; }
+      .overview-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+    }
+
     @media (max-width: 760px) {
-      #app { height: auto; min-height: 100vh; overflow: visible; }
-      #hdr { position: sticky; top: 0; padding: 0 12px; }
+      html, body { overflow-x: hidden; }
+      #app { height: auto; min-height: 100dvh; overflow: visible; }
+      #hdr {
+        position: sticky; top: 0;
+        padding: 0 max(12px, env(safe-area-inset-left)) 0 max(12px, env(safe-area-inset-right));
+        height: 52px;
+      }
+      .hdr-btn { padding: 6px 10px; min-height: 34px; }
       #body { flex-direction: column; overflow: visible; }
       #sidebar {
         width: 100%; border-right: none; border-bottom: 1px solid var(--border);
-        max-height: 46px; transition: max-height 0.25s ease;
+        max-height: none; overflow: visible;
       }
-      #sidebar.open { max-height: 65vh; }
       #mob-bar {
         display: flex; align-items: center; justify-content: space-between;
-        height: 46px; padding: 0 14px; cursor: pointer;
+        height: 44px; padding: 0 14px; cursor: pointer;
         font-family: 'Space Mono', monospace; font-size: 12px; color: var(--text-2);
+        border-bottom: 1px solid var(--border);
+      }
+      #mob-channels {
+        display: flex; align-items: center; gap: 7px;
+        overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+        padding: 9px 12px; background: var(--bg);
+      }
+      #mob-channels::-webkit-scrollbar { display: none; }
+      .mob-ch-pill {
         flex-shrink: 0;
+        display: inline-flex; align-items: center; gap: 5px;
+        padding: 6px 11px; border-radius: 99px;
+        background: var(--bg-card); border: 1px solid var(--border);
+        color: var(--text-2); font-size: 12.5px; font-weight: 500;
+        font-family: inherit; cursor: pointer; white-space: nowrap;
+      }
+      .mob-ch-pill.active {
+        background: var(--accent-bg); border-color: var(--accent);
+        color: var(--accent); font-weight: 700;
       }
       .side-top, #nav { display: none; }
-      #sidebar.open .side-top { display: block; }
-      #sidebar.open #nav { display: block; overflow-y: auto; }
-      #main { overflow: visible; padding: 18px 14px 56px; }
-      .page-title { font-size: 21px; }
-      .overview-grid { grid-template-columns: 1fr; }
+      #sidebar.open .side-top { display: block; border-top: 1px solid var(--border); }
+      #sidebar.open #nav { display: block; max-height: 55vh; overflow-y: auto; }
+      #main {
+        overflow: visible;
+        padding: 16px 12px calc(56px + env(safe-area-inset-bottom));
+      }
+      #container { max-width: 100%; overflow-x: hidden; }
+      .page-title { font-size: 20px; word-break: break-word; }
+      .tldr-box { padding: 13px 14px; font-size: 14px; }
+      .hl-chip { font-size: 12px; word-break: break-word; max-width: 100%; }
+      .overview-grid { grid-template-columns: 1fr; gap: 12px; }
+      .ov-card { padding: 15px; }
+      .tabs-bar {
+        flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; margin: 16px 0 14px; padding: 0 0 12px;
+      }
+      .tabs-bar::-webkit-scrollbar { display: none; }
+      .tab-pill { flex-shrink: 0; white-space: nowrap; padding: 7px 12px; font-size: 12.5px; }
+      .card { padding: 14px; }
+      .card-top { flex-wrap: wrap; gap: 8px; }
+      .card-title-link { font-size: 15px; word-break: break-word; }
+      .card-summary { font-size: 13.5px; word-break: break-word; }
+      .card-foot { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .card-actions { width: 100%; flex-wrap: wrap; }
+      .action-link, .bookmark-btn { padding: 6px 11px; font-size: 11.5px; }
+      .stats-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .stat-box { min-width: 0; padding: 10px 12px; }
+      .activity-item { flex-direction: column; gap: 6px; padding: 10px; }
+      .activity-title { word-break: break-word; }
       .hide-mob { display: none; }
     }
   </style>
@@ -373,9 +429,10 @@
   <div id="body">
     <aside id="sidebar">
       <div id="mob-bar">
-        <span id="mobCurrent">📅 选择日期 / 频道</span>
-        <span>▾</span>
+        <span id="mobCurrent">📅 选择日期 / 搜索</span>
+        <span id="mobArrow">▾</span>
       </div>
+      <div id="mob-channels"></div>
       <div class="side-top">
         <input id="searchInput" type="search" placeholder="筛选当前页面内容…" autocomplete="off">
       </div>
@@ -505,6 +562,8 @@
     theme = next;
     document.documentElement.dataset.theme = theme;
     $('themeBtn').textContent = theme === 'dark' ? 'LIGHT' : 'DARK';
+    const metaTheme = $('themeColorMeta');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#090B10' : '#FFFFFF');
     localStorage.setItem('ar-theme', theme);
   }
   function applyLang(next) {
@@ -554,10 +613,15 @@
     currentRoute = { mode: 'bookmarks' };
     history.pushState(null, '', '#bookmarks');
     $('bookmarksBtn').classList.add('active');
+    $('sidebar').classList.remove('open');
     renderNav();
     renderCurrent();
   };
-  $('mob-bar').onclick = () => $('sidebar').classList.toggle('open');
+  $('mob-bar').onclick = () => {
+    const open = $('sidebar').classList.toggle('open');
+    const arrow = $('mobArrow');
+    if (arrow) arrow.textContent = open ? '▴' : '▾';
+  };
   $('searchInput').oninput = (e) => {
     searchQuery = e.target.value.trim().toLowerCase();
     renderCurrent();
@@ -591,29 +655,49 @@
     onlyFeatured = false;
     $('bookmarksBtn').classList.remove('active');
     $('sidebar').classList.remove('open');
+    const arrow = $('mobArrow');
+    if (arrow) arrow.textContent = '▾';
 
     if (push) history.pushState(null, '', `#${date}/${report}`);
     renderNav();
 
     const meta = REPORT_META[report] || { icon: '📄', zh: report, en: report };
-    $('mobCurrent').textContent = `${meta.icon} ${date} · ${meta[lang] || report}`;
+    $('mobCurrent').textContent = `📅 ${date} · ${meta[lang] || report}`;
 
     $('container').innerHTML = `<div class="empty-state"><div class="empty-icon">📡</div><div>Loading…</div></div>`;
     try {
       const file = report === 'overview' ? 'overview.json' : `${report}.json`;
       currentPayload = await fetchJson(`./digests/${date}/${file}`);
       renderCurrent();
+      window.scrollTo({ top: 0, behavior: 'instant' });
     } catch (err) {
       currentPayload = null;
       $('container').innerHTML = `<div class="empty-state"><div class="empty-icon">⚠️</div><div>${esc(ui('loadError'))}: ${esc(err.message)}</div></div>`;
     }
   }
 
-  // ── Sidebar Navigation ──
+  // ── Sidebar & Mobile Quick-Channel Navigation ──
   function renderNav() {
     const nav = $('nav');
+    const mobChannels = $('mob-channels');
     nav.innerHTML = '';
+    mobChannels.innerHTML = '';
     if (!manifest?.dates?.length) return;
+
+    const activeEntry =
+      manifest.dates.find((d) => d.date === currentRoute?.date) || manifest.dates[0];
+    if (activeEntry) {
+      const mobItems = [...(activeEntry.hasOverview ? ['overview'] : []), ...activeEntry.reports];
+      mobItems.forEach((rpt) => {
+        const meta = REPORT_META[rpt] || { icon: '📄', zh: rpt, en: rpt };
+        const pill = document.createElement('button');
+        const active = currentRoute?.date === activeEntry.date && currentRoute?.report === rpt;
+        pill.className = 'mob-ch-pill' + (active ? ' active' : '');
+        pill.innerHTML = `<span>${meta.icon}</span><span>${esc(meta[lang] || rpt)}</span>`;
+        pill.onclick = () => navigate(activeEntry.date, rpt);
+        mobChannels.appendChild(pill);
+      });
+    }
 
     manifest.dates.forEach((entry, idx) => {
       const isSelectedDate = currentRoute?.date === entry.date;
