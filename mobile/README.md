@@ -23,7 +23,7 @@ Press `i` (iOS Simulator), `a` (Android Emulator), `w` (Web), or scan the QR cod
 
 ### Android APK
 
-The **Android APK** workflow (`.github/workflows/android-apk.yml`) builds an arm64 release APK on every push that touches `mobile/`, and can be run by hand from the Actions tab. Download `agents-radar-android-<run>` from the run's artifacts and install it with `adb install -r app-release.apk`. Builds are signed with the Expo template's debug keystore, so each one installs over the last; they are not for Play Store upload.
+The **Android APK** workflow (`.github/workflows/android-apk.yml`) builds an arm64 release APK for pull requests and master pushes that touch `mobile/`, and can be run by hand from the Actions tab. Download `agents-radar-android-<run>` from the run's artifacts and install it with `adb install -r app-release.apk`. Builds are signed with the Expo template's debug keystore, so each one installs over the last; they are not for Play Store upload.
 
 To build locally (pnpm 10, JDK 17, Android SDK):
 

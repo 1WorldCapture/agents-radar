@@ -1,7 +1,14 @@
 name: Android APK
 
+# Pull requests and master only, so a commit pushed to a feature branch and
+# then fast-forwarded to master is not built twice.
 on:
   push:
+    branches: [master]
+    paths:
+      - "mobile/**"
+      - ".github/workflows/android-apk.yml"
+  pull_request:
     paths:
       - "mobile/**"
       - ".github/workflows/android-apk.yml"
