@@ -20,6 +20,21 @@ pnpm start
 
 Press `i` (iOS Simulator), `a` (Android Emulator), `w` (Web), or scan the QR code with **Expo Go**.
 
+### Android APK
+
+The **Android APK** workflow (`.github/workflows/android-apk.yml`) builds an arm64 release APK on every push that touches `mobile/`, and can be run by hand from the Actions tab. Download `agents-radar-android-<run>` from the run's artifacts and install it with `adb install -r app-release.apk`. Builds are signed with the Expo template's debug keystore, so each one installs over the last; they are not for Play Store upload.
+
+To build locally (pnpm 10, JDK 17, Android SDK):
+
+```bash
+cd mobile
+pnpm install
+pnpm exec expo prebuild --platform android
+cd android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a
+```
+
+`android/` and `ios/` are generated and git-ignored.
+
 ### Preview against local `digests/` JSON files
 
 In the repo root, serve the repository statically:
