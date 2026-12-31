@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Alert, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from "react-native";
 import { clearOfflineCache, DATA_SOURCE_PRESETS } from "../../src/api";
 import { useApp } from "../../src/context/AppContext";
-import { ALL_REPORT_IDS, REPORT_META, UI_STRINGS } from "../../src/i18n";
+import { ALL_REPORT_IDS, APP_NAME, REPORT_META, UI_STRINGS } from "../../src/i18n";
 
 export default function SettingsScreen() {
   const {
@@ -36,7 +36,7 @@ export default function SettingsScreen() {
     setCacheNotice(true);
     setTimeout(() => setCacheNotice(false), 2500);
     try {
-      Alert.alert("Agents Radar", s.cacheCleared);
+      Alert.alert(APP_NAME, s.cacheCleared);
     } catch {
       // Web fallback handled by inline notice
     }

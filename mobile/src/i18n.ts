@@ -1,4 +1,7 @@
+import appConfig from "../app.json";
 import type { BilingualText, Lang, ReportId } from "./types";
+
+export const APP_NAME = appConfig.expo.name;
 
 export const ALL_REPORT_IDS: ReportId[] = [
   "ai-cli",

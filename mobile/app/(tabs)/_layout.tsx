@@ -3,7 +3,7 @@ import { Pressable, Text } from "react-native";
 import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useApp } from "../../src/context/AppContext";
-import { UI_STRINGS } from "../../src/i18n";
+import { APP_NAME, UI_STRINGS } from "../../src/i18n";
 
 export default function TabsLayout() {
   const { lang, setLang, palette, bookmarks } = useApp();
@@ -48,7 +48,7 @@ export default function TabsLayout() {
         name="index"
         options={{
           title: s.tabToday,
-          headerTitle: "📡 agents-radar",
+          headerTitle: APP_NAME,
           tabBarIcon: ({ color, size }) => <Ionicons name="compass-outline" size={size} color={color} />,
         }}
       />
