@@ -31,12 +31,13 @@ jobs:
           version: 10.33.2
           package_json_file: mobile/package.json
 
+      # No pnpm cache: setup-node resolves the store path from the repo root,
+      # where packageManager selects pnpm 9 and a different store, so the
+      # post-job save fails. A cold install of mobile/ takes seconds anyway.
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: pnpm
-          cache-dependency-path: mobile/pnpm-lock.yaml
 
       - name: Setup Java
         uses: actions/setup-java@v4
