@@ -4,10 +4,11 @@ A bilingual (ZH/EN) React Native / Expo reader that consumes the exact same stru
 
 ## Features
 
-- **Today / Radar Feed**: Daily reading progress tracker, date switcher, personalized channel subscriptions, quick highlights cards.
+- **Today**: the day's top 5 signals, taking turns across sources (featured listing items, hottest first, plus each repo channel's lead highlight), then one line per channel with an unread dot. Dates show as Today / Yesterday (China Standard Time, like the pipeline).
+- **Top picks swipe feed**: every featured item of the day, one card at a time with its "why it matters" line. Swipe left or tap Skip, swipe right or tap Save, or open the original. Progress counts items seen, not reports opened.
 - **Structured Repo Views (`ai-cli`, `ai-infra`)**: Segmented tabs for Cross-Project Comparison + each tracked repository (releases, hot issues, key PRs, discussions).
 - **Card-Based Listing Views**: Category filter pills, Featured Picks filter, in-report keyword search, native metrics badges, one-tap in-app browser (`expo-web-browser`).
-- **Offline Cache & Bookmarks**: Automatic `AsyncStorage` caching for offline/commute reading + persistent local Read Later bookmarks.
+- **Offline Cache & Bookmarks**: Screens show cached JSON at once and refresh in the background (8 s request timeout). Opening a day downloads all of its reports, so the whole day reads offline. Read Later bookmarks stay on the device.
 - **Configurable Data Source**: Switch between GitHub Raw (`master`), GitHub Pages, or local dev server (`http://localhost:8080`) right inside Settings.
 
 ## Quick Start

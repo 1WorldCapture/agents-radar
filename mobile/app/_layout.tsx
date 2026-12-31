@@ -19,6 +19,7 @@ function RootNavigator() {
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="swipe/[date]" options={{ title: "", headerBackTitle: "Back" }} />
         <Stack.Screen
           name="report/[date]/[id]"
           options={{

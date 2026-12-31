@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import {
   ActivityIndicator,
   Pressable,
@@ -9,17 +9,17 @@ import {
   View,
 } from "react-native";
 import { useRouter } from "expo-router";
-import { fetchOverview } from "../../src/api";
 import { useApp } from "../../src/context/AppContext";
+import { dateLabel, formatMetricsList, isToday } from "../../src/format";
 import { pickText, REPORT_META, UI_STRINGS } from "../../src/i18n";
-import type { DailyOverview, OverviewReportCard } from "../../src/types";
+import { buildDeck, buildSignals, channelLine, type Signal } from "../../src/signals";
+import { useDay } from "../../src/useDay";
 
 export default function TodayScreen() {
   const router = useRouter();
   const {
     lang,
     palette,
-    baseUrl,
     manifest,
     selectedDate,
     setSelectedDate,
@@ -28,57 +28,32 @@ export default function TodayScreen() {
     manifestError,
     refreshManifest,
     isRead,
+    seenItems,
   } = useApp();
   const s = UI_STRINGS[lang];
-
-  const [overview, setOverview] = useState<DailyOverview | null>(null);
-  const [loading, setLoading] = useState(false);
+  const { overview, reports, loading, reportsLoading, error, offline, reload } = useDay(selectedDate);
   const [refreshing, setRefreshing] = useState(false);
-  const [fromCache, setFromCache] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const loadOverview = useCallback(
-    async (date: string, force = false) => {
-      setLoading(true);
-      setError(null);
-      try {
-        const res = await fetchOverview(baseUrl, date, force);
-        setOverview(res.data);
-        setFromCache(res.fromCache);
-      } catch (err) {
-        setOverview(null);
-        setError(err instanceof Error ? err.message : String(err));
-      } finally {
-        setLoading(false);
-      }
-    },
-    [baseUrl],
-  );
-
-  useEffect(() => {
-    if (selectedDate) {
-      void loadOverview(selectedDate, false);
-    } else {
-      setOverview(null);
-    }
-  }, [selectedDate, loadOverview]);
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
     await refreshManifest(true);
-    if (selectedDate) {
-      await loadOverview(selectedDate, true);
-    }
+    await reload(true);
     setRefreshing(false);
-  }, [refreshManifest, loadOverview, selectedDate]);
+  }, [refreshManifest, reload]);
 
-  const visibleCards: OverviewReportCard[] = (overview?.reports ?? []).filter((r) =>
-    subscribedChannels.includes(r.id),
+  const cards = useMemo(
+    () => (overview?.reports ?? []).filter((r) => subscribedChannels.includes(r.id)),
+    [overview, subscribedChannels],
   );
-  const readCount = selectedDate
-    ? visibleCards.filter((r) => isRead(selectedDate, r.id)).length
-    : 0;
-  const progressPct = visibleCards.length > 0 ? Math.round((readCount / visibleCards.length) * 100) : 0;
+  const signals = useMemo(
+    () => (selectedDate ? buildSignals(selectedDate, cards, reports, subscribedChannels) : []),
+    [selectedDate, cards, reports, subscribedChannels],
+  );
+  const deck = useMemo(
+    () => (selectedDate ? buildDeck(selectedDate, reports, subscribedChannels) : []),
+    [selectedDate, reports, subscribedChannels],
+  );
+  const seenCount = deck.filter((d) => seenItems.includes(d.key)).length;
 
   if (loadingManifest && !manifest) {
     return (
@@ -112,12 +87,24 @@ export default function TodayScreen() {
     return (
       <View style={[styles.center, { backgroundColor: palette.bg, padding: 24 }]}>
         <Text style={{ fontSize: 40, marginBottom: 12 }}>📡</Text>
-        <Text style={{ color: palette.muted, fontSize: 14, textAlign: "center" }}>
-          {s.emptyManifest}
-        </Text>
+        <Text style={{ color: palette.muted, fontSize: 14, textAlign: "center" }}>{s.emptyManifest}</Text>
       </View>
     );
   }
+
+  const openSignal = (sig: Signal) => {
+    if (sig.kind === "item") {
+      router.push({ pathname: "/swipe/[date]", params: { date: selectedDate, start: sig.key } });
+    } else {
+      router.push(`/report/${selectedDate}/${sig.reportId}`);
+    }
+  };
+
+  const signalsTitle = (isToday(selectedDate) ? s.signalsTitleToday : s.signalsTitle).replace(
+    "{n}",
+    String(signals.length),
+  );
+  const allSeen = deck.length > 0 && seenCount === deck.length;
 
   return (
     <ScrollView
@@ -151,7 +138,7 @@ export default function TodayScreen() {
                     fontWeight: active ? "700" : "500",
                   }}
                 >
-                  {d.date}
+                  {dateLabel(d.date, lang)}
                 </Text>
               </Pressable>
             );
@@ -159,38 +146,10 @@ export default function TodayScreen() {
         </View>
       </ScrollView>
 
-      {/* Daily Progress Card */}
-      <View
-        style={[
-          styles.progressCard,
-          { backgroundColor: palette.bgCard, borderColor: palette.border },
-        ]}
-      >
-        <View style={styles.rowBetween}>
-          <Text style={{ color: palette.text, fontSize: 14, fontWeight: "700" }}>
-            {progressPct === 100 && visibleCards.length > 0 ? `🎉 ${s.allDone}` : s.todayProgress}
-          </Text>
-          <Text style={{ color: palette.accent, fontSize: 12, fontWeight: "700" }}>
-            {readCount} / {visibleCards.length}
-          </Text>
-        </View>
-        <View style={[styles.progressTrack, { backgroundColor: palette.bgCardAlt }]}>
-          <View
-            style={[
-              styles.progressFill,
-              {
-                width: `${progressPct}%`,
-                backgroundColor: progressPct === 100 ? palette.green : palette.accent,
-              },
-            ]}
-          />
-        </View>
-        {fromCache ? (
-          <Text style={{ color: palette.muted, fontSize: 11, marginTop: 6 }}>⚡ {s.offlineHint}</Text>
-        ) : null}
-      </View>
+      {offline ? (
+        <Text style={{ color: palette.muted, fontSize: 11.5, marginBottom: 10 }}>⚡ {s.offlineHint}</Text>
+      ) : null}
 
-      {/* Overview Cards */}
       {loading && !overview ? (
         <ActivityIndicator color={palette.accent} style={{ marginTop: 32 }} />
       ) : error && !overview ? (
@@ -198,77 +157,158 @@ export default function TodayScreen() {
           <Text style={{ color: palette.muted, fontSize: 13 }}>{error}</Text>
         </View>
       ) : (
-        <View style={{ gap: 12 }}>
-          {visibleCards.map((card) => {
+        <>
+          {/* Top signals */}
+          <Text style={{ color: palette.text, fontSize: 17, fontWeight: "800", marginBottom: 10 }}>
+            {signalsTitle}
+          </Text>
+          <View
+            style={[
+              styles.card,
+              styles.signalCard,
+              { backgroundColor: palette.bgCard, borderColor: palette.accentBorder },
+            ]}
+          >
+            {signals.map((sig, idx) => {
+              const meta = REPORT_META[sig.reportId];
+              const title =
+                sig.kind === "item" ? pickText(sig.deck.item.title, lang) : pickText(sig.text, lang);
+              const metric = sig.kind === "item" ? formatMetricsList(sig.deck.item.metrics)[0] : undefined;
+              const seen =
+                sig.kind === "item" ? seenItems.includes(sig.key) : isRead(selectedDate, sig.reportId);
+              return (
+                <Pressable
+                  key={sig.key}
+                  onPress={() => openSignal(sig)}
+                  style={({ pressed }) => [
+                    styles.signalRow,
+                    {
+                      borderTopColor: palette.border,
+                      borderTopWidth: idx === 0 ? 0 : 1,
+                      opacity: pressed ? 0.7 : 1,
+                    },
+                  ]}
+                >
+                  <Text style={[styles.signalNum, { color: seen ? palette.muted : palette.accent }]}>
+                    {idx + 1}
+                  </Text>
+                  <View style={{ flex: 1, minWidth: 0 }}>
+                    <View style={styles.rowBetween}>
+                      <Text style={{ color: palette.muted, fontSize: 11.5, flexShrink: 1 }} numberOfLines={1}>
+                        {meta?.icon} {meta ? meta[lang] : sig.reportId}
+                      </Text>
+                      {metric ? (
+                        <View
+                          style={[
+                            styles.pill,
+                            { backgroundColor: palette.accentBg, borderColor: "transparent" },
+                          ]}
+                        >
+                          <Text style={{ color: palette.accent, fontSize: 10.5, fontWeight: "700" }}>
+                            {metric}
+                          </Text>
+                        </View>
+                      ) : null}
+                    </View>
+                    <Text
+                      style={{
+                        color: seen ? palette.textSecondary : palette.text,
+                        fontSize: 15,
+                        fontWeight: "700",
+                        lineHeight: 21,
+                        marginTop: 2,
+                      }}
+                      numberOfLines={2}
+                    >
+                      {title}
+                    </Text>
+                  </View>
+                </Pressable>
+              );
+            })}
+            {reportsLoading && signals.length < 5 ? (
+              <ActivityIndicator color={palette.accent} style={{ marginVertical: 12 }} />
+            ) : null}
+          </View>
+
+          {/* Swipe feed entry */}
+          {deck.length > 0 ? (
+            <Pressable
+              onPress={() => router.push({ pathname: "/swipe/[date]", params: { date: selectedDate } })}
+              style={({ pressed }) => [
+                styles.card,
+                {
+                  backgroundColor: palette.bgCard,
+                  borderColor: palette.border,
+                  marginTop: 12,
+                  opacity: pressed ? 0.85 : 1,
+                },
+              ]}
+            >
+              <View style={styles.rowBetween}>
+                <Text
+                  style={{ color: allSeen ? palette.green : palette.text, fontSize: 14.5, fontWeight: "700" }}
+                >
+                  {allSeen
+                    ? `🎉 ${s.swipeEntryDone}`
+                    : `▶ ${s.swipeEntry.replace("{n}", String(deck.length))}`}
+                </Text>
+                <Text
+                  style={{ color: allSeen ? palette.green : palette.accent, fontSize: 12, fontWeight: "700" }}
+                >
+                  {s.seen} {seenCount} / {deck.length}
+                </Text>
+              </View>
+              <View style={[styles.progressTrack, { backgroundColor: palette.bgCardAlt }]}>
+                <View
+                  style={[
+                    styles.progressFill,
+                    {
+                      width: `${Math.round((seenCount / deck.length) * 100)}%`,
+                      backgroundColor: allSeen ? palette.green : palette.accent,
+                    },
+                  ]}
+                />
+              </View>
+            </Pressable>
+          ) : null}
+
+          {/* One line per channel */}
+          <Text
+            style={{ color: palette.muted, fontSize: 12, fontWeight: "700", marginTop: 20, marginBottom: 4 }}
+          >
+            {s.channelsAtGlance.replace("{n}", String(cards.length))}
+          </Text>
+          {cards.map((card) => {
             const meta = REPORT_META[card.id];
             const read = isRead(selectedDate, card.id);
-            const unit = card.kind === "repo" ? s.repos : s.items;
-
             return (
               <Pressable
                 key={card.id}
                 onPress={() => router.push(`/report/${selectedDate}/${card.id}`)}
                 style={({ pressed }) => [
-                  styles.card,
-                  {
-                    backgroundColor: palette.bgCard,
-                    borderColor: read ? palette.border : palette.accentBorder,
-                    opacity: pressed ? 0.88 : 1,
-                  },
+                  styles.channelRow,
+                  { borderTopColor: palette.border, opacity: pressed ? 0.7 : 1 },
                 ]}
               >
-                <View style={styles.rowBetween}>
-                  <View style={{ flexDirection: "row", alignItems: "center", gap: 8, flex: 1 }}>
-                    <Text style={{ fontSize: 18 }}>{meta?.icon ?? "📄"}</Text>
-                    <Text
-                      style={{ color: palette.text, fontSize: 16, fontWeight: "700", flexShrink: 1 }}
-                      numberOfLines={1}
-                    >
-                      {pickText(card.title, lang)}
-                    </Text>
-                  </View>
-                  <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-                    <View
-                      style={[
-                        styles.pill,
-                        { backgroundColor: palette.bgCardAlt, borderColor: palette.border },
-                      ]}
-                    >
-                      <Text style={{ color: palette.muted, fontSize: 11, fontWeight: "600" }}>
-                        {card.itemCount} {unit}
-                      </Text>
-                    </View>
-                    {read ? (
-                      <View style={[styles.pill, { backgroundColor: palette.greenBg, borderColor: "transparent" }]}>
-                        <Text style={{ color: palette.green, fontSize: 10, fontWeight: "700" }}>
-                          ✓ {s.read}
-                        </Text>
-                      </View>
-                    ) : null}
-                  </View>
+                <Text style={{ fontSize: 18 }}>{meta?.icon ?? "📄"}</Text>
+                <View style={{ flex: 1, minWidth: 0 }}>
+                  <Text style={{ color: palette.muted, fontSize: 11.5 }}>
+                    {meta ? meta[lang] : card.id} · {card.itemCount}{" "}
+                    {card.kind === "repo" ? s.repos : s.items}
+                  </Text>
+                  <Text
+                    style={{ color: palette.textSecondary, fontSize: 14, lineHeight: 20, marginTop: 1 }}
+                    numberOfLines={2}
+                  >
+                    {pickText(channelLine(card, signals), lang)}
+                  </Text>
                 </View>
-
-                <Text style={{ color: palette.textSecondary, fontSize: 13.5, lineHeight: 20, marginTop: 8 }}>
-                  {pickText(card.tldr, lang)}
-                </Text>
-
-                {card.highlights.length > 0 ? (
-                  <View style={{ marginTop: 10, gap: 4 }}>
-                    {card.highlights.slice(0, 4).map((hl, idx) => (
-                      <Text
-                        key={idx}
-                        style={{ color: palette.muted, fontSize: 12.5, lineHeight: 18 }}
-                        numberOfLines={2}
-                      >
-                        • {pickText(hl, lang)}
-                      </Text>
-                    ))}
-                  </View>
-                ) : null}
+                <View style={[styles.dot, { backgroundColor: read ? "transparent" : palette.accent }]} />
               </Pressable>
             );
           })}
-        </View>
+        </>
       )}
     </ScrollView>
   );
@@ -277,11 +317,15 @@ export default function TodayScreen() {
 const styles = StyleSheet.create({
   center: { flex: 1, alignItems: "center", justifyContent: "center" },
   retryBtn: { paddingHorizontal: 18, paddingVertical: 9, borderRadius: 8, borderWidth: 1 },
-  datePill: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 99, borderWidth: 1 },
-  progressCard: { padding: 14, borderRadius: 12, borderWidth: 1, marginBottom: 14 },
+  datePill: { paddingHorizontal: 14, paddingVertical: 7, borderRadius: 99, borderWidth: 1 },
+  card: { padding: 16, borderRadius: 14, borderWidth: 1 },
+  signalCard: { paddingVertical: 4, paddingHorizontal: 14 },
+  signalRow: { flexDirection: "row", gap: 10, paddingVertical: 11 },
+  signalNum: { width: 18, fontSize: 17, fontWeight: "800", fontVariant: ["tabular-nums"] },
+  channelRow: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 11, borderTopWidth: 1 },
   progressTrack: { height: 6, borderRadius: 99, marginTop: 10, overflow: "hidden" },
   progressFill: { height: "100%", borderRadius: 99 },
-  card: { padding: 16, borderRadius: 14, borderWidth: 1 },
   rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
-  pill: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 99, borderWidth: 1 },
+  pill: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: 99, borderWidth: 1 },
+  dot: { width: 8, height: 8, borderRadius: 99 },
 });

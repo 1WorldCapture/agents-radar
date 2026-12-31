@@ -12,6 +12,7 @@ const STORAGE_KEYS = {
   channels: "ar_pref_channels",
   bookmarks: "ar_bookmarks",
   read: "ar_read_reports",
+  seen: "ar_seen_items",
 };
 
 interface AppContextValue {
@@ -31,6 +32,9 @@ interface AppContextValue {
   readKeys: string[];
   markRead: (date: string, reportId: ReportId) => void;
   isRead: (date: string, reportId: ReportId) => boolean;
+  /** Keys of single items the reader has swiped past, as `${date}/${reportId}/${itemId}`. */
+  seenItems: string[];
+  markSeen: (key: string) => void;
   manifest: Manifest | null;
   selectedDate: string | null;
   setSelectedDate: (date: string) => void;
@@ -48,6 +52,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [subscribedChannels, setSubscribedChannels] = useState<ReportId[]>(ALL_REPORT_IDS);
   const [bookmarks, setBookmarks] = useState<BookmarkItem[]>([]);
   const [readKeys, setReadKeys] = useState<string[]>([]);
+  const [seenItems, setSeenItems] = useState<string[]>([]);
 
   const [manifest, setManifest] = useState<Manifest | null>(null);
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
@@ -59,13 +64,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     (async () => {
       try {
-        const [savedLang, savedTheme, savedUrl, savedChannels, savedBm, savedRead] = await Promise.all([
+        const [savedLang, savedTheme, savedUrl, savedChannels, savedBm, savedRead, savedSeen] =
+          await Promise.all([
           AsyncStorage.getItem(STORAGE_KEYS.lang),
           AsyncStorage.getItem(STORAGE_KEYS.theme),
           AsyncStorage.getItem(STORAGE_KEYS.baseUrl),
           AsyncStorage.getItem(STORAGE_KEYS.channels),
           AsyncStorage.getItem(STORAGE_KEYS.bookmarks),
           AsyncStorage.getItem(STORAGE_KEYS.read),
+          AsyncStorage.getItem(STORAGE_KEYS.seen),
         ]);
         if (savedLang === "zh" || savedLang === "en") setLangState(savedLang);
         if (savedTheme === "dark" || savedTheme === "light") setThemeState(savedTheme);
@@ -82,6 +89,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           const parsed = JSON.parse(savedRead) as string[];
           if (Array.isArray(parsed)) setReadKeys(parsed);
         }
+        if (savedSeen) {
+          const parsed = JSON.parse(savedSeen) as string[];
+          if (Array.isArray(parsed)) setSeenItems(parsed);
+        }
       } catch {
         // Use defaults
       } finally {
@@ -94,8 +105,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     async (force = false) => {
       setLoadingManifest(true);
       setManifestError(null);
-      try {
-        const { data } = await fetchManifest(baseUrl, force);
+      const apply = (data: Manifest) => {
         setManifest(data);
         if (data.dates.length > 0) {
           setSelectedDate((prev) =>
@@ -104,6 +114,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         } else {
           setSelectedDate(null);
         }
+      };
+      try {
+        const { data } = await fetchManifest(baseUrl, force, apply);
+        apply(data);
       } catch (err) {
         setManifestError(err instanceof Error ? err.message : String(err));
       } finally {
@@ -174,6 +188,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
+  const markSeen = useCallback((key: string) => {
+    setSeenItems((prev) => {
+      if (prev.includes(key)) return prev;
+      const next = [key, ...prev].slice(0, 1000);
+      void AsyncStorage.setItem(STORAGE_KEYS.seen, JSON.stringify(next));
+      return next;
+    });
+  }, []);
+
   const isRead = useCallback(
     (date: string, reportId: ReportId) => readKeys.includes(`${date}/${reportId}`),
     [readKeys],
@@ -199,6 +222,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       readKeys,
       markRead,
       isRead,
+      seenItems,
+      markSeen,
       manifest,
       selectedDate,
       setSelectedDate,
@@ -223,6 +248,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       readKeys,
       markRead,
       isRead,
+      seenItems,
+      markSeen,
       manifest,
       selectedDate,
       loadingManifest,

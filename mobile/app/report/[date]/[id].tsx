@@ -13,10 +13,10 @@ import { Stack, useLocalSearchParams } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
 import { fetchReport } from "../../../src/api";
 import { useApp } from "../../../src/context/AppContext";
+import { formatMetricsList } from "../../../src/format";
 import { pickText, REPORT_META, UI_STRINGS } from "../../../src/i18n";
 import type {
   DigestReportJson,
-  ListingMetrics,
   ListingReportJson,
   RepoGroupReportJson,
   ReportId,
@@ -48,7 +48,7 @@ export default function ReportDetailScreen() {
       if (!force) setLoading(true);
       setError(null);
       try {
-        const res = await fetchReport(baseUrl, date, reportId, force);
+        const res = await fetchReport(baseUrl, date, reportId, force, setReport);
         setReport(res.data);
         markRead(date, reportId);
       } catch (err) {
@@ -501,20 +501,6 @@ function StatTile({ label, value, accent = false }: { label: string; value: numb
       <Text style={{ color: palette.muted, fontSize: 11 }}>{label}</Text>
     </View>
   );
-}
-
-function formatMetricsList(m: ListingMetrics): string[] {
-  const chips: string[] = [];
-  if (m.starsToday != null && m.starsToday > 0) chips.push(`+${m.starsToday.toLocaleString()} ★ today`);
-  if (m.stars != null) chips.push(`★ ${m.stars.toLocaleString()}`);
-  if (m.points != null) chips.push(`▲ ${m.points}`);
-  if (m.votes != null) chips.push(`▲ ${m.votes} votes`);
-  if (m.likes != null) chips.push(`♥ ${m.likes.toLocaleString()}`);
-  if (m.downloads != null) chips.push(`↓ ${m.downloads.toLocaleString()}`);
-  if (m.reactions != null) chips.push(`♥ ${m.reactions}`);
-  if (m.comments != null) chips.push(`💬 ${m.comments}`);
-  if (m.readingTimeMinutes != null) chips.push(`${m.readingTimeMinutes} min`);
-  return chips;
 }
 
 function ListingReportView({
