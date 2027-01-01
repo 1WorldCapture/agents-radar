@@ -1,0 +1,2099 @@
+{
+  "schemaVersion": 1,
+  "kind": "repo",
+  "id": "ai-infra",
+  "date": "2027-01-01",
+  "generatedAt": "2027-01-01T03:08:33.220Z",
+  "title": {
+    "zh": "AI 基础设施日报",
+    "en": "AI Infrastructure Digest"
+  },
+  "tldr": {
+    "zh": "六大项目均无正式版本发布，工程重心集中在 Blackwell SM120 硬件适配、KV 缓存卸载与混合注意力内存池，以及 MoE 稀疏化与专家缓存。推理引擎侧重性能与硬件覆盖，网关侧 LiteLLM 聚焦计费与路由可靠性，微调侧 Unsloth 则在 ROCm/XPU 兼容与内存占用上承压。",
+    "en": "None of the six projects shipped a formal release, with engineering effort concentrated on Blackwell SM120 enablement, KV cache offloading and hybrid-attention memory pools, plus MoE sparsity and expert caching. Inference engines focus on performance and hardware coverage, LiteLLM on billing and routing reliability, while Unsloth faces ROCm/XPU compatibility and memory pressure."
+  },
+  "highlights": [
+    {
+      "zh": "Blackwell SM120 适配成为引擎共同战场",
+      "en": "Blackwell SM120 enablement is the shared engine battleground"
+    },
+    {
+      "zh": "KV 缓存卸载与混合 SWA 内存池集中落地",
+      "en": "KV offload and hybrid SWA memory pools land across engines"
+    },
+    {
+      "zh": "MoE 专家缓存与稀疏化成为显存优化主线",
+      "en": "MoE expert caching and sparsity drive VRAM optimization"
+    },
+    {
+      "zh": "ROCm 与 Intel XPU 兼容问题持续暴露",
+      "en": "ROCm and Intel XPU compatibility gaps keep surfacing"
+    },
+    {
+      "zh": "长序列投机解码出现非法内存访问",
+      "en": "Speculative decoding shows illegal memory access on long sequences"
+    },
+    {
+      "zh": "网关侧转向计费修正与路由可靠性",
+      "en": "Gateway work shifts to billing fixes and routing reliability"
+    }
+  ],
+  "comparison": {
+    "overview": {
+      "zh": "当日生态呈现明显的“硬件先行、发布滞后”特征：vLLM、SGLang、llama.cpp 与 Ollama 均在为 SM120、ROCm、Metal、OpenCL 等多后端补齐能力，但正式发布节奏普遍暂停。内存与缓存成为共同瓶颈，KV 卸载、混合滑动窗口注意力池、MoE 专家缓存和磁盘化缓存构成主要优化路径。可靠性问题集中在长序列投机解码的非法内存访问、调度器死锁与硬件回归，说明性能扩张正在透支稳定性。网关与微调项目则分别被计费准确性、流式错误处理和跨厂商 GPU 兼容性牵制。",
+      "en": "The ecosystem shows a clear hardware-first, release-lagging pattern: vLLM, SGLang, llama.cpp and Ollama are all filling in SM120, ROCm, Metal and OpenCL backends while formal releases pause. Memory and caching are the shared bottleneck, with KV offload, hybrid sliding-window attention pools, MoE expert caching and disk-backed caching as the main optimization paths. Reliability issues cluster around illegal memory access in long-sequence speculative decoding, scheduler deadlocks and hardware regressions, suggesting performance expansion is outpacing stability. Gateway and fine-tuning projects are held back by billing accuracy, streaming error handling and cross-vendor GPU compatibility respectively."
+    },
+    "sharedThemes": [
+      {
+        "topic": {
+          "zh": "Blackwell SM120 与新硬件后端适配",
+          "en": "Blackwell SM120 and new hardware backend enablement"
+        },
+        "repos": [
+          "vLLM",
+          "SGLang",
+          "llama.cpp",
+          "Ollama"
+        ],
+        "detail": {
+          "zh": "vLLM 新增 SM120 capability-family 检查以避免 gfx12 误报，SGLang 的 SM120 开箱即用问题仍未解决。llama.cpp 推进 CUDA/Metal/OpenCL/Vulkan 的 MoE 与 Flash Attention 吞吐，Ollama 则出现 ROCm gfx1201 性能回归。",
+          "en": "vLLM added an SM120 capability-family check to avoid gfx12 false positives, while SGLang's SM120 out-of-the-box issue remains unresolved. llama.cpp advanced CUDA/Metal/OpenCL/Vulkan MoE and Flash Attention throughput, and Ollama reported a ROCm gfx1201 performance regression."
+        }
+      },
+      {
+        "topic": {
+          "zh": "KV 缓存卸载与混合注意力内存池",
+          "en": "KV cache offloading and hybrid-attention memory pools"
+        },
+        "repos": [
+          "vLLM",
+          "SGLang",
+          "llama.cpp"
+        ],
+        "detail": {
+          "zh": "vLLM 将混合模型的 KV 缓存卸载并支持前缀快照，SGLang 推进 NVFP4 KV 缓存与 MLA/DSA 原生混合 SWA 池。llama.cpp 引入磁盘化 MoE 缓存与稀疏 KV 卸载，方向高度一致。",
+          "en": "vLLM offloads KV cache for hybrid models with prefix snapshots, and SGLang advances NVFP4 KV cache plus native hybrid SWA pools for MLA/DSA. llama.cpp introduced disk-backed MoE caching and sparse-KV offload, pointing in the same direction."
+        }
+      },
+      {
+        "topic": {
+          "zh": "MoE 稀疏化与专家缓存",
+          "en": "MoE sparsity and expert caching"
+        },
+        "repos": [
+          "vLLM",
+          "llama.cpp",
+          "Ollama"
+        ],
+        "detail": {
+          "zh": "vLLM 在 ROCm 上把 TP4/EP4 MoE 集合通信迁移到 SDMA 拷贝引擎，llama.cpp 新增 CUDA Q4_K/Q5_K MoE MMQ 内核。Ollama 则在低显存 GPU 上自动缓存 MoE 专家，三者共同压缩 MoE 的显存与通信开销。",
+          "en": "vLLM moved ROCm TP4/EP4 MoE collectives onto SDMA copy engines, and llama.cpp added a CUDA Q4_K/Q5_K MoE MMQ kernel. Ollama auto-caches MoE experts on low-memory GPUs, with all three compressing MoE VRAM and communication cost."
+        }
+      },
+      {
+        "topic": {
+          "zh": "长序列与投机解码的稳定性风险",
+          "en": "Stability risk in long sequences and speculative decoding"
+        },
+        "repos": [
+          "vLLM",
+          "llama.cpp"
+        ],
+        "detail": {
+          "zh": "vLLM 报告 Qwen3.6-27B-FP8 投机解码在长序列上触发非法内存访问，llama.cpp 的 DFlash2 张量并行崩溃仍未关闭。这类问题多出现在新硬件与新解码路径叠加时。",
+          "en": "vLLM reported an illegal memory access in Qwen3.6-27B-FP8 speculative decoding on long sequences, and llama.cpp's DFlash2 tensor-parallel crash remains open. Such issues typically appear where new hardware and new decoding paths intersect."
+        }
+      }
+    ],
+    "differentiation": [
+      {
+        "aspect": {
+          "zh": "发布节奏与交付形态",
+          "en": "Release cadence and delivery form"
+        },
+        "analysis": {
+          "zh": "llama.cpp 当日发布 10 个版本并推出 v1.3.0，Unsloth 发布 v0.1.945-beta，是唯一有交付动作的项目。vLLM、SGLang、Ollama 与 LiteLLM 均无版本发布，处于持续集成与修复阶段。",
+          "en": "llama.cpp shipped 10 releases including v1.3.0, and Unsloth shipped v0.1.945-beta, the only projects with delivery actions. vLLM, SGLang, Ollama and LiteLLM had no releases and remain in continuous integration and fixing."
+        }
+      },
+      {
+        "aspect": {
+          "zh": "工程重心与问题类型",
+          "en": "Engineering focus and issue types"
+        },
+        "analysis": {
+          "zh": "vLLM 与 SGLang 聚焦内核级性能与硬件特性，问题多来自新特性边界；Ollama 的主要矛盾是迁移 llama-server 后的显存调度与硬件回归。LiteLLM 完全转向计费准确性与路由/流式可靠性，Unsloth 则被内存占用和 ROCm/MI300X、Intel Arc XPU 兼容问题牵制。",
+          "en": "vLLM and SGLang focus on kernel-level performance and hardware features, with issues stemming from new-feature edges. Ollama's main tension is VRAM scheduling and hardware regressions after the llama-server migration. LiteLLM shifted entirely to billing accuracy and routing/streaming reliability, while Unsloth is constrained by memory usage and ROCm/MI300X and Intel Arc XPU compatibility."
+        }
+      },
+      {
+        "aspect": {
+          "zh": "社区热度与协作瓶颈",
+          "en": "Community heat and collaboration bottlenecks"
+        },
+        "analysis": {
+          "zh": "SGLang 的 CI 不稳定问题以 602 条评论成为最热工程痛点，反映出高频合入与测试稳定性之间的矛盾。vLLM 的讨论集中在 RFC 与崩溃单，llama.cpp 与 Ollama 则更多是具体硬件回归和调度缺陷。",
+          "en": "SGLang's CI flakiness thread, with 602 comments, is the hottest engineering pain point, reflecting tension between high merge volume and test stability. vLLM discussion centers on RFCs and crash reports, while llama.cpp and Ollama lean toward concrete hardware regressions and scheduler defects."
+        }
+      }
+    ],
+    "trendSignals": [
+      {
+        "title": {
+          "zh": "SM120 适配决定下一代推理引擎的可用性",
+          "en": "SM120 enablement will decide next-gen engine readiness"
+        },
+        "detail": {
+          "zh": "多个引擎同时推进 Blackwell 适配，但 SGLang 的 SM120 开箱即用问题仍未解决。开发者在选型时应把目标 GPU 的适配成熟度置于吞吐指标之前。",
+          "en": "Multiple engines are pushing Blackwell support simultaneously, yet SGLang's SM120 out-of-the-box issue remains open. Developers should weigh target-GPU readiness ahead of raw throughput when selecting an engine."
+        }
+      },
+      {
+        "title": {
+          "zh": "显存瓶颈正被缓存层级化解",
+          "en": "VRAM bottlenecks are being resolved through caching tiers"
+        },
+        "detail": {
+          "zh": "KV 卸载、磁盘化 MoE 缓存、专家自动缓存与最大可容纳上下文选择成为共同答案。这表明单卡显存已不再是唯一约束，分层内存管理能力正成为差异化关键。",
+          "en": "KV offload, disk-backed MoE caching, automatic expert caching and largest-fitting-context selection are converging as the common answer. This shows single-GPU VRAM is no longer the sole constraint, and tiered memory management is becoming a differentiator."
+        }
+      },
+      {
+        "title": {
+          "zh": "跨厂商 GPU 兼容仍是长尾风险",
+          "en": "Cross-vendor GPU compatibility remains a long-tail risk"
+        },
+        "detail": {
+          "zh": "ROCm 上的 MoE 集合通信与 gfx1201 性能回归、MI300X 注意力反向断言、Intel Arc XPU 装成 CPU-only PyTorch 等问题同时出现。非 NVIDIA 路径的验证成本仍显著高于主线。",
+          "en": "ROCm MoE collectives and gfx1201 regressions, MI300X attention backward asserts, and Intel Arc XPU installing CPU-only PyTorch all surfaced together. Validation cost on non-NVIDIA paths remains notably higher than on the mainline."
+        }
+      },
+      {
+        "title": {
+          "zh": "投机解码的稳定性需要单独验证",
+          "en": "Speculative decoding needs dedicated stability validation"
+        },
+        "detail": {
+          "zh": "vLLM 的长序列非法内存访问与 llama.cpp 的 DFlash2 张量并行崩溃说明新解码路径在极端输入下仍脆弱。上线前应针对长序列与多卡并行做专项回归。",
+          "en": "vLLM's long-sequence illegal memory access and llama.cpp's DFlash2 tensor-parallel crash show new decoding paths remain fragile under extreme inputs. Teams should run dedicated regression on long sequences and multi-GPU parallelism before rollout."
+        }
+      }
+    ],
+    "conclusion": {
+      "zh": "当日生态处于硬件适配与内存架构重构的密集期，发布节奏让位于底层能力建设，稳定性问题集中在长序列投机解码与跨厂商 GPU 路径。对开发者而言，选型应优先考察目标硬件的适配成熟度与缓存分层能力，而非单一吞吐数字。",
+      "en": "The ecosystem is in an intensive phase of hardware enablement and memory-architecture rework, with release cadence yielding to foundational capability building and stability issues concentrated in long-sequence speculative decoding and cross-vendor GPU paths. For developers, selection should prioritize target-hardware readiness and tiered caching capability over single throughput figures."
+    }
+  },
+  "repos": [
+    {
+      "id": "vllm",
+      "name": "vLLM",
+      "repo": "vllm-project/vllm",
+      "url": "https://github.com/vllm-project/vllm",
+      "stats": {
+        "issues": 98,
+        "prs": 500,
+        "releases": 0,
+        "discussions": 0
+      },
+      "hasActivity": true,
+      "tldr": {
+        "zh": "今日无新版本发布，活动集中在KV offloading与混合模型前缀缓存、ROCm TP4/EP4 MoE与DSpark草稿注意力优化，以及SM120能力族识别修复。高热度RFC包括ViT全CUDA Graph（#38175）、mm_device_do_normalize追踪（#72871）与Batch Invariant（#27433），另有一个Qwen3.6-27B-FP8投机解码非法访存崩溃（#40756）需关注。",
+        "en": "No releases today; activity centered on KV offloading and hybrid-model prefix caching, ROCm TP4/EP4 MoE and DSpark draft-attention tuning, and an SM120 capability-family fix. Hot RFCs cover ViT full CUDA Graph (#38175), mm_device_do_normalize tracking (#72871), and Batch Invariant (#27433), plus a Qwen3.6-27B-FP8 speculative-decoding illegal-memory-access crash (#40756)."
+      },
+      "highlights": [
+        {
+          "zh": "ROCm TP4/EP4 MoE改用SDMA拷贝引擎做集合通信（#79205）",
+          "en": "ROCm TP4/EP4 MoE moves collectives onto SDMA copy engines (#79205)"
+        },
+        {
+          "zh": "新增SM120能力族判断，避免误判gfx12（#79479）",
+          "en": "New SM120 capability-family check avoids gfx12 false positives (#79479)"
+        },
+        {
+          "zh": "混合模型前缀缓存按快照复用（#79260）",
+          "en": "Hybrid models cache prefixes as snapshots (#79260)"
+        },
+        {
+          "zh": "DSpark草稿滑动窗口注意力适配TP4（#79475）",
+          "en": "DSpark draft sliding-window attention adapted for TP4 (#79475)"
+        },
+        {
+          "zh": "Qwen3.6-27B-FP8投机解码长序列非法访存崩溃（#40756）",
+          "en": "Qwen3.6-27B-FP8 spec-decode illegal memory access on long sequences (#40756)"
+        }
+      ],
+      "sections": [
+        {
+          "title": {
+            "zh": "版本发布",
+            "en": "Releases"
+          },
+          "body": {
+            "zh": "今日0个新版本发布，也无讨论区动态，98个issue与500个PR全部处于开放推进状态。社区重心明显落在KV缓存分层与混合模型调度等基础设施重构上，而非版本交付。",
+            "en": "Zero releases and no discussion activity today; all 98 issues and 500 PRs remain open. Community focus is squarely on infrastructure refactors such as KV cache tiering and hybrid-model scheduling rather than shipping versions."
+          }
+        },
+        {
+          "title": {
+            "zh": "核心进展：KV卸载与混合模型",
+            "en": "Key Progress: KV Offloading and Hybrid Models"
+          },
+          "body": {
+            "zh": "KV offloading成为最密集的改动线：#79364为KVCR内存加入弹性隔离，#62650防止失败的NIXL提交逃逸出OBJ层，#77856要求调度器在RETRY时重试更长尾部再接受更短命中，#69389在DevicePointers中保留逻辑块ID。混合模型方面，#79260将前缀缓存保存为快照以同时满足注意力KV、滑动窗口与循环状态需求，#74409把P/D交接规划下沉到调度器。整体看，调度器正逐步承担更多连接器与分片决策职责，运营方需预期相关内部接口与配置语义变动。",
+            "en": "KV offloading is the densest change line: #79364 adds KVCR memory quarantine on resilience events, #62650 prevents failed NIXL submissions from escaping the OBJ tier, #77856 retries longer viable tails before accepting shorter hits, and #69389 preserves logical block IDs in DevicePointers. On hybrid models, #79260 snapshots cached prefixes to satisfy attention KV, sliding window, and recurrent state simultaneously, while #74409 pushes P/D handoff planning into the scheduler. Overall the scheduler is absorbing more connector and sharding decisions, so operators should expect internal interface and config semantics shifts."
+          }
+        },
+        {
+          "title": {
+            "zh": "硬件与性能：ROCm与GPU能力识别",
+            "en": "Hardware and Performance: ROCm and GPU Capability Checks"
+          },
+          "body": {
+            "zh": "ROCm侧连续提交多项TP4/EP4性能优化：#79205让token-sharded MoE的集合通信走SDMA拷贝引擎，#79406为分阶段MoE复制共享专家以避免额外集合通信，#79475将DSpark草稿滑动窗口注意力从TP8布局适配到TP4的amd_kernels路径。NVIDIA侧#79479新增Platform.is_cuda_capability_family，原因是ROCm从GCN架构推导出的capability使is_device_capability_family(120)在gfx12上同样为真。这些改动均为开放PR，尚未落地到发布版本，AMD多卡用户在TP4下有望获得吞吐改善。",
+            "en": "ROCm saw a cluster of TP4/EP4 perf PRs: #79205 routes token-sharded MoE collectives onto SDMA copy engines, #79406 replicates the shared expert on staged MoE to avoid an extra collective, and #79475 adapts DSpark draft sliding-window attention from the TP8 layout to TP4 via amd_kernels. On the NVIDIA side, #79479 adds Platform.is_cuda_capability_family because ROCm derives capability from GCN arch, making is_device_capability_family(120) true on gfx12 too. All are open PRs, not yet in a release; AMD multi-GPU users on TP4 could see throughput gains."
+          }
+        },
+        {
+          "title": {
+            "zh": "热点问题与运营影响",
+            "en": "Hot Issues and Operator Impact"
+          },
+          "body": {
+            "zh": "问题区热度最高的是#27433 Batch Invariant特性与性能优化（121条评论），其次是#38175 ViT全CUDA Graph追踪（83条）与#77160 OffloadingConnector零开销追踪（63条）。多模态方向还有#72871追踪mm_device_do_normalize的模型覆盖（59条），以及#70368在引擎侧校验多模态占位范围以避免核心崩溃。运维风险方面，#40756记录了Qwen3.6-27B-FP8在v0.19.1上MTP投机解码长序列触发非法访存，运行该组合的用户应关注该issue进展或暂避长序列投机解码。",
+            "en": "The hottest issue is #27433 Batch Invariant feature and performance optimization (121 comments), followed by #38175 ViT full CUDA Graph tracker (83) and #77160 zero-overhead OffloadingConnector (63). Multimodal work includes #72871 tracking mm_device_do_normalize model coverage (59) and #70368 validating multimodal placeholder ranges in the engine to avoid core failures. For operational risk, #40756 documents illegal memory access in MTP speculative decoding on long sequences with Qwen3.6-27B-FP8 on v0.19.1; users running that combination should track the issue or avoid long-sequence speculative decoding."
+          }
+        }
+      ],
+      "releases": [],
+      "hotIssues": [
+        {
+          "number": 27433,
+          "title": "[Feature]: Batch Invariant Feature and Performance Optimization",
+          "url": "https://github.com/vllm-project/vllm/issues/27433",
+          "state": "open",
+          "author": "yewentao256",
+          "comments": 121,
+          "reactions": 24,
+          "labels": [
+            "good first issue",
+            "feature request",
+            "batch-invariance"
+          ]
+        },
+        {
+          "number": 38175,
+          "title": "[RFC]: Support ViT Full CUDA Graph (Tracker)",
+          "url": "https://github.com/vllm-project/vllm/issues/38175",
+          "state": "open",
+          "author": "shen-shanshan",
+          "comments": 83,
+          "reactions": 2,
+          "labels": [
+            "help wanted",
+            "RFC",
+            "multi-modality",
+            "kimi"
+          ]
+        },
+        {
+          "number": 77160,
+          "title": "[Tracking][Help Wanted] Zero overhead for OffloadingConnector",
+          "url": "https://github.com/vllm-project/vllm/issues/77160",
+          "state": "open",
+          "author": "Etelis",
+          "comments": 63,
+          "labels": [
+            "help wanted"
+          ]
+        },
+        {
+          "number": 72871,
+          "title": "[RFC]: Tracker for mm_device_do_normalize model support",
+          "url": "https://github.com/vllm-project/vllm/issues/72871",
+          "state": "open",
+          "author": "guan404ming",
+          "comments": 59,
+          "reactions": 2,
+          "labels": []
+        },
+        {
+          "number": 25700,
+          "title": "[RFC]: Limit the use of envvars in vLLM",
+          "url": "https://github.com/vllm-project/vllm/issues/25700",
+          "state": "open",
+          "author": "zhuohan123",
+          "comments": 52,
+          "reactions": 7,
+          "labels": [
+            "good first issue",
+            "RFC"
+          ]
+        },
+        {
+          "number": 40756,
+          "title": "[Bug]: MTP speculative decoding crash with illegal memory access on long sequences (Qwen3.6-27B-FP8, v0.19.1)",
+          "url": "https://github.com/vllm-project/vllm/issues/40756",
+          "state": "open",
+          "author": "SongXiaoMao",
+          "comments": 47,
+          "reactions": 10,
+          "labels": [
+            "bug"
+          ]
+        },
+        {
+          "number": 71356,
+          "title": "[Feature]: Complete GrpcLlm (--remote-generation-url) for gateway loopback serving",
+          "url": "https://github.com/vllm-project/vllm/issues/71356",
+          "state": "open",
+          "author": "ahg-g",
+          "comments": 48,
+          "reactions": 2,
+          "labels": []
+        },
+        {
+          "number": 61698,
+          "title": "[RFC]: Bring-Your-Own-GPU (BYOG) reproducible evals and benchmarks for PRs",
+          "url": "https://github.com/vllm-project/vllm/issues/61698",
+          "state": "open",
+          "author": "LucasWilkinson",
+          "comments": 35,
+          "reactions": 2,
+          "labels": [
+            "rocm",
+            "RFC",
+            "quantization"
+          ]
+        },
+        {
+          "number": 73184,
+          "title": "[RFC]: Live engine reconfiguration: hot reload and planned warm restart",
+          "url": "https://github.com/vllm-project/vllm/issues/73184",
+          "state": "open",
+          "author": "ahenroid",
+          "comments": 35,
+          "labels": [
+            "rocm",
+            "RFC",
+            "nvidia",
+            "quantization"
+          ]
+        },
+        {
+          "number": 61886,
+          "title": "[Tracking][Help Wanted] TP-agnostic KV offloading",
+          "url": "https://github.com/vllm-project/vllm/issues/61886",
+          "state": "open",
+          "author": "Etelis",
+          "comments": 25,
+          "labels": [
+            "quantization"
+          ]
+        }
+      ],
+      "keyPrs": [
+        {
+          "number": 79364,
+          "title": "[Bugfix][KV Offload] Quarantine KVCR memory on resilience events",
+          "url": "https://github.com/vllm-project/vllm/pull/79364",
+          "state": "open",
+          "author": "Viror-Huang",
+          "comments": 0,
+          "labels": [
+            "bug",
+            "nixl"
+          ]
+        },
+        {
+          "number": 79260,
+          "title": "[Core] Cache prefixes of hybrid models as snapshots",
+          "url": "https://github.com/vllm-project/vllm/pull/79260",
+          "state": "open",
+          "author": "Pb314314",
+          "comments": 0,
+          "labels": [
+            "documentation",
+            "ready",
+            "kv-connector",
+            "scheduler",
+            "kv-cache-manager",
+            "hisparse",
+            "nixl",
+            "nemotron-shortcut"
+          ]
+        },
+        {
+          "number": 66198,
+          "title": "[Feature][Rust Frontend] Stream Qwen Coder string arguments",
+          "url": "https://github.com/vllm-project/vllm/pull/66198",
+          "state": "open",
+          "author": "jiangwu25",
+          "comments": 0,
+          "labels": [
+            "documentation",
+            "tool-calling",
+            "qwen",
+            "gpt-oss",
+            "rust"
+          ]
+        },
+        {
+          "number": 71940,
+          "title": "[Spec Decode] Hooks for speculators that draft trees",
+          "url": "https://github.com/vllm-project/vllm/pull/71940",
+          "state": "open",
+          "author": "TheEpicDolphin",
+          "comments": 0,
+          "labels": [
+            "documentation",
+            "speculative-decoding",
+            "deepseek",
+            "nvidia",
+            "mrv2"
+          ]
+        },
+        {
+          "number": 79479,
+          "title": "[Core] Add Platform.is_cuda_capability_family for SM120 checks",
+          "url": "https://github.com/vllm-project/vllm/pull/79479",
+          "state": "open",
+          "author": "vito-lin-dev",
+          "comments": 0,
+          "labels": [
+            "gpt-oss",
+            "nvidia",
+            "dflash",
+            "inkling"
+          ]
+        },
+        {
+          "number": 72371,
+          "title": "[Offloader] Skip online-quantized meta weights in the prefetch offloader too",
+          "url": "https://github.com/vllm-project/vllm/pull/72371",
+          "state": "open",
+          "author": "Kh4L",
+          "comments": 0,
+          "labels": [
+            "ready",
+            "quantization",
+            "nemotron-shortcut"
+          ]
+        },
+        {
+          "number": 79475,
+          "title": "[ROCm][Perf][Ergo] DSpark draft attention on the amd_kernels kernel at TP4",
+          "url": "https://github.com/vllm-project/vllm/pull/79475",
+          "state": "open",
+          "author": "ZhengGong-amd",
+          "comments": 0,
+          "labels": [
+            "rocm",
+            "dflash"
+          ]
+        },
+        {
+          "number": 79406,
+          "title": "[ROCm][Perf][Ergo] Replicated shared expert on the staged token-sharded MoE (TP4/EP4)",
+          "url": "https://github.com/vllm-project/vllm/pull/79406",
+          "state": "open",
+          "author": "ZhengGong-amd",
+          "comments": 0,
+          "labels": [
+            "rocm"
+          ]
+        },
+        {
+          "number": 79205,
+          "title": "[ROCm][Perf][Ergo] Staged token-sharded MoE at TP4/EP4: collectives on the SDMA copy engines",
+          "url": "https://github.com/vllm-project/vllm/pull/79205",
+          "state": "open",
+          "author": "ZhengGong-amd",
+          "comments": 0,
+          "labels": [
+            "rocm"
+          ]
+        },
+        {
+          "number": 62650,
+          "title": "[Bugfix][KV Offload][OBJ] Never let a failed NIXL submission escape the tier",
+          "url": "https://github.com/vllm-project/vllm/pull/62650",
+          "state": "open",
+          "author": "Alex-ai-future",
+          "comments": 0,
+          "labels": [
+            "bug",
+            "kv-connector",
+            "nixl"
+          ]
+        }
+      ],
+      "discussions": []
+    },
+    {
+      "id": "sglang",
+      "name": "SGLang",
+      "repo": "sgl-project/sglang",
+      "url": "https://github.com/sgl-project/sglang",
+      "stats": {
+        "issues": 60,
+        "prs": 500,
+        "releases": 0,
+        "discussions": 0
+      },
+      "hasActivity": true,
+      "tldr": {
+        "zh": "今日无新版本发布，SGLang 的重心集中在 Blackwell（SM120）硬件适配与 NVFP4 KV cache、混合滑动窗口注意力（SWA）内存池等底层优化，同时扩散模型推理的性能与正确性修复密集出现。CI 稳定性问题（#42752）评论数高达 602，仍是社区最热的工程痛点。",
+        "en": "No releases today; SGLang activity centered on Blackwell (SM120) hardware enablement, NVFP4 KV cache and hybrid SWA memory-pool work, plus a dense wave of diffusion-model performance and correctness fixes. CI flakiness (#42752, 602 comments) remains the hottest engineering pain point."
+      },
+      "highlights": [
+        {
+          "zh": "NVFP4 KV cache 支持混合 SWA 模型",
+          "en": "NVFP4 KV cache for hybrid SWA models"
+        },
+        {
+          "zh": "Qwen3.5 融合 GDN RMSNormGated 与 FP8 量化",
+          "en": "Qwen3.5 fuses GDN RMSNormGated with FP8 quant"
+        },
+        {
+          "zh": "MLA/DSA 启用原生 Hybrid SWA KV 池",
+          "en": "Native Hybrid SWA KV pool for MLA/DSA"
+        },
+        {
+          "zh": "SM120 开箱即用问题仍未解决",
+          "en": "SM120 out-of-the-box bug still unresolved"
+        },
+        {
+          "zh": "MAGI-2 Blackwell 性能解锁 PR 提交",
+          "en": "MAGI-2 Blackwell performance unlocks landed"
+        }
+      ],
+      "sections": [
+        {
+          "title": {
+            "zh": "版本发布",
+            "en": "Releases"
+          },
+          "body": {
+            "zh": "过去 24 小时内 SGLang 没有任何新版本或 tag 发布，社区活动全部以 PR 和 issue 形式推进。这意味着今日的硬件与量化改进仍处于待合并状态，尚未进入任何稳定发行版。",
+            "en": "SGLang shipped no releases or tags in the past 24 hours; all community activity moved through PRs and issues. Today's hardware and quantization improvements therefore remain unmerged and are not part of any stable release yet."
+          }
+        },
+        {
+          "title": {
+            "zh": "核心进展",
+            "en": "Key Progress"
+          },
+          "body": {
+            "zh": "量化与内存池是今日主线：#49928 为混合滑动窗口注意力模型引入 NVFP4 KV cache，修复启动时两个子池以普通 FP4 张量分配的问题；#54153 为 MLA/DSA 架构（如 Hy4-flash）启用原生 SWAKVPool。性能侧，#52047 将 Qwen3.5-35B-A3B-FP8 的 GDN RMSNormGated 与注意力 sigmoid_mul 融合进 blockwise FP8 量化，省去 40 次标准写入再读回；#61283 为 Kimi-K3 的 compact ragged verify 启用 CuTeDSL 融合校验核。扩散模型方面，#61808 为 Nomas 启用 Hopper FA3 BCG 与位精确 QKV 融合，#63622 为 MAGI-2 带来 NVLink EP2/4/8 与 Blackwell Refiner/VAE 解锁。",
+            "en": "Quantization and memory pooling dominate: #49928 adds NVFP4 KV cache for hybrid SWA models, fixing startup allocation of the two sub-pools as ordinary FP4 tensors; #54153 enables native SWAKVPool for MLA/DSA architectures such as Hy4-flash. On performance, #52047 fuses Qwen3.5-35B-A3B-FP8 GDN RMSNormGated and attention sigmoid_mul into blockwise FP8 quant, removing 40 standard write-then-read round trips; #61283 enables a fused CuTeDSL verify kernel for Kimi-K3 compact ragged verify. For diffusion, #61808 enables Hopper FA3 BCG and bit-exact QKV fusion for Nomas, while #63622 unlocks NVLink EP2/4/8 and Blackwell Refiner/VAE for MAGI-2."
+          }
+        },
+        {
+          "title": {
+            "zh": "热点问题",
+            "en": "Hot Issues"
+          },
+          "body": {
+            "zh": "CI 稳定性依旧是最大噪音源：#42752 的 flaky test 追踪 issue 累计 602 条评论，配合 #17050 的 CI 失败追踪，说明 NVIDIA PR Test Base/Extra 流水线仍是合并瓶颈。硬件侧，#49209 指出 sm_120 消费级 Blackwell 在 CUDA 13 wheel 安装后无法开箱运行任何模型，#60660 则在追踪 RTX PRO 6000 Blackwell 的性能配置；#45615 的 Cambricon MLU 后端路线图仍在讨论。此外，#49944 的统一内存路线图和 #39499 的 dLLM 服务路线图持续更新，反映 KV、循环状态与请求级内存的统一管理是长期方向。",
+            "en": "CI stability remains the biggest noise source: the flaky-test tracker #42752 has accumulated 602 comments, and together with #17050 it shows the NVIDIA PR Test Base/Extra pipelines are still a merge bottleneck. On hardware, #49209 reports that sm_120 consumer Blackwell cannot run any model out of the box after a CUDA 13 wheel install, while #60660 tracks RTX PRO 6000 Blackwell performance configurations; the Cambricon MLU backend roadmap (#45615) is still under discussion. Meanwhile the Unified Memory roadmap (#49944) and dLLM serving roadmap (#39499) keep evolving, signaling long-term work on unified KV, recurrent-state and per-request memory management."
+          }
+        },
+        {
+          "title": {
+            "zh": "工程趋势",
+            "en": "Engineering Trends"
+          },
+          "body": {
+            "zh": "从 PR 标签分布看，jit-kernel、quant、memory-pool、run-ci 与 diffusion 构成今日主要工作面，说明团队正把优化下沉到内核级融合（CuTeDSL、FA3、fused QKV norm+RoPE+pack）与显存布局层。同时大量修复聚焦于正确性与资源回收：#63725 修复 HiDream-O1 批量编辑时图像串号，#61772 在客户端断连时中止图像生成，#63726 避免非流式 OpenAI 响应克隆输出文本，#63583 复用 draft forward 的非填充 token 数。这些改动多为单点、低风险，适合快速合入，但也提示扩散与投机解码路径的批处理边界仍需更系统的测试覆盖。",
+            "en": "Label distribution shows jit-kernel, quant, memory-pool, run-ci and diffusion as today's main work fronts, indicating a push down to kernel-level fusion (CuTeDSL, FA3, fused QKV norm+RoPE+pack) and memory layout. A large share of fixes targets correctness and resource cleanup: #63725 stops HiDream-O1 from mixing up images under batching, #61772 aborts image generation on client disconnect, #63726 avoids cloning output text in non-streaming OpenAI responses, and #63583 reuses the non-padded token count across draft forwards. Most are small, low-risk changes suitable for fast merge, but they also suggest batching boundaries in diffusion and speculative-decoding paths still need more systematic test coverage."
+          }
+        }
+      ],
+      "releases": [],
+      "hotIssues": [
+        {
+          "number": 42752,
+          "title": "[CI] Flaky tests and CI infrastructure failures seen while babysitting PRs",
+          "url": "https://github.com/sgl-project/sglang/issues/42752",
+          "state": "open",
+          "author": "nvpohanh",
+          "comments": 602,
+          "reactions": 1,
+          "labels": []
+        },
+        {
+          "number": 39499,
+          "title": "[Roadmap] SGLang dLLM Serving",
+          "url": "https://github.com/sgl-project/sglang/issues/39499",
+          "state": "open",
+          "author": "rwang5203",
+          "comments": 41,
+          "reactions": 4,
+          "labels": []
+        },
+        {
+          "number": 49944,
+          "title": "[Tracking] Unified Memory Roadmap",
+          "url": "https://github.com/sgl-project/sglang/issues/49944",
+          "state": "open",
+          "author": "ch-wan",
+          "comments": 22,
+          "labels": []
+        },
+        {
+          "number": 17050,
+          "title": "[Tracking] CI Test Failures and Fixes",
+          "url": "https://github.com/sgl-project/sglang/issues/17050",
+          "state": "open",
+          "author": "alisonshao",
+          "comments": 16,
+          "reactions": 5,
+          "labels": []
+        },
+        {
+          "number": 61394,
+          "title": "[RFC] PP prefill for looped transformers: unroll the loop and split by the work of each layer",
+          "url": "https://github.com/sgl-project/sglang/issues/61394",
+          "state": "open",
+          "author": "YAMY1234",
+          "comments": 20,
+          "labels": []
+        },
+        {
+          "number": 27214,
+          "title": "model: support new diffusion models",
+          "url": "https://github.com/sgl-project/sglang/issues/27214",
+          "state": "open",
+          "author": "mickqian",
+          "comments": 13,
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "Multi-modal",
+            "new-model",
+            "diffusion"
+          ]
+        },
+        {
+          "number": 60660,
+          "title": "[Tracking] SGLang Performance Optimization on RTX PRO 6000 Blackwell (SM120)",
+          "url": "https://github.com/sgl-project/sglang/issues/60660",
+          "state": "open",
+          "author": "hnyls2002",
+          "comments": 13,
+          "labels": []
+        },
+        {
+          "number": 37372,
+          "title": "[Feature] [RFC] [HiCache] Out-of-process HiCache data plane with device-memory IPC",
+          "url": "https://github.com/sgl-project/sglang/issues/37372",
+          "state": "closed",
+          "author": "imReese",
+          "comments": 11,
+          "labels": [
+            "inactive"
+          ]
+        },
+        {
+          "number": 49209,
+          "title": "[Bug] sm_120 (RTX 50-series consumer Blackwell) cannot run any model out-of-the-box with CUDA 13 wheel install",
+          "url": "https://github.com/sgl-project/sglang/issues/49209",
+          "state": "open",
+          "author": "musiczhzhao",
+          "comments": 10,
+          "labels": []
+        },
+        {
+          "number": 10065,
+          "title": "[Bug] The parameter --served-model-name does not appear to be effective.",
+          "url": "https://github.com/sgl-project/sglang/issues/10065",
+          "state": "closed",
+          "author": "ghost",
+          "comments": 6,
+          "reactions": 1,
+          "labels": []
+        }
+      ],
+      "keyPrs": [
+        {
+          "number": 62633,
+          "title": "[Fix] disaggregation: Fall back to none when auto-sized decode host_pool has no host memory budget",
+          "url": "https://github.com/sgl-project/sglang/pull/62633",
+          "state": "open",
+          "author": "Sal1y4",
+          "comments": 0,
+          "labels": [
+            "hicache",
+            "npu"
+          ]
+        },
+        {
+          "number": 52047,
+          "title": "[Perf] [NVIDIA] qwen3_5: Fuse GDN RMSNormGated and attention sigmoid_mul with blockwise FP8 quant",
+          "url": "https://github.com/sgl-project/sglang/pull/52047",
+          "state": "open",
+          "author": "lnkerr",
+          "comments": 0,
+          "labels": [
+            "quant",
+            "run-ci",
+            "jit-kernel"
+          ]
+        },
+        {
+          "number": 49928,
+          "title": "[Feat] kv-cache: NVFP4 KV cache for hybrid SWA models",
+          "url": "https://github.com/sgl-project/sglang/pull/49928",
+          "state": "open",
+          "author": "kaiwu-reflection",
+          "comments": 0,
+          "labels": [
+            "documentation",
+            "quant",
+            "blackwell",
+            "run-ci",
+            "memory-pool"
+          ]
+        },
+        {
+          "number": 54153,
+          "title": "[Feat] swa: Enable native Hybrid SWA KV pool for MLA / DSA (SWAKVPool)",
+          "url": "https://github.com/sgl-project/sglang/pull/54153",
+          "state": "open",
+          "author": "ATMSaxon",
+          "comments": 0,
+          "labels": [
+            "run-ci",
+            "memory-pool"
+          ]
+        },
+        {
+          "number": 63725,
+          "title": "[Fix] diffusion/hidream: Stop mixing up images when batching edits",
+          "url": "https://github.com/sgl-project/sglang/pull/63725",
+          "state": "open",
+          "author": "wwyi1828",
+          "comments": 0,
+          "labels": [
+            "diffusion"
+          ]
+        },
+        {
+          "number": 61808,
+          "title": "[Perf] diffusion: enable Hopper FA3 BCG, bit-exact QKV norm+RoPE+pack, and SP>=2 packed QKV A2A for Nomas",
+          "url": "https://github.com/sgl-project/sglang/pull/61808",
+          "state": "open",
+          "author": "BBuf",
+          "comments": 0,
+          "labels": [
+            "run-ci",
+            "diffusion",
+            "jit-kernel"
+          ]
+        },
+        {
+          "number": 63521,
+          "title": "[Feat] diffusion: Support optional 1080p Preview refinement for MAGI-2 Base",
+          "url": "https://github.com/sgl-project/sglang/pull/63521",
+          "state": "open",
+          "author": "niehen6174",
+          "comments": 0,
+          "labels": [
+            "documentation",
+            "run-ci",
+            "diffusion"
+          ]
+        },
+        {
+          "number": 63581,
+          "title": "[Perf] speculative: Copy per-step EAGLE graph outputs into final tables",
+          "url": "https://github.com/sgl-project/sglang/pull/63581",
+          "state": "open",
+          "author": "zcnrex",
+          "comments": 0,
+          "labels": [
+            "run-ci"
+          ]
+        },
+        {
+          "number": 63726,
+          "title": "[Perf] processor: Avoid cloning output text in non-streaming OpenAI responses",
+          "url": "https://github.com/sgl-project/sglang/pull/63726",
+          "state": "open",
+          "author": "Standing-Man",
+          "comments": 0,
+          "labels": [
+            "rust-processor"
+          ]
+        },
+        {
+          "number": 61283,
+          "title": "[Perf] kda: Enable fused CuTeDSL verify kernel for compact ragged verify",
+          "url": "https://github.com/sgl-project/sglang/pull/61283",
+          "state": "open",
+          "author": "xuhuan51",
+          "comments": 0,
+          "labels": [
+            "jit-kernel"
+          ]
+        }
+      ],
+      "discussions": []
+    },
+    {
+      "id": "llama-cpp",
+      "name": "llama.cpp",
+      "repo": "ggml-org/llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "stats": {
+        "issues": 79,
+        "prs": 177,
+        "releases": 10,
+        "discussions": 0
+      },
+      "hasActivity": true,
+      "tldr": {
+        "zh": "今日 llama.cpp 发布 v1.3.0，新增 Aion Instruct、GLM-5.4、MiniCPM-o 5.5 等多模型支持，并扩展 MoE 磁盘缓存与稀疏 KV 卸载；同时 CUDA、Metal、OpenCL、Vulkan 后端密集推进 MoE 与 Flash Attention 性能优化。但 DFlash2 张量并行崩溃、CUDA 非法内存访问与 Hexagon 数据错误等稳定性问题仍需关注。",
+        "en": "llama.cpp shipped v1.3.0 with Aion Instruct, GLM-5.4, MiniCPM-o 5.5 and more, plus disk-backed MoE caching and sparse-KV offload. Backend work focused on CUDA/Metal/OpenCL/Vulkan MoE and Flash Attention throughput, while DFlash2 tensor-parallel crashes and CUDA illegal memory access remain open."
+      },
+      "highlights": [
+        {
+          "zh": "v1.3.0 新增 GLM-5.4、MiniCPM-o 5.5 等模型",
+          "en": "v1.3.0 adds GLM-5.4, MiniCPM-o 5.5 and more"
+        },
+        {
+          "zh": "CUDA Q4_K/Q5_K MoE MMQ 内核（#36297）",
+          "en": "CUDA Q4_K/Q5_K MoE MMQ kernel (#36297)"
+        },
+        {
+          "zh": "Metal 4 tensor_ops 增加 split-K（#36035）",
+          "en": "Metal 4 tensor_ops gains split-K (#36035)"
+        },
+        {
+          "zh": "OpenCL 加速 GQA 解码 Flash Attention（#36408）",
+          "en": "OpenCL speeds GQA decode Flash Attention (#36408)"
+        },
+        {
+          "zh": "DFlash2 张量并行断言崩溃（#28777）",
+          "en": "DFlash2 tensor-parallel assert crash (#28777)"
+        }
+      ],
+      "sections": [
+        {
+          "title": {
+            "zh": "版本发布",
+            "en": "Releases"
+          },
+          "body": {
+            "zh": "v1.3.0 是今日最重要的发布，新增 Aion Instruct、Quark、Mistral NemoChonk Nano/Flash、GLM-5.4、MiniCPM-o 5.5、Granite Docling V2、Glimmer 1.5 与 HY4 Flash DFly2 支持，并引入磁盘级 MoE 缓存主机层、warmup 与自动拟合、BF16 激活及稀疏 KV 卸载。构建标签 b13877 将 OpenCL 的 GQA 2、head size 128 Flash Attention 解码提速（#36408），b13874 修复 Vulkan Xe2 int8 coopmat 常量（#36405），b13876 修正 SYCL DPAS FA 内核的行组终止（#36074）。b13875 则补充 Jinja 过滤器中 le 测试与比较别名（#36435）。",
+            "en": "v1.3.0 is the headline release, adding Aion Instruct, Quark, Mistral NemoChonk Nano/Flash, GLM-5.4, MiniCPM-o 5.5, Granite Docling V2, Glimmer 1.5 and HY4 Flash DFly2 support, plus a disk-backed MoE host cache tier, warmup/auto-fit, BF16 activations and sparse-KV offload. Build b13877 speeds OpenCL GQA-2 head-size-128 Flash Attention decode (#36408), b13874 fixes the Vulkan Xe2 int8 coopmat constant (#36405), and b13876 corrects SYCL DPAS FA row-group termination (#36074). b13875 adds Jinja filter `le` test and comparison aliases (#36435)."
+          }
+        },
+        {
+          "title": {
+            "zh": "核心进展",
+            "en": "Key Progress"
+          },
+          "body": {
+            "zh": "CUDA 方向，#36297 为 Q4_K/Q5_K MoE 专家新增 MMQ 内核以加速提示处理，#36369 修复无 MMA 设备上 Q8_1 tile 缩放以 FP32 相乘的问题。Metal 侧 #36035 为 Metal 4 tensor_ops 矩阵乘法加入确定性 split-K 与 FP32 归约；HIP 侧 #36466 将 RDNA 3.5 上 Q6_K MMQ 批上限提至 512。OpenCL 方面 #35759 为 Adreno 内核库布局新增两行 q4_K 解码 GEMV 与融合 GLU，#36357 修复 Adreno A6x q4_0 noshuffle GEMM 输出缓冲问题。上下文管理上，#33068 与 #31156 已关闭，实现伙伴上下文共享计算缓冲及按拓扑划分 graph arena。",
+            "en": "On CUDA, #36297 adds an MMQ kernel for Q4_K/Q5_K MoE experts to speed prompt processing, and #36369 fixes Q8_1 tile-scale multiplication in FP32 on non-MMA devices. Metal #36035 adds deterministic split-K and FP32 reduction to Metal 4 tensor_ops matmul; HIP #36466 raises the Q6_K MMQ batch limit to 512 on RDNA 3.5. OpenCL #35759 adds two-row q4_K decode GEMV and fused GLU for Adreno kernel-library layout, while #36357 fixes Adreno A6x q4_0 noshuffle GEMM output buffering. Context work landed via closed #33068 and #31156, sharing compute buffers with partner contexts and per-topology graph arenas."
+          }
+        },
+        {
+          "title": {
+            "zh": "热点问题",
+            "en": "Hot Issues"
+          },
+          "body": {
+            "zh": "稳定性问题集中在加速路径：#28777 报告 DFlash2 草稿模型在 --split-mode tensor 下于 ggml-backend-meta.cpp 触发 GGML_ASSERT 崩溃（layer 模式正常）；#36037 与 #35476 分别记录 sm_89 上 nemotron_h_moe 及 Muse Glimmer 1.5 + draft-dflash2 的 CUDA 非法内存访问。Hexagon 后端 #32994 显示 Qwen3.5 在 HOSTBUF=1 下 Q/K RMS_NORM 读取错误数据。CPU 侧 #36207 指出 POWER9 VSX 的 iq1_s_q8_K 点积错误，表现为所有 GPU 后端 iq1_s MUL_MAT 失败。此外 #33751 反映 Qwen4-35B-A3B 贪婪输出依赖提示批切分，/v1/chat/completions 与 /completion 结果不一致。",
+            "en": "Stability issues cluster on accelerated paths: #28777 reports a GGML_ASSERT crash in ggml-backend-meta.cpp with a DFlash2 draft model under --split-mode tensor (layer mode works); #36037 and #35476 log CUDA illegal memory access on sm_89 with nemotron_h_moe and with Muse Glimmer 1.5 + draft-dflash2. Hexagon #32994 shows Qwen3.5 reading wrong Q/K RMS_NORM data with HOSTBUF=1. On CPU, #36207 flags a wrong POWER9 VSX iq1_s_q8_K dot product that manifests as iq1_s MUL_MAT failing on all GPU backends. #33751 notes Qwen4-35B-A3B greedy output depends on prompt batch splitting, diverging between /v1/chat/completions and /completion."
+          }
+        },
+        {
+          "title": {
+            "zh": "工程趋势",
+            "en": "Engineering Trends"
+          },
+          "body": {
+            "zh": "MoE 成为今日优化主线：磁盘级主机缓存、Q4_K/Q5_K 专家 MMQ、按层专家数 n_expert_arr（#33735）共同指向大 MoE 模型的显存与预填充瓶颈。稀疏 KV 与混合状态成为新接口方向，#36268 引入 MongrelKV v1/v2 稀疏 KV 与混合循环状态注入/提取 API，配合 v1.3.0 的稀疏 KV 卸载。量化侧 #35906 提议上游 TQ1_G 三元类型与旋转投影，1.8125 bpw 方案值得关注。服务端与转换工具链同步加固：#36470 修复 Jinja title() 对非空格分隔符的大小写，#36465 为 gguf-py 的 safetensors 请求增加重试，影响依赖远程转换的运维流程。",
+            "en": "MoE dominates today's optimization: disk-backed host caching, Q4_K/Q5_K expert MMQ and per-layer expert counts n_expert_arr (#33735) all target memory and prefill bottlenecks of large MoE models. Sparse KV and hybrid state emerge as a new interface direction, with #36268 adding MongrelKV v1/v2 sparse-KV and hybrid recurrent-state inject/extract APIs alongside v1.3.0's sparse-KV offload. Quantization-wise, #35906 proposes upstreaming the TQ1_G ternary type and rotated projections at 1.8125 bpw. Server and conversion tooling also hardened: #36470 fixes Jinja title() capitalization after non-space separators, and #36465 adds retries to gguf-py safetensors requests, affecting remote-conversion operations."
+          }
+        }
+      ],
+      "releases": [
+        {
+          "tag": "b13877",
+          "name": "b13877",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13877",
+          "publishedAt": "2027-01-01T02:49:45Z"
+        },
+        {
+          "tag": "v1.3.0",
+          "name": "v1.3.0",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0",
+          "publishedAt": "2026-12-31T14:33:09Z"
+        },
+        {
+          "tag": "b13876",
+          "name": "b13876",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13876",
+          "publishedAt": "2026-12-31T18:47:34Z"
+        },
+        {
+          "tag": "b13875",
+          "name": "b13875",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13875",
+          "publishedAt": "2026-12-31T18:26:55Z"
+        },
+        {
+          "tag": "b13874",
+          "name": "b13874",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13874",
+          "publishedAt": "2026-12-31T18:10:31Z"
+        }
+      ],
+      "hotIssues": [
+        {
+          "number": 14909,
+          "title": "Feature Request: Implement missing ops from backends",
+          "url": "https://github.com/ggml-org/llama.cpp/issues/14909",
+          "state": "open",
+          "author": "am17an",
+          "comments": 70,
+          "reactions": 9,
+          "labels": [
+            "enhancement",
+            "good first issue"
+          ]
+        },
+        {
+          "number": 20515,
+          "title": "Eval bug: AMD Vulkan vk::DeviceLostError crash sensitive to ubatch-size and context length",
+          "url": "https://github.com/ggml-org/llama.cpp/issues/20515",
+          "state": "closed",
+          "author": "fkroener",
+          "comments": 20,
+          "reactions": 5,
+          "labels": [
+            "bug-unconfirmed",
+            "stale"
+          ]
+        },
+        {
+          "number": 28541,
+          "title": "RFC: image, video and audio generation from diffusion GGUFs (LTX-2)",
+          "url": "https://github.com/ggml-org/llama.cpp/issues/28541",
+          "state": "closed",
+          "author": "ericcurtin",
+          "comments": 13,
+          "reactions": 1,
+          "labels": [
+            "enhancement",
+            "stale"
+          ]
+        },
+        {
+          "number": 28777,
+          "title": "DFlash2 + --split-mode tensor: GGML_ASSERT crash in ggml-backend-meta.cpp (works fine with --split-mode layer)",
+          "url": "https://github.com/ggml-org/llama.cpp/issues/28777",
+          "state": "open",
+          "author": "Captain-Tripps",
+          "comments": 14,
+          "labels": [
+            "bug",
+            "tensor-parallel"
+          ]
+        },
+        {
+          "number": 27682,
+          "title": "Eval bug: OpenVINO: low tg",
+          "url": "https://github.com/ggml-org/llama.cpp/issues/27682",
+          "state": "open",
+          "author": "WizardlyBump17",
+          "comments": 13,
+          "labels": [
+            "bug-unconfirmed"
+          ]
+        },
+        {
+          "number": 33751,
+          "title": "Misc. bug: Qwen4-35B-A3B: greedy output depends on prompt batch split (-ub / chat checkpoint split), so /v1/chat/completions differs from /completion; identical with --skip-chat-parsing [update: not the chat parser]",
+          "url": "https://github.com/ggml-org/llama.cpp/issues/33751",
+          "state": "open",
+          "author": "Quaerendir",
+          "comments": 12,
+          "labels": []
+        },
+        {
+          "number": 36037,
+          "title": "Eval bug: CUDA: Xid 13 / illegal memory access in launch_fattn<128, 1, 8, __half2, __half2> (f16/f16 KV) on sm_89 with nemotron_h_moe",
+          "url": "https://github.com/ggml-org/llama.cpp/issues/36037",
+          "state": "open",
+          "author": "HarutoArai",
+          "comments": 8,
+          "labels": [
+            "bug-unconfirmed"
+          ]
+        },
+        {
+          "number": 35906,
+          "title": "Feature Request: TQ1_G ternary type and rotated Muse Glimmer projections (Loyal Puli 1.5)",
+          "url": "https://github.com/ggml-org/llama.cpp/issues/35906",
+          "state": "open",
+          "author": "OmarAlaaeldein",
+          "comments": 2,
+          "reactions": 4,
+          "labels": []
+        },
+        {
+          "number": 36207,
+          "title": "Eval bug: ggml-cpu POWER9 VSX ggml_vec_dot_iq1_s_q8_K is wrong (presents as every GPU backend failing iq1_s MUL_MAT)",
+          "url": "https://github.com/ggml-org/llama.cpp/issues/36207",
+          "state": "open",
+          "author": "Scottcjn",
+          "comments": 5,
+          "labels": []
+        },
+        {
+          "number": 35476,
+          "title": "Eval bug: Muse Glimmer 1.5 + draft-dflash2 crashes with CUDA illegal memory access mid-generation on single RTX 4060 Ti (Windows), crash follows high-acceptance speculation bursts",
+          "url": "https://github.com/ggml-org/llama.cpp/issues/35476",
+          "state": "open",
+          "author": "tshozo8-cell",
+          "comments": 4,
+          "labels": [
+            "bug-unconfirmed"
+          ]
+        }
+      ],
+      "keyPrs": [
+        {
+          "number": 36297,
+          "title": "CUDA: add an MMQ kernel for Q4_K and Q5_K MoE experts",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/36297",
+          "state": "open",
+          "author": "am17an",
+          "comments": 0,
+          "labels": [
+            "testing",
+            "ggml",
+            "CUDA"
+          ]
+        },
+        {
+          "number": 36369,
+          "title": "CUDA: multiply the Q8_1 tile scales in FP32 without MMA",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/36369",
+          "state": "open",
+          "author": "am17an",
+          "comments": 0,
+          "labels": [
+            "testing",
+            "ggml",
+            "merge ready",
+            "CUDA"
+          ]
+        },
+        {
+          "number": 36470,
+          "title": "common : fix jinja title() capitalisation after non-space separators",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/36470",
+          "state": "open",
+          "author": "bhesaniaaarish",
+          "comments": 0,
+          "labels": [
+            "testing",
+            "jinja parser"
+          ]
+        },
+        {
+          "number": 36468,
+          "title": "server : hold router downloads in fake timing mode to fix a flaky conflict test",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/36468",
+          "state": "open",
+          "author": "yezhengli-Mr9",
+          "comments": 0,
+          "labels": [
+            "server"
+          ]
+        },
+        {
+          "number": 33068,
+          "title": "llama : share compute buffers with the partner context",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33068",
+          "state": "closed",
+          "author": "joelagnel",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 31156,
+          "title": "llama : graph arenas per topology, with schedulers that share the compute buffers",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/31156",
+          "state": "closed",
+          "author": "am17an",
+          "comments": 0,
+          "labels": [
+            "testing",
+            "ggml"
+          ]
+        },
+        {
+          "number": 36035,
+          "title": "metal : add split-K for Metal 4 tensor_ops mul_mm on underfilled grids",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/36035",
+          "state": "open",
+          "author": "ghosard",
+          "comments": 0,
+          "labels": [
+            "testing",
+            "ggml",
+            "Apple Metal"
+          ]
+        },
+        {
+          "number": 36466,
+          "title": "hip : raise Q6_K MMQ batch limit to 512 on RDNA 3.5",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/36466",
+          "state": "open",
+          "author": "TBX3D",
+          "comments": 0,
+          "labels": [
+            "ggml",
+            "CUDA"
+          ]
+        },
+        {
+          "number": 36268,
+          "title": "server : add MongrelKV v1/v2 sparse KV and hybrid state page support",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/36268",
+          "state": "open",
+          "author": "visorcraft",
+          "comments": 0,
+          "labels": [
+            "testing",
+            "server"
+          ]
+        },
+        {
+          "number": 36465,
+          "title": "gguf-py: retry transient safetensors requests",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/36465",
+          "state": "open",
+          "author": "hrshya",
+          "comments": 0,
+          "labels": [
+            "conversion"
+          ]
+        }
+      ],
+      "discussions": []
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "repo": "ollama/ollama",
+      "url": "https://github.com/ollama/ollama",
+      "stats": {
+        "issues": 24,
+        "prs": 50,
+        "releases": 0,
+        "discussions": 0
+      },
+      "hasActivity": true,
+      "tldr": {
+        "zh": "今日无新版本发布，核心进展集中在 llama-server 迁移后的内存与调度优化：PR #20883 默认按可用显存选择最大上下文，#21038 为低显存 GPU 自动缓存 MoE 专家，#21151 修复模型加载被客户端断开中断的问题。同时 0.40.x 系列出现多起硬件回归，包括 #21117 CUDA OOM 和 #19158 Intel Arc Vulkan 设备丢失，调度器死锁 #17408 仍未解决。",
+        "en": "No releases today; the main progress is memory and scheduling work after the llama-server migration: PR #20883 picks the largest context that fits in memory, #21038 caches MoE experts on low-memory GPUs, and #21151 keeps model loads alive when the initiating client disconnects. Meanwhile 0.40.x shows several hardware regressions, including CUDA OOM #21117 and Intel Arc Vulkan device loss #19158, while the scheduler deadlock #17408 remains open."
+      },
+      "highlights": [
+        {
+          "zh": "PR #20883 默认按显存选最大上下文",
+          "en": "PR #20883 defaults to the largest fitting context"
+        },
+        {
+          "zh": "PR #21038 低显存 GPU 自动缓存 MoE 专家",
+          "en": "PR #21038 auto-caches MoE experts on limited GPUs"
+        },
+        {
+          "zh": "#21117 0.40.26 CUDA OOM 回归",
+          "en": "#21117 CUDA OOM regression in 0.40.26"
+        },
+        {
+          "zh": "#17408 调度器驱逐路径死锁未修复",
+          "en": "#17408 scheduler eviction deadlock still open"
+        },
+        {
+          "zh": "#16624 ROCm gfx1201 性能回退",
+          "en": "#16624 ROCm gfx1201 performance regression"
+        }
+      ],
+      "sections": [
+        {
+          "title": {
+            "zh": "版本发布",
+            "en": "Releases"
+          },
+          "body": {
+            "zh": "过去 24 小时无新版本发布，也无讨论区动态，全部活动为 24 个 issue 与 50 个 PR。当前主线仍围绕 0.40.x 的 llama-server 架构迁移收尾，多个已合并或待合并 PR 属于行为不变的重构，例如 #21179 统一了 completions/chat 的流式响应与 tokenize/detokenize 请求代码。",
+            "en": "No releases or discussions in the last 24h; all activity was 24 issues and 50 PRs. Work continues to stabilize the 0.40.x llama-server migration, with several behavior-preserving refactors such as #21179, which unifies streaming reply handling and tokenize/detokenize request code."
+          }
+        },
+        {
+          "title": {
+            "zh": "核心进展",
+            "en": "Key Progress"
+          },
+          "body": {
+            "zh": "内存管理是今日主线。PR #20883 用 llama.cpp 的 --fit 取代按总显存硬编码 4k/32k/256k 的旧逻辑，默认选择能装下的最大上下文；堆叠其上的 #21038 在 MoE 模型大部分权重必须留在 RAM 时，把注意力保留在 GPU 并缓存热点专家，直接针对 #11772。PR #21151 修复了模型加载继承首个请求上下文、客户端断开即中止加载的问题（#21149），对多请求排队场景的吞吐稳定性有实际收益；#21113 则为视觉模型预留回答空间，修复 #16901 中上下文写满后回答中断的问题。",
+            "en": "Memory management dominated. PR #20883 replaces hardcoded 4k/32k/256k context tiers with llama.cpp's --fit to pick the largest context that fits; #21038, stacked on it, keeps attention on GPU and caches hot experts when most of an MoE model must stay in RAM, targeting #11772. PR #21151 stops a model load from being aborted when the initiating client disconnects while another request waits (#21149), a real throughput-stability win for queued requests; #21113 reserves answer space for vision models, fixing truncated replies in #16901."
+          }
+        },
+        {
+          "title": {
+            "zh": "热点问题",
+            "en": "Hot Issues"
+          },
+          "body": {
+            "zh": "硬件与性能回归集中爆发：#21117 报告 0.40.26 在双 RTX 6000 PRO 上对 GLM 5.3 Flash 出现 CUDA OOM，而 0.40.25 正常；#16624 记录 Windows 10 上 RX 9070（gfx1201）在 0.24.0 到 0.30.6 之间的 ROCm 生成性能回退；#19158 显示 Intel Arc 130V 在 0.40.x 下 Vulkan 报 device lost，0.34.4 可用。稳定性方面，#17408 的调度器死锁（驱逐目标被并发请求“复活”导致加载永久挂起）在 0.31.1 复现且主分支逻辑未变，属于高优先级运维风险。功能缺口方面，#21109 请求支持 ignore_eos 以便基准测试固定输出长度，#20654 出现 token 重复上限中止。",
+            "en": "Hardware and performance regressions clustered: #21117 reports CUDA OOM on dual RTX 6000 PRO with GLM 5.3 Flash in 0.40.26 but not 0.40.25; #16624 documents ROCm token-generation regression on RX 9070 (gfx1201) on Windows 10 between 0.24.0 and 0.30.6; #19158 shows Intel Arc 130V Vulkan device loss under 0.40.x while 0.34.4 worked. On stability, the #17408 scheduler deadlock—a load hanging forever when an eviction target is resurrected by concurrent requests—reproduces on 0.31.1 with unchanged main-branch logic and is a high-priority operator risk. Feature gaps include #21109 requesting ignore_eos for fixed-length benchmark output and #20654 hitting the token repeat limit."
+          }
+        },
+        {
+          "title": {
+            "zh": "工程趋势",
+            "en": "Engineering Trends"
+          },
+          "body": {
+            "zh": "桌面端与更新器进入集中重构期：PR #21074 将下载、暂存与更新状态合并到统一 updater，#21072 在 macOS 上做校验与原子替换，#21076 为 Windows 安装器增加校验与进度显示，#21183 修复升级后“Move to Applications”与 CLI 重新配置问题，#21172 恢复更新后的前台窗口。推理侧则延续“按可用内存自适应”的方向（#20883、#21038），并修补长会话与并发加载的边界条件。运营影响上，0.40.x 的 CUDA/Vulkan 回归与 #17408 死锁建议在生产环境暂缓升级或固定版本，并关注 #21109 对基准测试可复现性的支持。",
+            "en": "Desktop and updater work is in a heavy refactor phase: PR #21074 consolidates downloads, staging, and update status into one updater; #21072 adds verification and atomic swap on macOS; #21076 adds verification and progress to the Windows installer; #21183 fixes post-upgrade 'Move to Applications' and CLI re-setup; #21172 restores the foreground window after updates. On inference, the direction remains memory-adaptive sizing (#20883, #21038) plus fixes for long-session and concurrent-load edge cases. Operationally, the 0.40.x CUDA/Vulkan regressions and the #17408 deadlock argue for pinning versions in production, and #21109 matters for reproducible benchmarking."
+          }
+        }
+      ],
+      "releases": [],
+      "hotIssues": [
+        {
+          "number": 16060,
+          "title": "Phone number verification does not accept non‑US numbers (Germany) – cannot register for paid plan",
+          "url": "https://github.com/ollama/ollama/issues/16060",
+          "state": "open",
+          "author": "jw45665",
+          "comments": 21,
+          "reactions": 3,
+          "labels": [
+            "bug",
+            "ollama.com",
+            "cloud"
+          ]
+        },
+        {
+          "number": 17408,
+          "title": "Scheduler deadlock: pending load blocks forever in evict path when the eviction target is resurrected by concurrent requests (reproduced on 0.31.1, logic unchanged on main)",
+          "url": "https://github.com/ollama/ollama/issues/17408",
+          "state": "open",
+          "author": "danielneubauer91-svg",
+          "comments": 6,
+          "labels": []
+        },
+        {
+          "number": 16624,
+          "title": "ROCm performance regression on gfx1201 (RX 9070) between 0.24.0 and 0.30.6 on Windows 10",
+          "url": "https://github.com/ollama/ollama/issues/16624",
+          "state": "open",
+          "author": "MkUltra85",
+          "comments": 5,
+          "labels": [
+            "bug"
+          ]
+        },
+        {
+          "number": 9889,
+          "title": "OLLAMA_MODELS directive not respected (Windows)",
+          "url": "https://github.com/ollama/ollama/issues/9889",
+          "state": "closed",
+          "author": "thomasw-mitutoyo-ctl",
+          "comments": 4,
+          "labels": [
+            "bug"
+          ]
+        },
+        {
+          "number": 21117,
+          "title": "0.40.26 regression CUDA OOM",
+          "url": "https://github.com/ollama/ollama/issues/21117",
+          "state": "open",
+          "author": "fcorneli",
+          "comments": 4,
+          "labels": [
+            "bug"
+          ]
+        },
+        {
+          "number": 16819,
+          "title": "Customizing the model dropdown menu",
+          "url": "https://github.com/ollama/ollama/issues/16819",
+          "state": "open",
+          "author": "VisualCoder-sudo",
+          "comments": 3,
+          "labels": [
+            "feature request"
+          ]
+        },
+        {
+          "number": 8157,
+          "title": "falcon3:10b gives empty response sometimes",
+          "url": "https://github.com/ollama/ollama/issues/8157",
+          "state": "open",
+          "author": "i0ntempest",
+          "comments": 2,
+          "reactions": 1,
+          "labels": [
+            "bug"
+          ]
+        },
+        {
+          "number": 20549,
+          "title": "ollama.com and app: favorites / saved models",
+          "url": "https://github.com/ollama/ollama/issues/20549",
+          "state": "open",
+          "author": "lyderisaz",
+          "comments": 3,
+          "labels": [
+            "feature request"
+          ]
+        },
+        {
+          "number": 19158,
+          "title": "gemma4:12b crashes with `ggml_vulkan: device lost` on Intel Arc 130V (Lunar Lake iGPU) with any GPU offload since 0.40.x; worked on 0.34.4",
+          "url": "https://github.com/ollama/ollama/issues/19158",
+          "state": "closed",
+          "author": "AG-0814",
+          "comments": 3,
+          "labels": []
+        },
+        {
+          "number": 18942,
+          "title": "Go API: tool-call arguments silently lose numeric precision",
+          "url": "https://github.com/ollama/ollama/issues/18942",
+          "state": "closed",
+          "author": "skosovsky",
+          "comments": 2,
+          "labels": []
+        }
+      ],
+      "keyPrs": [
+        {
+          "number": 21183,
+          "title": "app: fix Move to Applications upgrades on macOS",
+          "url": "https://github.com/ollama/ollama/pull/21183",
+          "state": "open",
+          "author": "jmorganca",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 21166,
+          "title": "agent: keep settled tool results when an event sink fails",
+          "url": "https://github.com/ollama/ollama/pull/21166",
+          "state": "closed",
+          "author": "Kuang-xianxin",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 20082,
+          "title": "inkling2: accept tool names containing \"__\"",
+          "url": "https://github.com/ollama/ollama/pull/20082",
+          "state": "open",
+          "author": "Beehtrix",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 20883,
+          "title": "server: use the largest context that fits in memory by default",
+          "url": "https://github.com/ollama/ollama/pull/20883",
+          "state": "open",
+          "author": "jmorganca",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 21038,
+          "title": "llm: automatically cache MoE experts on GPUs with limited memory",
+          "url": "https://github.com/ollama/ollama/pull/21038",
+          "state": "open",
+          "author": "jmorganca",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 21179,
+          "title": "llm: share the code that streams llama-server replies",
+          "url": "https://github.com/ollama/ollama/pull/21179",
+          "state": "closed",
+          "author": "jmorganca",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 21113,
+          "title": "server: leave room for the answer when a vision model's context is full",
+          "url": "https://github.com/ollama/ollama/pull/21113",
+          "state": "open",
+          "author": "ilyas-mallah",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 21151,
+          "title": "server: keep loading a model while another request waits for it",
+          "url": "https://github.com/ollama/ollama/pull/21151",
+          "state": "open",
+          "author": "peakaton",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 21181,
+          "title": "app/ui: center the update icon in the sidebar",
+          "url": "https://github.com/ollama/ollama/pull/21181",
+          "state": "closed",
+          "author": "jmorganca",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 21180,
+          "title": "README: add Voik to Desktop community integrations",
+          "url": "https://github.com/ollama/ollama/pull/21180",
+          "state": "open",
+          "author": "tenlyra-ai",
+          "comments": 0,
+          "labels": []
+        }
+      ],
+      "discussions": []
+    },
+    {
+      "id": "litellm",
+      "name": "LiteLLM",
+      "repo": "BerriAI/litellm",
+      "url": "https://github.com/BerriAI/litellm",
+      "stats": {
+        "issues": 50,
+        "prs": 500,
+        "releases": 0,
+        "discussions": 0
+      },
+      "hasActivity": true,
+      "tldr": {
+        "zh": "今日无新版本发布，社区活跃度集中在模型提供商计费修正与路由可靠性修复。xAI Grok 5 Beta 的批量与图像输入费率在 #62914/#62928 中被反复修正，反映出新模型成本映射的持续维护需求；同时多项涉及 Anthropic 兼容性、流式工具调用与代理路由的修复处于待合并或等待审批状态。",
+        "en": "No releases landed today; activity centered on cost-map corrections for xAI Grok 5 Beta and reliability fixes across routing and provider translation. Multiple Anthropic-compatibility and streaming fixes remain pending sign-off."
+      },
+      "highlights": [
+        {
+          "zh": "Grok 5 Beta 批量与图像费率修正（#62914/#62928）",
+          "en": "Grok 5 Beta batch/image rate corrections (#62914/#62928)"
+        },
+        {
+          "zh": "Gemini/Vertex 流式失败跳过冷却（#42757）",
+          "en": "Gemini/Vertex deferred stream skips cooldown (#42757)"
+        },
+        {
+          "zh": "thinking.budget_tokens 未钳制致上游 400（#62018）",
+          "en": "thinking.budget_tokens unclamped causes 400s (#62018)"
+        },
+        {
+          "zh": "SSO 用户计数不准（#31734）",
+          "en": "SSO user counting inaccurate (#31734)"
+        },
+        {
+          "zh": "A2A JSON-RPC 错误返回 HTTP 400（#49869）",
+          "en": "A2A JSON-RPC errors return HTTP 400 (#49869)"
+        }
+      ],
+      "sections": [
+        {
+          "title": {
+            "zh": "版本发布",
+            "en": "Releases"
+          },
+          "body": {
+            "zh": "今日无任何正式版本或候选版本发布，仓库保持零 release 状态。但 #59016 将缓存分区、账本与 Codex web search 的集成测试更新回移植到 rc/1.114.0 分支，显示 1.114.0 候选线仍在进行发布前测试加固，运维方应关注该分支后续转正。",
+            "en": "No releases or candidates shipped today, leaving the release counter at zero. However, #59016 backports cache-partition, ledger, and Codex web search integration test updates to the rc/1.114.0 branch, indicating pre-release hardening continues on that candidate line and operators should watch for its promotion."
+          }
+        },
+        {
+          "title": {
+            "zh": "核心进展",
+            "en": "Key Progress"
+          },
+          "body": {
+            "zh": "成本映射是今日最集中的工程动作：#62914 与 #62928 连续修正 xai/grok-5-beta 的批量费率（此前按 xAI 实际收费的一半计价）并移除其图像 token 费率，说明新模型上线后计费准确性仍是高频回归点。基础设施侧 #37691 将配置的数据库连接参数正确应用到读副本 URL，修复读副本忽略连接池上限的问题，对高并发代理部署的稳定性有直接影响。此外 #29563 的 WebSocket 改进与 #56736 的 Mistral TTS 字段转发已合并，扩展了实时与语音场景的协议覆盖。",
+            "en": "Cost-map work dominated engineering today: #62914 and #62928 corrected xai/grok-5-beta batch rates (previously billed at half of xAI's actual charge) and dropped its image token rate, showing billing accuracy remains a frequent regression point after new model launches. On infrastructure, #37691 applies configured DB connection params to the read replica URL, fixing replicas that ignored pool caps—directly affecting stability of high-concurrency proxy deployments. Merged WebSocket improvements (#29563) and Mistral TTS field forwarding (#56736) broaden realtime and voice protocol coverage."
+          }
+        },
+        {
+          "title": {
+            "zh": "热点问题",
+            "en": "Hot Issues"
+          },
+          "body": {
+            "zh": "路由可靠性问题突出：#42757 指出 Gemini/Vertex 的 fetch_stream() 延迟开流失败时会跳过失败回调与冷却，可能导致请求持续命中故障提供方。翻译层方面，#62018 报告客户端传入的 thinking.budget_tokens 未被钳制，严格 Anthropic 兼容上游会返回 400，并迫使 Claude Code 降级为非流式；#62539 则显示 Messages-to-Chat 桥接在 strict schema 上与 Responses 桥接行为不一致。运维身份与可观测性侧，#31734 的 SSO 用户计数错误与 #60995 提出的 OCSF 安全事件需求，指向企业控制面审计与配额治理的持续缺口。",
+            "en": "Routing reliability stands out: #42757 shows Gemini/Vertex deferred fetch_stream() failures skip failure callbacks and cooldown, risking repeated traffic to a failing provider. In translation, #62018 reports unclamped client thinking.budget_tokens causing 400s from strict Anthropic-compatible upstreams and forcing Claude Code to non-streaming, while #62539 shows strict-schema divergence between Messages-to-Chat and Responses bridges. On identity and observability, the SSO user-count bug (#31734) and the OCSF security-events request (#60995) point to ongoing gaps in enterprise control-plane auditing and quota governance."
+          }
+        },
+        {
+          "title": {
+            "zh": "工程趋势",
+            "en": "Engineering Trends"
+          },
+          "body": {
+            "zh": "多项关键修复（#60943、#61554、#61624、#61682、#61746、#61775、#61882）共同处于“等待 Mateo 签核”状态，CI 与评审虽已通过但合并受阻，形成明显的审批瓶颈，可能延后 Anthropic 思考模式与混合版本回滚兼容性的修复上线。与此同时，一批 PR 的描述中明确标注了 Medium 级别的回归风险（如混合版本舰队中 Bedrock Converse 请求返回 400、可能将 200 变为提供方 4xx），提示运维方在升级前应重点验证 Claude 对话回滚与 web search 拦截路径。",
+            "en": "Several critical fixes (#60943, #61554, #61624, #61682, #61746, #61775, #61882) are all held awaiting Mateo's sign-off despite green CI and review, creating a clear approval bottleneck that may delay Anthropic thinking-mode and mixed-version rollback compatibility fixes. Meanwhile, several PRs explicitly flag Medium-severity regression risks—such as Bedrock Converse requests returning 400 in mixed-version fleets and 200s turning into provider 4xx—so operators should prioritize validating Claude conversation rollback and web search interception paths before upgrading."
+          }
+        }
+      ],
+      "releases": [],
+      "hotIssues": [
+        {
+          "number": 20064,
+          "title": "[Feature]: support model discovery with custom provider",
+          "url": "https://github.com/BerriAI/litellm/issues/20064",
+          "state": "open",
+          "author": "cornmail",
+          "comments": 12,
+          "reactions": 13,
+          "labels": [
+            "enhancement",
+            "proxy",
+            "llm translation"
+          ]
+        },
+        {
+          "number": 60995,
+          "title": "[Feature]: OCSF security events from the proxy request path (auth failures, guardrail blocks, budget and rate limit denials)",
+          "url": "https://github.com/BerriAI/litellm/issues/60995",
+          "state": "open",
+          "author": "flying-coyote",
+          "comments": 11,
+          "labels": [
+            "llm translation",
+            "priority:p3",
+            "lift:large",
+            "domain:observability"
+          ]
+        },
+        {
+          "number": 31734,
+          "title": "[Bug]: SSO doesn't count users well",
+          "url": "https://github.com/BerriAI/litellm/issues/31734",
+          "state": "open",
+          "author": "ognjen-it",
+          "comments": 5,
+          "labels": [
+            "bug",
+            "ui-dashboard"
+          ]
+        },
+        {
+          "number": 42757,
+          "title": "[Bug]: Router: a failure inside fetch_stream() (Gemini/Vertex deferred stream) skips the failure callbacks and the cooldown",
+          "url": "https://github.com/BerriAI/litellm/issues/42757",
+          "state": "open",
+          "author": "OhOkThisIsFine",
+          "comments": 5,
+          "labels": [
+            "llm translation",
+            "domain:routing",
+            "priority:p2"
+          ]
+        },
+        {
+          "number": 49869,
+          "title": "[Bug]: /a2a/{agent_id} answers JSON-RPC errors with HTTP 400 and drops a null request id",
+          "url": "https://github.com/BerriAI/litellm/issues/49869",
+          "state": "open",
+          "author": "gulldan",
+          "comments": 5,
+          "labels": [
+            "priority:p2",
+            "domain:agent-gateway"
+          ]
+        },
+        {
+          "number": 58962,
+          "title": "[Feature]: Add Maple Proxy as an OpenAI-compatible provider",
+          "url": "https://github.com/BerriAI/litellm/issues/58962",
+          "state": "open",
+          "author": "campion21",
+          "comments": 5,
+          "labels": [
+            "llm translation",
+            "domain:llm-translation",
+            "priority:p3"
+          ]
+        },
+        {
+          "number": 61880,
+          "title": "[Bug]: prompt compression treats a tool_result as the user's request on /v1/messages, so it keeps the wrong context and can cut the real request",
+          "url": "https://github.com/BerriAI/litellm/issues/61880",
+          "state": "closed",
+          "author": "WongAnneLister",
+          "comments": 5,
+          "labels": [
+            "llm translation",
+            "domain:llm-translation",
+            "priority:p2",
+            "lift:small"
+          ]
+        },
+        {
+          "number": 54362,
+          "title": "[Feature]: Show accounting delays on the admin Usage page",
+          "url": "https://github.com/BerriAI/litellm/issues/54362",
+          "state": "open",
+          "author": "david-koh",
+          "comments": 5,
+          "labels": [
+            "domain:ui",
+            "priority:p3"
+          ]
+        },
+        {
+          "number": 60970,
+          "title": "[Bug]: artifacts_enabled: false still lists the built-in artifacts MCP tools",
+          "url": "https://github.com/BerriAI/litellm/issues/60970",
+          "state": "closed",
+          "author": "christoph-bessei",
+          "comments": 4,
+          "labels": [
+            "bug",
+            "priority:p2",
+            "lift:small",
+            "domain:mcp-gateway"
+          ]
+        },
+        {
+          "number": 62018,
+          "title": "/v1/messages: client-sent `thinking.budget_tokens` is never clamped, so strict Anthropic-compatible upstreams 400 (and Claude Code then drops to non-streaming)",
+          "url": "https://github.com/BerriAI/litellm/issues/62018",
+          "state": "open",
+          "author": "omni326",
+          "comments": 4,
+          "labels": [
+            "llm translation",
+            "claude code",
+            "domain:llm-translation",
+            "provider:anthropic",
+            "priority:p2",
+            "lift:small"
+          ]
+        }
+      ],
+      "keyPrs": [
+        {
+          "number": 62928,
+          "title": "fix(cost-map): give xai/grok-5-beta explicit batch rates and drop its image token rate",
+          "url": "https://github.com/BerriAI/litellm/pull/62928",
+          "state": "open",
+          "author": "devin-ai-integration[bot]",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 62914,
+          "title": "fix(cost-map): correct Grok 5 Beta batch and image input rates",
+          "url": "https://github.com/BerriAI/litellm/pull/62914",
+          "state": "closed",
+          "author": "kerry-berri",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 29563,
+          "title": "Litellm websocket improvements",
+          "url": "https://github.com/BerriAI/litellm/pull/29563",
+          "state": "closed",
+          "author": "Sameerlite",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 59016,
+          "title": "test: backport the cache partition, ledger and Codex web search test updates to rc/1.114.0",
+          "url": "https://github.com/BerriAI/litellm/pull/59016",
+          "state": "closed",
+          "author": "yucheng-berri",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 37691,
+          "title": "fix(db): apply the configured connection params to the read replica URL",
+          "url": "https://github.com/BerriAI/litellm/pull/37691",
+          "state": "closed",
+          "author": "devin-ai-integration[bot]",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 56505,
+          "title": "fix(nscale): accept the tool-calling and sampling params Nscale documents",
+          "url": "https://github.com/BerriAI/litellm/pull/56505",
+          "state": "open",
+          "author": "dante01yoon",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 56736,
+          "title": "fix(mistral): forward the documented text-to-speech request fields",
+          "url": "https://github.com/BerriAI/litellm/pull/56736",
+          "state": "closed",
+          "author": "dante01yoon",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 62927,
+          "title": "fix(responses): fall back to cache_creation_tokens for cache writes",
+          "url": "https://github.com/BerriAI/litellm/pull/62927",
+          "state": "open",
+          "author": "athna",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 60943,
+          "title": "fix(agents): keep agent reads answering while the history migration waits for a slow query",
+          "url": "https://github.com/BerriAI/litellm/pull/60943",
+          "state": "open",
+          "author": "devin-ai-integration[bot]",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 61554,
+          "title": "fix(decisions): read an untyped Google image's type and return Google's choice confidence",
+          "url": "https://github.com/BerriAI/litellm/pull/61554",
+          "state": "open",
+          "author": "devin-ai-integration[bot]",
+          "comments": 0,
+          "labels": []
+        }
+      ],
+      "discussions": []
+    },
+    {
+      "id": "unsloth",
+      "name": "Unsloth",
+      "repo": "unslothai/unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "stats": {
+        "issues": 67,
+        "prs": 500,
+        "releases": 1,
+        "discussions": 0
+      },
+      "hasActivity": true,
+      "tldr": {
+        "zh": "今日 Unsloth 发布 v0.1.945-beta，重点修复 Creative Studio 并提升 Qwen4 在多 GPU 上的速度；同时社区对内存占用、ROCm/MI300X 兼容性以及 Intel Arc XPU 安装问题的反馈持续升温。多个 PR 集中在 Studio 的 UI 正确性、上下文管理与后台资源优化上。",
+        "en": "Unsloth shipped v0.1.945-beta with Creative Studio fixes and faster Qwen4 on more GPUs; community issues around memory usage, ROCm/MI300X compatibility, and Intel Arc XPU installation remain active. PR activity centers on Studio UI correctness, context management, and background resource optimization."
+      },
+      "highlights": [
+        {
+          "zh": "发布 v0.1.945-beta：Creative Studio 修复 + Qwen4 加速",
+          "en": "v0.1.945-beta: Creative Studio fixes, faster Qwen4"
+        },
+        {
+          "zh": "高内存占用与大上下文失败问题 #28094 持续讨论",
+          "en": "High memory usage and large-context failure #28094 debated"
+        },
+        {
+          "zh": "ROCm 7.14 / MI300X 注意力反向 stride 断言 #17548",
+          "en": "ROCm 7.14 / MI300X attention backward stride assert #17548"
+        },
+        {
+          "zh": "Intel Arc XPU 误装 CPU-only PyTorch #28205 已关闭",
+          "en": "Intel Arc XPU installed CPU-only PyTorch #28205 closed"
+        },
+        {
+          "zh": "Studio 空闲后台唤醒减少与内核预构建 PR #29111/#29328",
+          "en": "Studio idle wake reduction and kernel prebuild PRs #29111/#29328"
+        }
+      ],
+      "sections": [
+        {
+          "title": {
+            "zh": "版本发布",
+            "en": "Releases"
+          },
+          "body": {
+            "zh": "v0.1.945-beta 作为 Creative Studio 的后续更新，带来 350+ 项改进与修复，首次加载模型更快，Images/Video/Audio 页面工作内容可保留，Qwen4 在更多 GPU 上提速。该版本未提及破坏性变更，但 #28774 报告 RTX3060 上更新后出现严重速度回退，值得关注。",
+            "en": "v0.1.945-beta is a follow-up to Creative Studio with 350+ improvements and fixes, faster first-time model starts, preserved work on Images/Video/Audio pages, and faster Qwen4 on more GPUs. No breaking changes are stated, but #28774 reports a severe speed regression on RTX3060 after updating."
+          }
+        },
+        {
+          "title": {
+            "zh": "核心进展",
+            "en": "Key Progress"
+          },
+          "body": {
+            "zh": "PR #29308 修复 Mac 上模型刚好装下时 Auto 上下文仅数百 token 的问题，直接改善 Apple Silicon 内存受限场景。PR #29328 让安装后的空闲流程同时准备解码内核，降低首次生成延迟。PR #29331 将 Wan 原生引擎切换为官方 UniPC 采样器，提升生成质量一致性。PR #29316 将云模型价格覆盖扩展到约 1650 个模型，增强 Usage 成本可见性。",
+            "en": "PR #29308 fixes Auto context dropping to a few hundred tokens on Macs where a model just fits, improving memory-constrained Apple Silicon. PR #29328 has the post-install idle pass also prepare decode kernels, reducing first-generation latency. PR #29331 switches Wan native engine to the official UniPC sampler for better quality consistency. PR #29316 expands cloud model pricing to about 1,650 models for Usage cost visibility."
+          }
+        },
+        {
+          "title": {
+            "zh": "热点问题",
+            "en": "Hot Issues"
+          },
+          "body": {
+            "zh": "内存与稳定性是今日焦点：#28094 报告整体内存占用升高且中/大上下文失败，#28524 称加载模型会拆分到 SSD，#14487 指出 Drive C 每次使用后残留 200-400MB。硬件后端方面，#17548 在 ROCm 7.14 / MI300X (gfx942) 上触发 flash attention 反向 stride 断言需回退 MATH；#28205 反映 Intel Arc Meteor Lake 在 Fedora 45 上被安装 CPU-only PyTorch 而非 XPU，该 issue 已关闭。",
+            "en": "Memory and stability dominate: #28094 reports higher overall memory use and medium/large context failures, #28524 says model loading splits onto SSD, and #14487 notes 200-400MB residual on Drive C after each use. On hardware backends, #17548 hits a flash attention backward stride assertion on ROCm 7.14 / MI300X (gfx942) requiring MATH fallback; #28205 shows Intel Arc Meteor Lake on Fedora 45 installing CPU-only PyTorch instead of XPU, now closed."
+          }
+        },
+        {
+          "title": {
+            "zh": "工程趋势",
+            "en": "Engineering Trends"
+          },
+          "body": {
+            "zh": "大量 PR 聚焦 Studio 的正确性与资源效率：#29111 减少空闲时数据库轮询与双重点击更新，#29210/#29215 修复预设采样与 Undo 恢复提示词的问题，#29240 去除知识库重复行，#29211 让 Side chat 在空间充足时读取完整工具结果。CI 方面 #29339 让依赖 unsloth_zoo 的测试在 Backend CI 跳过，修复 main 分支红灯。整体看，团队在密集打磨桌面端体验与多后端兼容性，而非引入新算子或量化格式。",
+            "en": "Many PRs target Studio correctness and resource efficiency: #29111 reduces idle DB polling and double-click updates, #29210/#29215 fix preset sampling and Undo prompt restoration, #29240 removes duplicate knowledge-base lines, and #29211 lets Side chat read full tool results when room allows. On CI, #29339 skips unsloth_zoo-dependent tests in Backend CI to fix red main. Overall the team is heavily polishing desktop UX and multi-backend compatibility rather than adding new operators or quantization formats."
+          }
+        }
+      ],
+      "releases": [
+        {
+          "tag": "v0.1.945-beta",
+          "name": "Creative Studio Fixes + Faster Qwen4",
+          "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.945-beta",
+          "publishedAt": "2026-12-31T13:18:42Z"
+        }
+      ],
+      "hotIssues": [
+        {
+          "number": 28094,
+          "title": "[Bug] Seems like higher memory usage overall + medium/large context size fails (v0.1.943-beta)",
+          "url": "https://github.com/unslothai/unsloth/issues/28094",
+          "state": "open",
+          "author": "odderphase",
+          "comments": 22,
+          "labels": [
+            "feature request",
+            "bug"
+          ]
+        },
+        {
+          "number": 10776,
+          "title": "[Feature] Native multi-agent orchestration with Supervisor and local Subagents",
+          "url": "https://github.com/unslothai/unsloth/issues/10776",
+          "state": "open",
+          "author": "Biotrioo",
+          "comments": 2,
+          "reactions": 14,
+          "labels": []
+        },
+        {
+          "number": 28524,
+          "title": "[Bug/Question] Loading models splits into SSD?!.",
+          "url": "https://github.com/unslothai/unsloth/issues/28524",
+          "state": "open",
+          "author": "Arifursdev",
+          "comments": 15,
+          "labels": [
+            "feature request",
+            "bug"
+          ]
+        },
+        {
+          "number": 23585,
+          "title": "[Bug] qwen4-35b slow decode speed in b13171 version of llama.cpp fork",
+          "url": "https://github.com/unslothai/unsloth/issues/23585",
+          "state": "open",
+          "author": "reza-ebadi",
+          "comments": 14,
+          "labels": [
+            "feature request",
+            "bug"
+          ]
+        },
+        {
+          "number": 27962,
+          "title": "[Feature/Issues/Bugs] New Image (Create) section is just bad in every possible way...",
+          "url": "https://github.com/unslothai/unsloth/issues/27962",
+          "state": "open",
+          "author": "odderphase",
+          "comments": 13,
+          "labels": [
+            "feature request"
+          ]
+        },
+        {
+          "number": 28205,
+          "title": "[Bug] Unsloth Desktop installs CPU-only PyTorch instead of XPU on supported Intel Arc Graphics (Meteor Lake) – Fedora 45",
+          "url": "https://github.com/unslothai/unsloth/issues/28205",
+          "state": "closed",
+          "author": "freuskadi",
+          "comments": 11,
+          "labels": [
+            "feature request",
+            "bug"
+          ]
+        },
+        {
+          "number": 23832,
+          "title": "[Feature] Implement Basalt Tech",
+          "url": "https://github.com/unslothai/unsloth/issues/23832",
+          "state": "open",
+          "author": "PhillLittlewood",
+          "comments": 3,
+          "reactions": 7,
+          "labels": [
+            "feature request"
+          ]
+        },
+        {
+          "number": 12470,
+          "title": "[Feature] Studio Images: select text encoder / engine when downloading Qwen-Image-2.1 (avoid forced ~17GB dense TE)",
+          "url": "https://github.com/unslothai/unsloth/issues/12470",
+          "state": "open",
+          "author": "EricPlayZ",
+          "comments": 6,
+          "reactions": 3,
+          "labels": []
+        },
+        {
+          "number": 14487,
+          "title": "[Bug] potential memory leak Drive C loses 200-400 mb after every use of unsloth with no way to clear residual data",
+          "url": "https://github.com/unslothai/unsloth/issues/14487",
+          "state": "open",
+          "author": "RadEdje",
+          "comments": 9,
+          "labels": [
+            "feature request",
+            "bug"
+          ]
+        },
+        {
+          "number": 28774,
+          "title": "[Bug] Severe speed regression after installing update 30/12/2025. (RTX3060)",
+          "url": "https://github.com/unslothai/unsloth/issues/28774",
+          "state": "open",
+          "author": "victornpb",
+          "comments": 7,
+          "labels": [
+            "bug"
+          ]
+        }
+      ],
+      "keyPrs": [
+        {
+          "number": 29318,
+          "title": "Studio: the last item on a PDF invoice is no longer repeated beside the totals",
+          "url": "https://github.com/unslothai/unsloth/pull/29318",
+          "state": "open",
+          "author": "NilayYadav",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 29307,
+          "title": "GRPO on a vision model trains when TRL loads the processor itself",
+          "url": "https://github.com/unslothai/unsloth/pull/29307",
+          "state": "closed",
+          "author": "danielhanchen",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 29339,
+          "title": "Studio tests: tests that need unsloth_zoo skip in Backend CI and run where it is installed",
+          "url": "https://github.com/unslothai/unsloth/pull/29339",
+          "state": "open",
+          "author": "danielhanchen",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 29215,
+          "title": "Studio: Undo brings back a prompt replaced by a picture's settings",
+          "url": "https://github.com/unslothai/unsloth/pull/29215",
+          "state": "open",
+          "author": "NilayYadav",
+          "comments": 0,
+          "labels": [
+            "important#",
+            "affects UI#"
+          ]
+        },
+        {
+          "number": 29210,
+          "title": "Studio: a chat keeps the sampling of a preset picked before its first message",
+          "url": "https://github.com/unslothai/unsloth/pull/29210",
+          "state": "open",
+          "author": "NilayYadav",
+          "comments": 0,
+          "labels": [
+            "important#",
+            "affects UI#"
+          ]
+        },
+        {
+          "number": 29316,
+          "title": "Studio: show what cloud models really cost in Usage",
+          "url": "https://github.com/unslothai/unsloth/pull/29316",
+          "state": "open",
+          "author": "NilayYadav",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 29240,
+          "title": "Studio: lists from a knowledge base no longer reach the chat with repeated lines",
+          "url": "https://github.com/unslothai/unsloth/pull/29240",
+          "state": "open",
+          "author": "NilayYadav",
+          "comments": 0,
+          "labels": [
+            "important#"
+          ]
+        },
+        {
+          "number": 29331,
+          "title": "Studio: Wan clips on the native engine use UniPC, the sampler the makers ship",
+          "url": "https://github.com/unslothai/unsloth/pull/29331",
+          "state": "open",
+          "author": "danielhanchen",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 29293,
+          "title": "Studio: subtitles made in Translate keep the clock of the video, and a short word after a long silence gets its own line",
+          "url": "https://github.com/unslothai/unsloth/pull/29293",
+          "state": "closed",
+          "author": "danielhanchen",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 29235,
+          "title": "Studio: Enhance uses the negative prompt of the draft",
+          "url": "https://github.com/unslothai/unsloth/pull/29235",
+          "state": "open",
+          "author": "NilayYadav",
+          "comments": 0,
+          "labels": [
+            "important#",
+            "affects UI#"
+          ]
+        }
+      ],
+      "discussions": []
+    }
+  ]
+}

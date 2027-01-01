@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "date": "2027-01-01",
+  "generatedAt": "2027-01-01T03:08:33.220Z",
+  "reports": [
+    {
+      "id": "ai-cli",
+      "kind": "repo",
+      "title": {
+        "zh": "AI CLI 工具社区动态日报",
+        "en": "AI CLI Tools Community Digest"
+      },
+      "tldr": {
+        "zh": "今日无任何项目发布新版本，社区注意力集中在权限安全边界与配额计费异常。Claude Code 与 OpenCode 均出现数据丢失级事故（rm -rf 误删、130GB 磁盘写入），Pi 则以 Roam 稳定性与 MCP 可靠性修复为主。",
+        "en": "No releases landed across any tracked project today; community attention centered on permission safety boundaries and quota/billing anomalies. Claude Code and OpenCode both surfaced data-loss incidents (rm -rf deletions, a 130GB disk write), while Pi focused on Roam stability and MCP reliability fixes."
+      },
+      "itemCount": 5,
+      "highlights": [
+        {
+          "zh": "权限与数据安全成共同焦点",
+          "en": "Permission and data safety dominate"
+        },
+        {
+          "zh": "配额计费异常引发 Codex 社区反弹",
+          "en": "Quota and billing anomalies spark Codex backlash"
+        },
+        {
+          "zh": "OpenCode 出现 130GB 磁盘写入事故",
+          "en": "OpenCode plugin wrote ~130GB of files"
+        },
+        {
+          "zh": "Pi 集中修复 Roam 与 MCP 可靠性",
+          "en": "Pi ships Roam and MCP reliability fixes"
+        },
+        {
+          "zh": "Antigravity CLI 连续零公开活动",
+          "en": "Antigravity CLI shows zero public activity"
+        },
+        {
+          "zh": "PR 活跃度分化：OpenCode 50 对 Codex 0",
+          "en": "PR activity diverges: OpenCode 50 vs Codex 0"
+        }
+      ]
+    },
+    {
+      "id": "ai-infra",
+      "kind": "repo",
+      "title": {
+        "zh": "AI 基础设施日报",
+        "en": "AI Infrastructure Digest"
+      },
+      "tldr": {
+        "zh": "六大项目均无正式版本发布，工程重心集中在 Blackwell SM120 硬件适配、KV 缓存卸载与混合注意力内存池，以及 MoE 稀疏化与专家缓存。推理引擎侧重性能与硬件覆盖，网关侧 LiteLLM 聚焦计费与路由可靠性，微调侧 Unsloth 则在 ROCm/XPU 兼容与内存占用上承压。",
+        "en": "None of the six projects shipped a formal release, with engineering effort concentrated on Blackwell SM120 enablement, KV cache offloading and hybrid-attention memory pools, plus MoE sparsity and expert caching. Inference engines focus on performance and hardware coverage, LiteLLM on billing and routing reliability, while Unsloth faces ROCm/XPU compatibility and memory pressure."
+      },
+      "itemCount": 6,
+      "highlights": [
+        {
+          "zh": "Blackwell SM120 适配成为引擎共同战场",
+          "en": "Blackwell SM120 enablement is the shared engine battleground"
+        },
+        {
+          "zh": "KV 缓存卸载与混合 SWA 内存池集中落地",
+          "en": "KV offload and hybrid SWA memory pools land across engines"
+        },
+        {
+          "zh": "MoE 专家缓存与稀疏化成为显存优化主线",
+          "en": "MoE expert caching and sparsity drive VRAM optimization"
+        },
+        {
+          "zh": "ROCm 与 Intel XPU 兼容问题持续暴露",
+          "en": "ROCm and Intel XPU compatibility gaps keep surfacing"
+        },
+        {
+          "zh": "长序列投机解码出现非法内存访问",
+          "en": "Speculative decoding shows illegal memory access on long sequences"
+        },
+        {
+          "zh": "网关侧转向计费修正与路由可靠性",
+          "en": "Gateway work shifts to billing fixes and routing reliability"
+        }
+      ]
+    },
+    {
+      "id": "ai-trending",
+      "kind": "listing",
+      "title": {
+        "zh": "AI 开源趋势日报",
+        "en": "AI Open Source Trends"
+      },
+      "tldr": {
+        "zh": "今日 GitHub AI 趋势显示，智能体技能生态与上下文基础设施持续升温，MinerU、firecrawl 等 LLM-ready 数据工具涨势强劲；同时，从 UEFI GPU 解锁到 AI 渗透测试，系统底层与安全自动化也成为焦点。",
+        "en": "Today's GitHub AI trends highlight the rise of agent-skill ecosystems and context infrastructure, with LLM-ready data tools like MinerU and firecrawl gaining strongly; meanwhile, low-level systems hacking and AI security automation, from UEFI GPU unlocking to AI pentesting, are drawing attention."
+      },
+      "itemCount": 16,
+      "highlights": [
+        {
+          "zh": "MinerU：复杂文档一键转为 LLM 友好格式",
+          "en": "MinerU turns complex docs into LLM-ready markdown"
+        },
+        {
+          "zh": "firecrawl：为智能体提供网页知识基础设施",
+          "en": "firecrawl: knowledge infrastructure for smarter agents"
+        },
+        {
+          "zh": "Shannon：AI 渗透测试器自动验证漏洞",
+          "en": "Shannon: AI pentester that proves vulnerabilities"
+        },
+        {
+          "zh": "deer-flow：长周期 SuperAgent 执行框架",
+          "en": "deer-flow: long-horizon SuperAgent harness"
+        },
+        {
+          "zh": "nv-uefi-unlocker：Rust 编写的 UEFI GPU 解锁器",
+          "en": "nv-uefi-unlocker: Rust UEFI GPU unlocker"
+        },
+        {
+          "zh": "agent-sprite-forge：技能直接生成 2D 游戏美术",
+          "en": "agent-sprite-forge: skills that generate 2D game art"
+        }
+      ]
+    },
+    {
+      "id": "ai-hn",
+      "kind": "listing",
+      "title": {
+        "zh": "Hacker News AI 社区动态日报",
+        "en": "Hacker News AI Community Digest"
+      },
+      "tldr": {
+        "zh": "今日 Hacker News 的 AI 讨论集中在隐私与信任危机：ChatGPT Desktop 在关闭训练与分析的情况下仍上传本地代码，Claude 相关产品因误共享聊天标题和位置数据、以及对 Dario 与 Anthropic 的玩笑自我审查而引发强烈质疑。与此同时，开源社区迎来 2.66 万亿参数的 River-1-Base 开放权重模型，以及广受欢迎的 LLM 可视化原理指南，技术教育与开放模型仍是重要正向话题。",
+        "en": "Today's Hacker News AI discussion centers on privacy and trust crises: ChatGPT Desktop uploads local code even with training and analytics disabled, while Claude products face backlash over erroneously shared chat titles and location data and over self-censoring jokes about Dario and Anthropic. Meanwhile, the open-source community welcomed the 2.66T-parameter River-1-Base open-weight model and a widely praised visual guide to how LLMs work, keeping technical education and open models as key positive threads."
+      },
+      "itemCount": 14,
+      "highlights": [
+        {
+          "zh": "ChatGPT Desktop 关闭训练仍上传本地代码",
+          "en": "ChatGPT Desktop uploads local code despite opt-out"
+        },
+        {
+          "zh": "2.66 万亿参数开放权重模型 River-1-Base 发布",
+          "en": "River-1-Base 2.66T open-weight model released"
+        },
+        {
+          "zh": "Claude 因自我审查玩笑引发争议",
+          "en": "Claude self-censoring jokes sparks controversy"
+        },
+        {
+          "zh": "AI 检测科学论文造假引发方法论质疑",
+          "en": "AI audits of scientific papers raise fraud questions"
+        },
+        {
+          "zh": "LLM 工作原理可视化指南获高赞",
+          "en": "Visual guide to how LLMs work draws high praise"
+        },
+        {
+          "zh": "AI 生成仇恨内容训练营引发担忧",
+          "en": "AI hate-content training camp raises alarm"
+        }
+      ]
+    },
+    {
+      "id": "ai-arxiv",
+      "kind": "listing",
+      "title": {
+        "zh": "ArXiv AI 研究日报",
+        "en": "ArXiv AI Research Digest"
+      },
+      "tldr": {
+        "zh": "今日精选覆盖LLM推理与智能体自我进化、多智能体信任边界与安全、以及时间序列与注意力解码器的高效方法。最强信号集中在无需重训的智能体成本自演化、LLM自动编写可解释预测程序、以及多智能体系统的过度拒答评测。",
+        "en": "Today's picks span LLM reasoning and self-evolving agents, multi-agent trust boundaries and safety, and efficient methods for time-series and local-attention decoders. The strongest signals are harness self-evolution for cheaper agents, LLM-written interpretable forecasting programs, and a minimal-contrast benchmark for over-refusal in multi-agent systems."
+      },
+      "itemCount": 14,
+      "highlights": [
+        {
+          "zh": "智能体通过自演化降低推理成本",
+          "en": "Agents cut inference cost via harness self-evolution"
+        },
+        {
+          "zh": "LLM写代码替代神经网络预测时间序列",
+          "en": "LLM-written programs beat neural time-series forecasters"
+        },
+        {
+          "zh": "多智能体系统过度拒答信任边界评测",
+          "en": "Benchmarking over-refusal and trust boundaries in multi-agent LLMs"
+        },
+        {
+          "zh": "真实多桌扑克实现超人水平AI",
+          "en": "Superhuman AI across real-world multiplayer poker settings"
+        },
+        {
+          "zh": "本地注意力解码器预填充缓存补全",
+          "en": "Cache-complete prefill for local-attention decoders"
+        },
+        {
+          "zh": "精确遗忘：分片可切分实现免重训",
+          "en": "Exact unlearning when shards are carved from data"
+        }
+      ]
+    },
+    {
+      "id": "ai-community",
+      "kind": "listing",
+      "title": {
+        "zh": "技术社区 AI 动态日报",
+        "en": "Tech Community AI Digest"
+      },
+      "tldr": {
+        "zh": "今日焦点集中在 AI 编码代理的治理与可靠性：有作者审计了代理自行关闭的 3,692 条评审线程，也有关于恶意指令注入与 TLA+ 建模重试重复下单的实战讨论。此外，Bedrock 上 Claude 新版本的数据驻留问题、正则与大模型的选择边界，以及 Lobste.rs 上《The Grug Brained AI-Developer》引发的高热度讨论，共同构成了今天值得精读的工程信号。",
+        "en": "Today's signal centers on AI coding agent governance and reliability: one author audited 3,692 review threads closed by their own agents, alongside discussions of malware-driven prompt injection and TLA+ modeling of duplicate purchase retries. Data residency for new Claude models on Bedrock, the regex-versus-LLM decision boundary, and a high-engagement Lobste.rs piece on the Grug Brained AI-Developer round out the substantive reading."
+      },
+      "itemCount": 14,
+      "highlights": [
+        {
+          "zh": "审计 3,692 条代理自关评审线程",
+          "en": "Audit of 3,692 agent-closed review threads"
+        },
+        {
+          "zh": "Bedrock 上 Claude 新旧版本的数据驻留取舍",
+          "en": "Claude model versions on Bedrock vs. UK data residency"
+        },
+        {
+          "zh": "TLA+ 建模揭示代理重试导致重复下单",
+          "en": "TLA+ model exposes duplicate orders from agent retries"
+        },
+        {
+          "zh": "AI 代理连恶意指令也照做：提示注入风险",
+          "en": "AI agents follow instructions, including malware's"
+        },
+        {
+          "zh": "正则还是大模型：抽取任务的选型边界",
+          "en": "Regex or an LLM: the extraction decision boundary"
+        },
+        {
+          "zh": "Grug Brained AI-Developer 引发高热度讨论",
+          "en": "Grug Brained AI-Developer sparks high-engagement debate"
+        }
+      ]
+    }
+  ]
+}

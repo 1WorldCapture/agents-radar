@@ -1,0 +1,102 @@
+{
+  "zh": {
+    "ai-cli": [
+      "权限与数据安全成共同焦点",
+      "配额计费异常引发 Codex 社区反弹",
+      "OpenCode 出现 130GB 磁盘写入事故",
+      "Pi 集中修复 Roam 与 MCP 可靠性",
+      "Antigravity CLI 连续零公开活动",
+      "PR 活跃度分化：OpenCode 50 对 Codex 0"
+    ],
+    "ai-infra": [
+      "Blackwell SM120 适配成为引擎共同战场",
+      "KV 缓存卸载与混合 SWA 内存池集中落地",
+      "MoE 专家缓存与稀疏化成为显存优化主线",
+      "ROCm 与 Intel XPU 兼容问题持续暴露",
+      "长序列投机解码出现非法内存访问",
+      "网关侧转向计费修正与路由可靠性"
+    ],
+    "ai-trending": [
+      "MinerU：复杂文档一键转为 LLM 友好格式",
+      "firecrawl：为智能体提供网页知识基础设施",
+      "Shannon：AI 渗透测试器自动验证漏洞",
+      "deer-flow：长周期 SuperAgent 执行框架",
+      "nv-uefi-unlocker：Rust 编写的 UEFI GPU 解锁器",
+      "agent-sprite-forge：技能直接生成 2D 游戏美术"
+    ],
+    "ai-hn": [
+      "ChatGPT Desktop 关闭训练仍上传本地代码",
+      "2.66 万亿参数开放权重模型 River-1-Base 发布",
+      "Claude 因自我审查玩笑引发争议",
+      "AI 检测科学论文造假引发方法论质疑",
+      "LLM 工作原理可视化指南获高赞",
+      "AI 生成仇恨内容训练营引发担忧"
+    ],
+    "ai-arxiv": [
+      "智能体通过自演化降低推理成本",
+      "LLM写代码替代神经网络预测时间序列",
+      "多智能体系统过度拒答信任边界评测",
+      "真实多桌扑克实现超人水平AI",
+      "本地注意力解码器预填充缓存补全",
+      "精确遗忘：分片可切分实现免重训"
+    ],
+    "ai-community": [
+      "审计 3,692 条代理自关评审线程",
+      "Bedrock 上 Claude 新旧版本的数据驻留取舍",
+      "TLA+ 建模揭示代理重试导致重复下单",
+      "AI 代理连恶意指令也照做：提示注入风险",
+      "正则还是大模型：抽取任务的选型边界",
+      "Grug Brained AI-Developer 引发高热度讨论"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Permission and data safety dominate",
+      "Quota and billing anomalies spark Codex backlash",
+      "OpenCode plugin wrote ~130GB of files",
+      "Pi ships Roam and MCP reliability fixes",
+      "Antigravity CLI shows zero public activity",
+      "PR activity diverges: OpenCode 50 vs Codex 0"
+    ],
+    "ai-infra": [
+      "Blackwell SM120 enablement is the shared engine battleground",
+      "KV offload and hybrid SWA memory pools land across engines",
+      "MoE expert caching and sparsity drive VRAM optimization",
+      "ROCm and Intel XPU compatibility gaps keep surfacing",
+      "Speculative decoding shows illegal memory access on long sequences",
+      "Gateway work shifts to billing fixes and routing reliability"
+    ],
+    "ai-trending": [
+      "MinerU turns complex docs into LLM-ready markdown",
+      "firecrawl: knowledge infrastructure for smarter agents",
+      "Shannon: AI pentester that proves vulnerabilities",
+      "deer-flow: long-horizon SuperAgent harness",
+      "nv-uefi-unlocker: Rust UEFI GPU unlocker",
+      "agent-sprite-forge: skills that generate 2D game art"
+    ],
+    "ai-hn": [
+      "ChatGPT Desktop uploads local code despite opt-out",
+      "River-1-Base 2.66T open-weight model released",
+      "Claude self-censoring jokes sparks controversy",
+      "AI audits of scientific papers raise fraud questions",
+      "Visual guide to how LLMs work draws high praise",
+      "AI hate-content training camp raises alarm"
+    ],
+    "ai-arxiv": [
+      "Agents cut inference cost via harness self-evolution",
+      "LLM-written programs beat neural time-series forecasters",
+      "Benchmarking over-refusal and trust boundaries in multi-agent LLMs",
+      "Superhuman AI across real-world multiplayer poker settings",
+      "Cache-complete prefill for local-attention decoders",
+      "Exact unlearning when shards are carved from data"
+    ],
+    "ai-community": [
+      "Audit of 3,692 agent-closed review threads",
+      "Claude model versions on Bedrock vs. UK data residency",
+      "TLA+ model exposes duplicate orders from agent retries",
+      "AI agents follow instructions, including malware's",
+      "Regex or an LLM: the extraction decision boundary",
+      "Grug Brained AI-Developer sparks high-engagement debate"
+    ]
+  }
+}

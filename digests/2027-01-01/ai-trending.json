@@ -1,0 +1,566 @@
+{
+  "schemaVersion": 1,
+  "kind": "listing",
+  "id": "ai-trending",
+  "date": "2027-01-01",
+  "generatedAt": "2027-01-01T03:08:33.220Z",
+  "title": {
+    "zh": "AI 开源趋势日报",
+    "en": "AI Open Source Trends"
+  },
+  "sourceName": {
+    "zh": "GitHub Trending & Search",
+    "en": "GitHub Trending & Search"
+  },
+  "sourceUrl": "https://github.com/trending",
+  "totalFetched": 91,
+  "tldr": {
+    "zh": "今日 GitHub AI 趋势显示，智能体技能生态与上下文基础设施持续升温，MinerU、firecrawl 等 LLM-ready 数据工具涨势强劲；同时，从 UEFI GPU 解锁到 AI 渗透测试，系统底层与安全自动化也成为焦点。",
+    "en": "Today's GitHub AI trends highlight the rise of agent-skill ecosystems and context infrastructure, with LLM-ready data tools like MinerU and firecrawl gaining strongly; meanwhile, low-level systems hacking and AI security automation, from UEFI GPU unlocking to AI pentesting, are drawing attention."
+  },
+  "highlights": [
+    {
+      "zh": "MinerU：复杂文档一键转为 LLM 友好格式",
+      "en": "MinerU turns complex docs into LLM-ready markdown"
+    },
+    {
+      "zh": "firecrawl：为智能体提供网页知识基础设施",
+      "en": "firecrawl: knowledge infrastructure for smarter agents"
+    },
+    {
+      "zh": "Shannon：AI 渗透测试器自动验证漏洞",
+      "en": "Shannon: AI pentester that proves vulnerabilities"
+    },
+    {
+      "zh": "deer-flow：长周期 SuperAgent 执行框架",
+      "en": "deer-flow: long-horizon SuperAgent harness"
+    },
+    {
+      "zh": "nv-uefi-unlocker：Rust 编写的 UEFI GPU 解锁器",
+      "en": "nv-uefi-unlocker: Rust UEFI GPU unlocker"
+    },
+    {
+      "zh": "agent-sprite-forge：技能直接生成 2D 游戏美术",
+      "en": "agent-sprite-forge: skills that generate 2D game art"
+    }
+  ],
+  "insights": {
+    "title": {
+      "zh": "今日开源趋势信号",
+      "en": "Open Source Trend Signals"
+    },
+    "body": {
+      "zh": "智能体能力正从“对话”转向“技能 + 工具链”，mattpocock/skills 与 agent-sprite-forge 的高涨热度说明开发者渴望可复用的 Agent 技能包。MinerU 和 firecrawl 的强势表现印证了“为 LLM 准备高质量上下文数据”是当下最刚需的基础设施赛道。安全与系统底层同样活跃：Shannon 将 AI 用于真实漏洞利用验证，nv-uefi-unlocker 以 Rust 挑战硬件限制，显示社区对自动化与底层控制的持续热情。",
+      "en": "Agent capabilities are shifting from chat toward reusable skills and toolchains, as the surge of mattpocock/skills and agent-sprite-forge shows strong developer appetite for packaged agent skills. The momentum of MinerU and firecrawl confirms that preparing high-quality context data for LLMs is the most in-demand infrastructure niche right now. Security and low-level systems are equally active: Shannon applies AI to real exploit validation, while nv-uefi-unlocker pushes hardware limits in Rust, reflecting sustained community interest in automation and deep system control."
+    }
+  },
+  "categories": [
+    {
+      "id": "rag",
+      "label": {
+        "zh": "RAG 与数据",
+        "en": "RAG & Data"
+      },
+      "count": 2
+    },
+    {
+      "id": "agents",
+      "label": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "count": 4
+    },
+    {
+      "id": "infra",
+      "label": {
+        "zh": "基础设施",
+        "en": "Infrastructure"
+      },
+      "count": 3
+    },
+    {
+      "id": "tools",
+      "label": {
+        "zh": "工具与工程",
+        "en": "Tools & Engineering"
+      },
+      "count": 3
+    },
+    {
+      "id": "models",
+      "label": {
+        "zh": "模型与研究",
+        "en": "Models & Research"
+      },
+      "count": 2
+    },
+    {
+      "id": "apps",
+      "label": {
+        "zh": "应用与产品",
+        "en": "Apps & Products"
+      },
+      "count": 2
+    }
+  ],
+  "items": [
+    {
+      "id": "tr_4",
+      "source": "github-trending",
+      "title": {
+        "zh": "MinerU：复杂文档转 LLM 就绪的 Markdown/JSON",
+        "en": "MinerU: Convert Complex Documents to LLM-Ready Markdown/JSON"
+      },
+      "originalTitle": "opendatalab/MinerU",
+      "url": "https://github.com/opendatalab/MinerU",
+      "language": "Python",
+      "category": "rag",
+      "categoryLabel": {
+        "zh": "RAG 与数据",
+        "en": "RAG & Data"
+      },
+      "tags": [
+        "Python"
+      ],
+      "metrics": {
+        "stars": 90648,
+        "starsToday": 968,
+        "forks": 7274
+      },
+      "summary": {
+        "zh": "MinerU 能将 PDF、Office 等复杂文档转换为适合 LLM 使用的 Markdown/JSON，服务于智能体工作流。",
+        "en": "MinerU transforms complex PDFs and Office docs into LLM-ready markdown/JSON for agentic workflows."
+      },
+      "featured": true,
+      "featuredReason": {
+        "zh": "上下文数据预处理是智能体落地的第一道门槛，MinerU 今日近千星增长显示其已成为事实标准工具之一。",
+        "en": "Context preprocessing is the first hurdle for agent adoption, and MinerU's near-1k daily gain shows it becoming a de facto standard."
+      }
+    },
+    {
+      "id": "tr_6",
+      "source": "github-trending",
+      "title": {
+        "zh": "firecrawl：让智能体更聪明的网页知识基础设施",
+        "en": "firecrawl: Knowledge Infrastructure to Make Agents Smarter"
+      },
+      "originalTitle": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "language": "TypeScript",
+      "category": "rag",
+      "categoryLabel": {
+        "zh": "RAG 与数据",
+        "en": "RAG & Data"
+      },
+      "tags": [
+        "TypeScript"
+      ],
+      "metrics": {
+        "stars": 227446,
+        "starsToday": 1189,
+        "forks": 11860
+      },
+      "summary": {
+        "zh": "Firecrawl 将智能体连接到网络，并提供 Alexandria 知识库，为 Agent 提供更丰富的上下文来源。",
+        "en": "Firecrawl connects agents to the web and offers the Alexandria library, giving agents richer context sources."
+      },
+      "featured": true,
+      "featuredReason": {
+        "zh": "网页抓取与知识供给是 RAG 与 Agent 的核心环节，firecrawl 的高增速证明其正成为智能体联网的默认选择。",
+        "en": "Web crawling and knowledge supply are core to RAG and agents, and firecrawl's rapid growth suggests it is becoming the default for agent web access."
+      }
+    },
+    {
+      "id": "tr_3",
+      "source": "github-trending",
+      "title": {
+        "zh": "Shannon：面向 Web 与 API 的 AI 渗透测试器",
+        "en": "Shannon: AI Pentester for Web Applications and APIs"
+      },
+      "originalTitle": "KeygraphHQ/shannon",
+      "url": "https://github.com/KeygraphHQ/shannon",
+      "language": "TypeScript",
+      "category": "agents",
+      "categoryLabel": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "tags": [
+        "TypeScript"
+      ],
+      "metrics": {
+        "stars": 56037,
+        "starsToday": 207,
+        "forks": 6614
+      },
+      "summary": {
+        "zh": "Shannon 分析源码、识别攻击向量并执行真实漏洞利用，在生产前验证安全风险。",
+        "en": "Shannon analyzes source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before production."
+      },
+      "featured": true,
+      "featuredReason": {
+        "zh": "将 AI 用于可验证的真实漏洞利用而非仅静态扫描，代表了安全自动化的新方向。",
+        "en": "Using AI for verifiable real exploit execution rather than static scanning represents a new direction in security automation."
+      }
+    },
+    {
+      "id": "tr_9",
+      "source": "github-trending",
+      "title": {
+        "zh": "deer-flow：长周期 SuperAgent 执行框架",
+        "en": "deer-flow: Long-Horizon SuperAgent Harness"
+      },
+      "originalTitle": "bytedance/deer-flow",
+      "url": "https://github.com/bytedance/deer-flow",
+      "language": "Python",
+      "category": "agents",
+      "categoryLabel": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "tags": [
+        "Python"
+      ],
+      "metrics": {
+        "stars": 88341,
+        "starsToday": 376,
+        "forks": 12656
+      },
+      "summary": {
+        "zh": "deer-flow 通过沙箱、记忆、工具、技能、子智能体与消息网关，支持分钟到小时级复杂任务。",
+        "en": "deer-flow supports complex tasks from minutes to hours via sandboxes, memory, tools, skills, subagents, and a message gateway."
+      }
+    },
+    {
+      "id": "tr_1",
+      "source": "github-trending",
+      "title": {
+        "zh": "agent-sprite-forge：用技能生成 2D 游戏美术",
+        "en": "agent-sprite-forge: Agent Skills That Generate 2D Game Art"
+      },
+      "originalTitle": "0x0funky/agent-sprite-forge",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "language": "Python",
+      "category": "agents",
+      "categoryLabel": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "tags": [
+        "Python"
+      ],
+      "metrics": {
+        "stars": 16025,
+        "starsToday": 1260,
+        "forks": 1300
+      },
+      "summary": {
+        "zh": "该仓库提供将请求转化为 2D 游戏美术的智能体技能，涵盖角色、动作、地图乃至可在浏览器中游玩的完整游戏。",
+        "en": "The repo offers agent skills that turn requests into 2D game art, covering characters, moves, maps, and even browser-playable games."
+      }
+    },
+    {
+      "id": "tr_10",
+      "source": "github-trending",
+      "title": {
+        "zh": "nv-uefi-unlocker：Rust 编写的 UEFI GPU 解锁器",
+        "en": "nv-uefi-unlocker: UEFI Pre-Driver NVIDIA GPU Unlocker in Rust"
+      },
+      "originalTitle": "physicsdolphin/nv-uefi-unlocker",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+      "language": "Rust",
+      "category": "infra",
+      "categoryLabel": {
+        "zh": "基础设施",
+        "en": "Infrastructure"
+      },
+      "tags": [
+        "Rust"
+      ],
+      "metrics": {
+        "stars": 7898,
+        "starsToday": 1774,
+        "forks": 559
+      },
+      "summary": {
+        "zh": "该项目通过 UEFI 预驱动阶段解锁 NVIDIA GPU 的 SS、ReBAR、GPC/TPC 等能力，适用于 Windows、Linux、Hackintosh 等 EFI 启动系统。",
+        "en": "This project unlocks NVIDIA GPU features like SS, ReBAR, and GPC/TPC during UEFI pre-driver stages across EFI-bootable systems including Windows, Linux, and Hackintosh."
+      }
+    },
+    {
+      "id": "tr_2",
+      "source": "github-trending",
+      "title": {
+        "zh": "mattpocock/skills：来自 .agents 目录的工程师技能集",
+        "en": "mattpocock/skills: Engineering Skills from the .agents Directory"
+      },
+      "originalTitle": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "language": "Shell",
+      "category": "tools",
+      "categoryLabel": {
+        "zh": "工具与工程",
+        "en": "Tools & Engineering"
+      },
+      "tags": [
+        "Shell"
+      ],
+      "metrics": {
+        "stars": 363674,
+        "starsToday": 1489,
+        "forks": 30753
+      },
+      "summary": {
+        "zh": "该仓库收录了作者 .agents 目录中的实用技能，面向真实工程场景。",
+        "en": "The repo collects practical skills from the author's .agents directory, aimed at real engineering work."
+      }
+    },
+    {
+      "id": "tr_11",
+      "source": "github-trending",
+      "title": {
+        "zh": "MiniCPM-o：边看边听边说的多模态模型",
+        "en": "MiniCPM-o: See, Listen, Speak While Thinking and Acting"
+      },
+      "originalTitle": "OpenBMB/MiniCPM-o",
+      "url": "https://github.com/OpenBMB/MiniCPM-o",
+      "language": "Python",
+      "category": "models",
+      "categoryLabel": {
+        "zh": "模型与研究",
+        "en": "Models & Research"
+      },
+      "tags": [
+        "Python"
+      ],
+      "metrics": {
+        "stars": 28084,
+        "starsToday": 213,
+        "forks": 2214
+      },
+      "summary": {
+        "zh": "MiniCPM-o 支持视觉、语音等多模态交互，并可在思考与行动过程中进行实时感知。",
+        "en": "MiniCPM-o supports multimodal interaction including vision and speech, perceiving in real time while thinking and acting."
+      }
+    },
+    {
+      "id": "tr_7",
+      "source": "github-trending",
+      "title": {
+        "zh": "raea：本地 GPU 渲染任意内容的引擎",
+        "en": "raea: Render Anything Engine on Your Own GPU"
+      },
+      "originalTitle": "shinyobjectz/raea",
+      "url": "https://github.com/shinyobjectz/raea",
+      "language": "TypeScript",
+      "category": "apps",
+      "categoryLabel": {
+        "zh": "应用与产品",
+        "en": "Apps & Products"
+      },
+      "tags": [
+        "TypeScript"
+      ],
+      "metrics": {
+        "stars": 9662,
+        "starsToday": 318,
+        "forks": 692
+      },
+      "summary": {
+        "zh": "raea 允许用户用自然语言描述，在 TypeScript 中借助 Solid 与 Three.js 生成视频、动效、3D 与游戏，并在本地 GPU 渲染。",
+        "en": "raea lets users describe what to make and generates videos, motion graphics, 3D, and games in TypeScript with Solid and Three.js, rendered on local GPUs."
+      }
+    },
+    {
+      "id": "tr_8",
+      "source": "github-trending",
+      "title": {
+        "zh": "hatchet：后台任务、AI 智能体与持久化工作流编排引擎",
+        "en": "hatchet: Orchestration Engine for Background Tasks, AI Agents, and Durable Workflows"
+      },
+      "originalTitle": "hatchet-dev/hatchet",
+      "url": "https://github.com/hatchet-dev/hatchet",
+      "language": "Go",
+      "category": "infra",
+      "categoryLabel": {
+        "zh": "基础设施",
+        "en": "Infrastructure"
+      },
+      "tags": [
+        "Go"
+      ],
+      "metrics": {
+        "stars": 8797,
+        "starsToday": 35,
+        "forks": 601
+      },
+      "summary": {
+        "zh": "hatchet 是一个用 Go 编写的编排引擎，支持后台任务、AI 智能体与持久化工作流。",
+        "en": "hatchet is a Go-based orchestration engine supporting background tasks, AI agents, and durable workflows."
+      }
+    },
+    {
+      "id": "sr_12",
+      "source": "github-search",
+      "title": {
+        "zh": "Rig：用 Rust 构建模块化 LLM 应用",
+        "en": "Rig: Build Modular LLM Applications in Rust"
+      },
+      "originalTitle": "0xPlaygrounds/rig",
+      "url": "https://github.com/0xPlaygrounds/rig",
+      "language": "Rust",
+      "category": "tools",
+      "categoryLabel": {
+        "zh": "工具与工程",
+        "en": "Tools & Engineering"
+      },
+      "tags": [
+        "llm-model",
+        "Rust"
+      ],
+      "metrics": {
+        "stars": 9586
+      },
+      "summary": {
+        "zh": "Rig 提供 Rust 生态下构建可扩展 LLM 应用的框架与工具。",
+        "en": "Rig offers a framework and tools for building scalable LLM applications in Rust."
+      }
+    },
+    {
+      "id": "sr_13",
+      "source": "github-search",
+      "title": {
+        "zh": "OpenCompass：覆盖 100+ 数据集的 LLM 评测平台",
+        "en": "OpenCompass: LLM Evaluation Platform Across 100+ Datasets"
+      },
+      "originalTitle": "open-compass/opencompass",
+      "url": "https://github.com/open-compass/opencompass",
+      "language": "Python",
+      "category": "tools",
+      "categoryLabel": {
+        "zh": "工具与工程",
+        "en": "Tools & Engineering"
+      },
+      "tags": [
+        "llm-model",
+        "Python"
+      ],
+      "metrics": {
+        "stars": 7738
+      },
+      "summary": {
+        "zh": "OpenCompass 支持 OpenAI、Anthropic、Gemini、Qwen、GLM、DeepSeek 等模型，覆盖知识、推理、编码、科学、长上下文与安全等维度。",
+        "en": "OpenCompass supports models from OpenAI, Anthropic, Gemini, Qwen, GLM, DeepSeek, and more across knowledge, reasoning, coding, science, long-context, and safety."
+      }
+    },
+    {
+      "id": "sr_14",
+      "source": "github-search",
+      "title": {
+        "zh": "atomic-agents：原子化构建 AI 智能体",
+        "en": "atomic-agents: Building AI Agents Atomically"
+      },
+      "originalTitle": "Eigenwise/atomic-agents",
+      "url": "https://github.com/Eigenwise/atomic-agents",
+      "language": "Python",
+      "category": "agents",
+      "categoryLabel": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "tags": [
+        "llm-model",
+        "Python"
+      ],
+      "metrics": {
+        "stars": 6385
+      },
+      "summary": {
+        "zh": "atomic-agents 提供以原子化方式构建 AI 智能体的 Python 框架。",
+        "en": "atomic-agents provides a Python framework for building AI agents in an atomic style."
+      }
+    },
+    {
+      "id": "sr_24",
+      "source": "github-search",
+      "title": {
+        "zh": "LLM-API-Key-Proxy：统一多模型 API 网关",
+        "en": "LLM-API-Key-Proxy: Universal LLM Gateway"
+      },
+      "originalTitle": "Mirrowel/LLM-API-Key-Proxy",
+      "url": "https://github.com/Mirrowel/LLM-API-Key-Proxy",
+      "language": "Python",
+      "category": "infra",
+      "categoryLabel": {
+        "zh": "基础设施",
+        "en": "Infrastructure"
+      },
+      "tags": [
+        "llm-model",
+        "Python"
+      ],
+      "metrics": {
+        "stars": 569
+      },
+      "summary": {
+        "zh": "该项目提供 OpenAI/Anthropic 兼容端点，支持多提供商转换与智能负载均衡。",
+        "en": "The project offers OpenAI/Anthropic-compatible endpoints with multi-provider translation and intelligent load balancing."
+      }
+    },
+    {
+      "id": "sr_26",
+      "source": "github-search",
+      "title": {
+        "zh": "stable-pretraining：可靠且可扩展的预训练库",
+        "en": "stable-pretraining: Reliable, Scalable Pretraining Library"
+      },
+      "originalTitle": "galilai-group/stable-pretraining",
+      "url": "https://github.com/galilai-group/stable-pretraining",
+      "language": "Python",
+      "category": "models",
+      "categoryLabel": {
+        "zh": "模型与研究",
+        "en": "Models & Research"
+      },
+      "tags": [
+        "llm-model",
+        "Python"
+      ],
+      "metrics": {
+        "stars": 442
+      },
+      "summary": {
+        "zh": "该库面向基础模型与世界模型的预训练，强调可靠性与最小化设计。",
+        "en": "The library targets pretraining of foundation and world models with a focus on reliability and minimal design."
+      }
+    },
+    {
+      "id": "sr_19",
+      "source": "github-search",
+      "title": {
+        "zh": "home-llm：用本地 LLM 控制智能家居",
+        "en": "home-llm: Control Smart Home with a Local LLM"
+      },
+      "originalTitle": "acon96/home-llm",
+      "url": "https://github.com/acon96/home-llm",
+      "language": "Python",
+      "category": "apps",
+      "categoryLabel": {
+        "zh": "应用与产品",
+        "en": "Apps & Products"
+      },
+      "tags": [
+        "llm-model",
+        "Python"
+      ],
+      "metrics": {
+        "stars": 1527
+      },
+      "summary": {
+        "zh": "该项目提供 Home Assistant 集成与模型，利用本地 LLM 控制智能家居设备。",
+        "en": "The project provides a Home Assistant integration and model to control smart home devices using a local LLM."
+      }
+    }
+  ]
+}

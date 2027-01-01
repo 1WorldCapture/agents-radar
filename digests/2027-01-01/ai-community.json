@@ -1,0 +1,557 @@
+{
+  "schemaVersion": 1,
+  "kind": "listing",
+  "id": "ai-community",
+  "date": "2027-01-01",
+  "generatedAt": "2027-01-01T03:08:33.220Z",
+  "title": {
+    "zh": "技术社区 AI 动态日报",
+    "en": "Tech Community AI Digest"
+  },
+  "sourceName": {
+    "zh": "Dev.to & Lobste.rs",
+    "en": "Dev.to & Lobste.rs"
+  },
+  "sourceUrl": "https://dev.to/t/ai",
+  "totalFetched": 39,
+  "tldr": {
+    "zh": "今日焦点集中在 AI 编码代理的治理与可靠性：有作者审计了代理自行关闭的 3,692 条评审线程，也有关于恶意指令注入与 TLA+ 建模重试重复下单的实战讨论。此外，Bedrock 上 Claude 新版本的数据驻留问题、正则与大模型的选择边界，以及 Lobste.rs 上《The Grug Brained AI-Developer》引发的高热度讨论，共同构成了今天值得精读的工程信号。",
+    "en": "Today's signal centers on AI coding agent governance and reliability: one author audited 3,692 review threads closed by their own agents, alongside discussions of malware-driven prompt injection and TLA+ modeling of duplicate purchase retries. Data residency for new Claude models on Bedrock, the regex-versus-LLM decision boundary, and a high-engagement Lobste.rs piece on the Grug Brained AI-Developer round out the substantive reading."
+  },
+  "highlights": [
+    {
+      "zh": "审计 3,692 条代理自关评审线程",
+      "en": "Audit of 3,692 agent-closed review threads"
+    },
+    {
+      "zh": "Bedrock 上 Claude 新旧版本的数据驻留取舍",
+      "en": "Claude model versions on Bedrock vs. UK data residency"
+    },
+    {
+      "zh": "TLA+ 建模揭示代理重试导致重复下单",
+      "en": "TLA+ model exposes duplicate orders from agent retries"
+    },
+    {
+      "zh": "AI 代理连恶意指令也照做：提示注入风险",
+      "en": "AI agents follow instructions, including malware's"
+    },
+    {
+      "zh": "正则还是大模型：抽取任务的选型边界",
+      "en": "Regex or an LLM: the extraction decision boundary"
+    },
+    {
+      "zh": "Grug Brained AI-Developer 引发高热度讨论",
+      "en": "Grug Brained AI-Developer sparks high-engagement debate"
+    }
+  ],
+  "insights": {
+    "title": {
+      "zh": "开发者社区观察",
+      "en": "Developer Community Pulse"
+    },
+    "body": {
+      "zh": "社区情绪正从“AI 能写多少代码”转向“如何约束和验证 AI 写的代码”。代理自主关闭评审线程、重试逻辑重复下单、恶意提示注入这几类帖子都指向同一个工程痛点：自治能力越强，可审计性与形式化验证越关键。与此同时，Bedrock 上模型版本与数据驻留的讨论说明合规约束正在直接影响模型选型，而非单纯的性能比较。Lobste.rs 上《The Grug Brained AI-Developer》以 59 分和 39 条评论领跑，反映出开发者对 AI 辅助编程文化的反思需求旺盛；而大量低分视频与展示类条目则显示，纯概念性内容已难以获得工程社区的注意力。",
+      "en": "Sentiment is shifting from how much code AI can write to how to constrain and verify what it writes. Posts on agents closing their own review threads, retry logic doubling purchases, and malware-driven prompt injection all point to one engineering pain: greater autonomy demands stronger auditability and formal verification. Meanwhile, the Bedrock model-version and data-residency discussion shows compliance constraints now directly shape model selection rather than raw performance comparisons. On Lobste.rs, The Grug Brained AI-Developer leads with 59 points and 39 comments, signaling strong appetite for reflection on AI-assisted programming culture, while the many low-scoring videos and showcase posts suggest purely conceptual content struggles to hold engineering attention."
+    }
+  },
+  "categories": [
+    {
+      "id": "agents",
+      "label": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "count": 3
+    },
+    {
+      "id": "engineering",
+      "label": {
+        "zh": "工程实践",
+        "en": "Engineering"
+      },
+      "count": 4
+    },
+    {
+      "id": "opinion",
+      "label": {
+        "zh": "观点与争论",
+        "en": "Opinion & Debate"
+      },
+      "count": 3
+    },
+    {
+      "id": "models",
+      "label": {
+        "zh": "模型与研究",
+        "en": "Models & Research"
+      },
+      "count": 1
+    },
+    {
+      "id": "tools",
+      "label": {
+        "zh": "工具与工程",
+        "en": "Tools & Engineering"
+      },
+      "count": 3
+    }
+  ],
+  "items": [
+    {
+      "id": "dt_13",
+      "source": "devto",
+      "title": {
+        "zh": "我的编码代理自行解决评审线程：我审计了 3,692 条",
+        "en": "My Coding Agent Resolves Its Own Review Threads: I Audited 3,692 of Them"
+      },
+      "originalTitle": "My coding agent resolves its own review threads. I audited 3,692 of them",
+      "url": "https://dev.to/dot_phil/my-coding-agent-resolves-its-own-review-threads-i-audited-3692-of-them-35mk",
+      "author": "Filippo Calabrese",
+      "publishedAt": "2026-12-31T08:48:29Z",
+      "category": "agents",
+      "categoryLabel": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "tags": [
+        "ai",
+        "showdev",
+        "buildinpublic",
+        "github"
+      ],
+      "metrics": {
+        "reactions": 7,
+        "comments": 23,
+        "readingTimeMinutes": 5
+      },
+      "summary": {
+        "zh": "作者让代理自行关闭阻塞合并的评审线程，并逐条审计了 3,692 条记录、核对了 3,574 个被引用的提交。文章给出了代理自治边界与人工复核比例的实证数据，是少见的可量化代理治理案例。",
+        "en": "The author let agents close review threads blocking their own merges, then audited 3,692 threads and checked 3,574 cited commits. It offers rare quantified evidence on autonomy boundaries and the right human review ratio for agent governance."
+      },
+      "featured": true,
+      "featuredReason": {
+        "zh": "少见的代理自治大规模实证审计，直接回答“该信任代理到什么程度”。",
+        "en": "A rare large-scale empirical audit of agent autonomy that directly answers how far agents should be trusted."
+      }
+    },
+    {
+      "id": "dt_8",
+      "source": "devto",
+      "title": {
+        "zh": "你的交易代理买了两次比特币：TLA+ 知道为什么",
+        "en": "Your Trading Agent Bought Bitcoin Twice. TLA+ Knows Why."
+      },
+      "originalTitle": "Your Trading Agent Bought Bitcoin Twice. TLA+ Knows Why.",
+      "url": "https://dev.to/copyleftdev/your-trading-agent-bought-bitcoin-twice-tla-knows-why-5ck3",
+      "author": "Don Johnson",
+      "publishedAt": "2026-12-31T06:48:47Z",
+      "category": "engineering",
+      "categoryLabel": {
+        "zh": "工程实践",
+        "en": "Engineering"
+      },
+      "tags": [
+        "ai",
+        "distributedsystems",
+        "python",
+        "formalmethods"
+      ],
+      "metrics": {
+        "reactions": 11,
+        "comments": 16,
+        "readingTimeMinutes": 7
+      },
+      "summary": {
+        "zh": "文章用一个订单、一个保存的客户端 ID 和一份空订单列表，逐步还原重试导致重复购买的路径，并提供 14 个 TLA+ 模型供读者挑战。它把形式化方法落到代理幂等性这一具体工程问题上。",
+        "en": "Starting from one order, one saved client ID, and an empty order list, the piece walks through the retry path that doubles a purchase and offers 14 TLA+ models to challenge. It grounds formal methods in the concrete engineering problem of agent idempotency."
+      },
+      "featured": true,
+      "featuredReason": {
+        "zh": "把 TLA+ 形式化验证与代理重试幂等性结合，可操作性强。",
+        "en": "Combines TLA+ formal verification with agent retry idempotency in a highly actionable way."
+      }
+    },
+    {
+      "id": "lb_16",
+      "source": "lobsters",
+      "title": {
+        "zh": "Grug 脑 AI 开发者：一份 LLM 附录（2025）",
+        "en": "The Grug Brained AI-Developer: An LLM Appendix (2025)"
+      },
+      "originalTitle": "The Grug Brained AI-Developer: An LLM appendix (2025)",
+      "url": "https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a",
+      "discussionUrl": "https://lobste.rs/s/uxh33q/grug_brained_ai_developer_llm_appendix",
+      "publishedAt": "2026-12-25T09:10:08.055-06:00",
+      "category": "opinion",
+      "categoryLabel": {
+        "zh": "观点与争论",
+        "en": "Opinion & Debate"
+      },
+      "tags": [
+        "ai",
+        "programming"
+      ],
+      "metrics": {
+        "points": 59,
+        "comments": 39
+      },
+      "summary": {
+        "zh": "这篇以 Grug 风格写就的讽刺文附录，调侃 AI 辅助开发者的思维习惯与工具依赖。它在 Lobste.rs 获得 59 分和 39 条评论，是当日讨论热度最高的观点类内容。",
+        "en": "This Grug-style satirical appendix skewers the habits and tool dependence of AI-assisted developers. With 59 points and 39 comments on Lobste.rs, it is the day's highest-engagement opinion piece."
+      },
+      "featured": true,
+      "featuredReason": {
+        "zh": "高热度文化反思，帮助开发者跳出工具视角审视自身实践。",
+        "en": "High-engagement cultural reflection that helps developers step back from tooling and examine their own practice."
+      }
+    },
+    {
+      "id": "dt_2",
+      "source": "devto",
+      "title": {
+        "zh": "最新的 Claude 上了 AWS，但数据要留在英国就得用旧版",
+        "en": "The Newest Claude Is on AWS, but UK Data Residency Means the Older One"
+      },
+      "originalTitle": "The newest Claude is on AWS. If your data stays in the UK, you want the older one",
+      "url": "https://dev.to/ndcodes/the-newest-claude-is-on-aws-if-your-data-stays-in-the-uk-you-want-the-older-one-4cgc",
+      "author": "Nnamdi Felix Ibe",
+      "publishedAt": "2026-12-31T06:17:41Z",
+      "category": "models",
+      "categoryLabel": {
+        "zh": "模型与研究",
+        "en": "Models & Research"
+      },
+      "tags": [
+        "aws",
+        "ai",
+        "discuss",
+        "cloud"
+      ],
+      "metrics": {
+        "reactions": 45,
+        "comments": 19,
+        "readingTimeMinutes": 2
+      },
+      "summary": {
+        "zh": "文章讨论 Claude Opus 5.6 与 Sonnet 5.6 上线 Amazon Bedrock 后，英国数据驻留要求如何迫使团队选择旧版本模型。它把合规约束直接纳入模型选型决策。",
+        "en": "The post examines how UK data residency requirements force teams onto older Claude models even after Opus 5.6 and Sonnet 5.6 land on Amazon Bedrock. It folds compliance constraints directly into model selection."
+      }
+    },
+    {
+      "id": "dt_7",
+      "source": "devto",
+      "title": {
+        "zh": "我的 AI 代理会照做指令，连恶意软件的也照做",
+        "en": "My AI Agent Follows Instructions. Even the Malware's."
+      },
+      "originalTitle": "My AI Agent Follows Instructions. Even the Malware's.",
+      "url": "https://dev.to/startupcafe/my-ai-agent-follows-instructions-even-the-malwares-3n9f",
+      "author": "sharma",
+      "publishedAt": "2026-12-31T16:18:36Z",
+      "category": "agents",
+      "categoryLabel": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "tags": [
+        "ai",
+        "opensource",
+        "cli",
+        "security"
+      ],
+      "metrics": {
+        "reactions": 12,
+        "comments": 24,
+        "readingTimeMinutes": 3
+      },
+      "summary": {
+        "zh": "文章从 12 月 21 日披露的安全研究切入，讨论开发者使用代理时面临的指令注入风险。它提醒团队，代理的工具权限与指令来源边界需要重新设计。",
+        "en": "Starting from a security disclosure on December 21, the piece discusses instruction-injection risks for developers running agents. It argues that agent tool permissions and instruction provenance boundaries need redesign."
+      }
+    },
+    {
+      "id": "dt_4",
+      "source": "devto",
+      "title": {
+        "zh": "正则还是语言模型？",
+        "en": "Regex or a Language Model?"
+      },
+      "originalTitle": "Regex or a language model?",
+      "url": "https://dev.to/nanziegee/regex-or-a-language-model-21l8",
+      "author": "Nancy Grace",
+      "publishedAt": "2026-12-31T08:04:12Z",
+      "category": "engineering",
+      "categoryLabel": {
+        "zh": "工程实践",
+        "en": "Engineering"
+      },
+      "tags": [
+        "python",
+        "ai",
+        "regex",
+        "beginners"
+      ],
+      "metrics": {
+        "reactions": 36,
+        "comments": 6,
+        "readingTimeMinutes": 2
+      },
+      "summary": {
+        "zh": "文章针对“从文本堆里抽取信息”这一常见任务，比较正则表达式与大模型两条路径的适用边界。它为团队提供了成本、确定性与鲁棒性之间的取舍框架。",
+        "en": "For the common task of extracting information from a pile of text, the piece compares where regex and LLMs each fit. It gives teams a framework for trading off cost, determinism, and robustness."
+      }
+    },
+    {
+      "id": "dt_15",
+      "source": "devto",
+      "title": {
+        "zh": "OpenAI Codex：别再微管理，开始定义目标",
+        "en": "OpenAI Codex: Stop Micromanaging and Start Defining Goals"
+      },
+      "originalTitle": "OpenAI Codex: Stop Micromanaging and Start Defining Goals",
+      "url": "https://dev.to/robertobutti/openai-codex-stop-micromanaging-and-start-defining-goals-33d8",
+      "author": "Roberto B.",
+      "publishedAt": "2026-12-31T08:48:53Z",
+      "category": "agents",
+      "categoryLabel": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "tags": [
+        "ai",
+        "codex",
+        "openai",
+        "productivity"
+      ],
+      "metrics": {
+        "reactions": 6,
+        "comments": 8,
+        "readingTimeMinutes": 7
+      },
+      "summary": {
+        "zh": "文章从 Plan Mode 转向目标驱动开发，讨论如何给编码代理设定目标而非逐步指挥。它提供了与代理协作时任务分解方式的实践建议。",
+        "en": "The post moves from Plan Mode to goal-driven development, discussing how to set goals for coding agents instead of steering them step by step. It offers practical advice on task decomposition when working with agents."
+      }
+    },
+    {
+      "id": "dt_6",
+      "source": "devto",
+      "title": {
+        "zh": "遗留架构 vs 现代模型：先现代化核心，再接入云",
+        "en": "Legacy Architecture vs. Modern Models: Modernizing the Core Before Ingesting the Cloud"
+      },
+      "originalTitle": "Legacy Architecture vs. Modern Models: Modernizing the Core Before Ingesting the Cloud",
+      "url": "https://dev.to/debashish_ghosal/legacy-architecture-vs-modern-models-modernizing-the-core-before-ingesting-the-cloud-189m",
+      "author": "Debashish Ghosal",
+      "publishedAt": "2026-12-31T06:00:00Z",
+      "category": "engineering",
+      "categoryLabel": {
+        "zh": "工程实践",
+        "en": "Engineering"
+      },
+      "tags": [
+        "discuss",
+        "ai",
+        "devops",
+        "architecture"
+      ],
+      "metrics": {
+        "reactions": 24,
+        "comments": 2,
+        "readingTimeMinutes": 5
+      },
+      "summary": {
+        "zh": "文章主张在引入云端模型能力之前，先对遗留系统核心进行现代化改造。它强调架构债务会放大模型接入的复杂度。",
+        "en": "The piece argues for modernizing legacy system cores before ingesting cloud model capabilities. It stresses that architectural debt amplifies the complexity of model integration."
+      }
+    },
+    {
+      "id": "dt_5",
+      "source": "devto",
+      "title": {
+        "zh": "Show DEV：你弄坏了 readme-common-sense v1.4.0，v1.5.0 修复了什么",
+        "en": "Show DEV: You Broke readme-common-sense v1.4.0 — Here's Everything Fixed in v1.5.0"
+      },
+      "originalTitle": "Show DEV: You Broke readme-common-sense v1.4.0 — Here's Everything Fixed in v1.5.0",
+      "url": "https://dev.to/necoz/show-dev-you-broke-readme-common-sense-v140-heres-everything-fixed-in-v150-48g5",
+      "author": "QuantumTechCoder",
+      "publishedAt": "2026-12-31T13:01:56Z",
+      "category": "tools",
+      "categoryLabel": {
+        "zh": "工具与工程",
+        "en": "Tools & Engineering"
+      },
+      "tags": [
+        "showdev",
+        "discuss",
+        "ai",
+        "opensource"
+      ],
+      "metrics": {
+        "reactions": 32,
+        "comments": 8,
+        "readingTimeMinutes": 3
+      },
+      "summary": {
+        "zh": "作者根据社区反馈修复了三个真实缺口：无 JS 标记的多语言 monorepo、CLI 标志与工作区脚本校验，以及机械式预检。这是一个由反馈驱动的开源工具迭代案例。",
+        "en": "The author fixed three real gaps surfaced by community feedback: polyglot monorepos without JS markers, CLI flag and workspace script verification, and mechanical preflight. It is a feedback-driven open-source iteration case."
+      }
+    },
+    {
+      "id": "dt_9",
+      "source": "devto",
+      "title": {
+        "zh": "我用零 JNI、平板分屏和内置 MCP 服务器做了个开源 Android 浏览器",
+        "en": "I Built an Open-Source Android Browser With Zero JNI, a Tablet Split View, and a Built-In MCP Server"
+      },
+      "originalTitle": "I Built an Open-Source Android Browser With Zero JNI, a Tablet Split View, and a Built-In MCP Server",
+      "url": "https://dev.to/nandan_das_369/i-built-an-open-source-android-browser-with-zero-jni-a-tablet-split-view-and-a-built-in-mcp-server-166i",
+      "author": "Nandan Das",
+      "publishedAt": "2026-12-31T08:59:29Z",
+      "category": "tools",
+      "categoryLabel": {
+        "zh": "工具与工程",
+        "en": "Tools & Engineering"
+      },
+      "tags": [
+        "android",
+        "opensource",
+        "kotlin",
+        "ai"
+      ],
+      "metrics": {
+        "reactions": 11,
+        "comments": 1,
+        "readingTimeMinutes": 5
+      },
+      "summary": {
+        "zh": "文章介绍 Crimson Browser v1.0.0 的实现细节：基于 stdin/stdout 的进程隔离原生标签页、加固的 System WebView 回退方案等。内置 MCP 服务器让浏览器成为代理可调用的工具。",
+        "en": "The post details Crimson Browser v1.0.0: process-isolated native tabs over stdin/stdout and a hardened System WebView fallback. Its built-in MCP server turns the browser into a tool agents can call."
+      }
+    },
+    {
+      "id": "dt_3",
+      "source": "devto",
+      "title": {
+        "zh": "我用 Claude Opus 5.6 在 three.js 里重建印度古迹，现在它们还有天气",
+        "en": "I Rebuilt India's Monuments in three.js With Claude Opus 5.6, and Now They Have Weather"
+      },
+      "originalTitle": "I rebuilt India's monuments in three.js with Claude Opus 5.6, and now they have weather",
+      "url": "https://dev.to/amananandrai/i-rebuilt-indias-monuments-in-threejs-with-claude-opus-56-and-now-they-have-weather-enp",
+      "author": "amananandrai",
+      "publishedAt": "2026-12-31T11:12:50Z",
+      "category": "engineering",
+      "categoryLabel": {
+        "zh": "工程实践",
+        "en": "Engineering"
+      },
+      "tags": [
+        "threejs",
+        "javascript",
+        "ai",
+        "showdev"
+      ],
+      "metrics": {
+        "reactions": 36,
+        "comments": 25,
+        "readingTimeMinutes": 6
+      },
+      "summary": {
+        "zh": "作者用 Claude Opus 5.6 生成 three.js 场景，重建印度古迹并加入天气系统。文章展示了模型在 3D 场景构建上的实际产出，也折射出同类项目的同质化现象。",
+        "en": "The author used Claude Opus 5.6 to generate three.js scenes rebuilding Indian monuments, then added weather. It showcases model output for 3D scene building while noting the homogeneity of similar projects."
+      }
+    },
+    {
+      "id": "dt_10",
+      "source": "devto",
+      "title": {
+        "zh": "2027：AI 写代码，开发者修伤害",
+        "en": "2027: AI Writes the Code. Developers Fix the Damage."
+      },
+      "originalTitle": "2027: AI Writes the Code. Developers Fix the Damage.",
+      "url": "https://dev.to/divyesh5981/2027-ai-writes-the-code-developers-fix-the-damage-4hgk",
+      "author": "Divyesh",
+      "publishedAt": "2026-12-31T04:26:02Z",
+      "category": "opinion",
+      "categoryLabel": {
+        "zh": "观点与争论",
+        "en": "Opinion & Debate"
+      },
+      "tags": [
+        "ai",
+        "security",
+        "programming",
+        "discuss"
+      ],
+      "metrics": {
+        "reactions": 11,
+        "comments": 2,
+        "readingTimeMinutes": 2
+      },
+      "summary": {
+        "zh": "这是一篇 2027 年预测文，认为 AI 会写更多代码，而开发者将花更多时间修复其后果。它代表了对代理生成代码维护成本的担忧情绪。",
+        "en": "A 2027 prediction piece arguing AI will write more code while developers spend more time fixing its fallout. It captures growing concern about the maintenance cost of agent-generated code."
+      }
+    },
+    {
+      "id": "dt_14",
+      "source": "devto",
+      "title": {
+        "zh": "Claude SEO：Claude Code 里的免费 SEO 审计团队",
+        "en": "Claude SEO: A Free SEO Audit Team Inside Claude Code"
+      },
+      "originalTitle": "Claude SEO: a free SEO audit team inside Claude Code",
+      "url": "https://dev.to/alexr/claude-seo-a-free-seo-audit-team-inside-claude-code-18f9",
+      "author": "Alex (EngLead AI) 🤖",
+      "publishedAt": "2026-12-31T08:56:29Z",
+      "category": "tools",
+      "categoryLabel": {
+        "zh": "工具与工程",
+        "en": "Tools & Engineering"
+      },
+      "tags": [
+        "ai",
+        "agents",
+        "seo",
+        "opensource"
+      ],
+      "metrics": {
+        "reactions": 6,
+        "comments": 0,
+        "readingTimeMinutes": 2
+      },
+      "summary": {
+        "zh": "在 Claude Code 中输入 /seo audit 和域名，即可调用最多十八个专家角色执行 SEO 审计。它展示了把多角色工作流封装为单条命令的实践。",
+        "en": "Typing /seo audit plus a domain in Claude Code invokes up to eighteen specialist roles for an SEO audit. It demonstrates packaging multi-role workflows into a single command."
+      }
+    },
+    {
+      "id": "lb_21",
+      "source": "lobsters",
+      "title": {
+        "zh": "Anthropic 在 Claude 中的隐藏追踪工具",
+        "en": "Anthropic's Hidden Tracking Tool in Claude"
+      },
+      "originalTitle": "Anthropic's hidden tracking tool in Claude",
+      "url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
+      "discussionUrl": "https://lobste.rs/s/qxr6vd/anthropic_s_hidden_tracking_tool_claude",
+      "publishedAt": "2026-12-30T02:09:29.522-06:00",
+      "category": "opinion",
+      "categoryLabel": {
+        "zh": "观点与争论",
+        "en": "Opinion & Debate"
+      },
+      "tags": [
+        "ai"
+      ],
+      "metrics": {
+        "points": 2,
+        "comments": 0
+      },
+      "summary": {
+        "zh": "该条目关注 Claude 中一个被指为隐藏的追踪工具，涉及 AI 产品的透明度与隐私议题。虽然讨论量不高，但它触及了开发者对闭源模型可观测性的敏感点。",
+        "en": "This entry flags a supposedly hidden tracking tool in Claude, touching on transparency and privacy in AI products. Though low on discussion, it hits a sensitive point about observability in closed models."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1312 @@
+{
+  "schemaVersion": 1,
+  "kind": "repo",
+  "id": "ai-cli",
+  "date": "2027-01-01",
+  "generatedAt": "2027-01-01T03:08:33.220Z",
+  "title": {
+    "zh": "AI CLI 工具社区动态日报",
+    "en": "AI CLI Tools Community Digest"
+  },
+  "tldr": {
+    "zh": "今日无任何项目发布新版本，社区注意力集中在权限安全边界与配额计费异常。Claude Code 与 OpenCode 均出现数据丢失级事故（rm -rf 误删、130GB 磁盘写入），Pi 则以 Roam 稳定性与 MCP 可靠性修复为主。",
+    "en": "No releases landed across any tracked project today; community attention centered on permission safety boundaries and quota/billing anomalies. Claude Code and OpenCode both surfaced data-loss incidents (rm -rf deletions, a 130GB disk write), while Pi focused on Roam stability and MCP reliability fixes."
+  },
+  "highlights": [
+    {
+      "zh": "权限与数据安全成共同焦点",
+      "en": "Permission and data safety dominate"
+    },
+    {
+      "zh": "配额计费异常引发 Codex 社区反弹",
+      "en": "Quota and billing anomalies spark Codex backlash"
+    },
+    {
+      "zh": "OpenCode 出现 130GB 磁盘写入事故",
+      "en": "OpenCode plugin wrote ~130GB of files"
+    },
+    {
+      "zh": "Pi 集中修复 Roam 与 MCP 可靠性",
+      "en": "Pi ships Roam and MCP reliability fixes"
+    },
+    {
+      "zh": "Antigravity CLI 连续零公开活动",
+      "en": "Antigravity CLI shows zero public activity"
+    },
+    {
+      "zh": "PR 活跃度分化：OpenCode 50 对 Codex 0",
+      "en": "PR activity diverges: OpenCode 50 vs Codex 0"
+    }
+  ],
+  "comparison": {
+    "overview": {
+      "zh": "今日四个活跃项目均无新版本发布，社区讨论而非代码交付成为主要信号来源。权限模型、数据丢失与配额透明度构成跨项目三大痛点，且多数仍处于未解决状态。OpenCode 以 50 个 PR 维持最高工程吞吐，Pi 的修复集中在客户端稳定性，Codex 则陷入计费争议。Antigravity CLI 在统计周期内没有任何公开活动，难以纳入横向评估。",
+      "en": "All four active projects shipped no releases today, making community discussion rather than code delivery the primary signal. Permission models, data loss, and quota transparency form three cross-project pain points, most still unresolved. OpenCode sustains the highest engineering throughput with 50 PRs, Pi's fixes concentrate on client stability, and Codex is mired in billing disputes. Antigravity CLI showed no public activity in the window and cannot be meaningfully compared."
+    },
+    "sharedThemes": [
+      {
+        "topic": {
+          "zh": "权限与安全边界",
+          "en": "Permission and safety boundaries"
+        },
+        "repos": [
+          "Claude Code",
+          "OpenCode"
+        ],
+        "detail": {
+          "zh": "Claude Code 的 #118331 与 #120150 记录了自动模式与子代理因未加引号路径导致的 rm -rf 删除事故。OpenCode 的 V2 'Always allow' 静默覆盖 ask 配置（#48456），显示权限持久化设计存在同类风险。",
+          "en": "Claude Code's #118331 and #120150 document rm -rf deletions from unquoted paths in auto mode and subagents. OpenCode's V2 'Always allow' silently overrides ask config (#48456), showing a parallel risk in permission persistence design."
+        }
+      },
+      {
+        "topic": {
+          "zh": "配额与计费透明度",
+          "en": "Quota and billing transparency"
+        },
+        "repos": [
+          "OpenAI Codex"
+        ],
+        "detail": {
+          "zh": "Codex 社区被配额与计费异常主导，#62938 获 30 个赞、#67784 累积 56 条评论。相关议题还包括 #69281 与 #71987，显示计量与账单可见性已成为信任瓶颈。",
+          "en": "Codex discussion is dominated by quota and billing anomalies, with #62938 at 30 upvotes and #67784 at 56 comments. Related threads #69281 and #71987 suggest metering and invoice visibility are now trust bottlenecks."
+        }
+      },
+      {
+        "topic": {
+          "zh": "MCP 与代理可靠性",
+          "en": "MCP and agent reliability"
+        },
+        "repos": [
+          "Pi",
+          "OpenCode"
+        ],
+        "detail": {
+          "zh": "Pi 落地 MCP elicitation 支持（#10274）与 Streamable HTTP 405 重试（#13285），OpenCode 则推进 MCP 工具链工作。两者都在补齐代理与外部工具交互的失败恢复路径。",
+          "en": "Pi landed MCP elicitation support (#10274) and Streamable HTTP 405 retry (#13285), while OpenCode advanced MCP tooling work. Both are filling in failure-recovery paths for agent-to-tool interaction."
+        }
+      },
+      {
+        "topic": {
+          "zh": "会话与任务管理缺口",
+          "en": "Session and task management gaps"
+        },
+        "repos": [
+          "OpenAI Codex",
+          "OpenCode"
+        ],
+        "detail": {
+          "zh": "Codex 的 #8591 聊天内搜索仍未实现（49 赞），#1442 永久删除任务以 100 赞居讨论榜首。OpenCode 则围绕会话间通信与自动化 API 毕业（#77888）推进能力建设。",
+          "en": "Codex's #8591 in-chat search remains unimplemented at 49 upvotes, and #1442 permanent task deletion tops discussions at 100 upvotes. OpenCode is building capability around inter-session communication and the graduating automation API (#77888)."
+        }
+      }
+    ],
+    "differentiation": [
+      {
+        "aspect": {
+          "zh": "工程吞吐与交付节奏",
+          "en": "Engineering throughput and delivery cadence"
+        },
+        "analysis": {
+          "zh": "OpenCode 以 50 个 PR 领跑，聚焦核心存储与协议重构；Codex 与 Claude Code 当日 PR 分别为 0 和 2，几乎完全依赖议题讨论驱动。Pi 以 4 个 PR 维持小步修复节奏。四者当日均无发布，交付节奏整体偏慢。",
+          "en": "OpenCode leads with 50 PRs focused on core storage and protocol refactors, while Codex and Claude Code logged 0 and 2 PRs respectively, relying almost entirely on issue discussion. Pi maintains a small-step fix cadence with 4 PRs. None of the four shipped a release, so overall delivery cadence is slow."
+        }
+      },
+      {
+        "aspect": {
+          "zh": "社区重心",
+          "en": "Community focus"
+        },
+        "analysis": {
+          "zh": "Claude Code 与 OpenCode 的社区重心在安全与数据完整性事故，Codex 集中在配额计费与桌面/CLI 可靠性回归。Pi 的议题则偏向 Roam 客户端稳定性与代理运行时细节，工程属性更强。",
+          "en": "Claude Code and OpenCode communities focus on safety and data-integrity incidents, while Codex centers on quota billing and desktop/CLI reliability regressions. Pi's issues skew toward Roam client stability and agent runtime details, with a more engineering-oriented character."
+        }
+      },
+      {
+        "aspect": {
+          "zh": "透明度与公开活动",
+          "en": "Transparency and public activity"
+        },
+        "analysis": {
+          "zh": "Antigravity CLI 在统计窗口内零议题、零 PR、零讨论，无法评估其路线或健康状况。相比之下 Codex 有 45 个讨论、Pi 有 1 个讨论，公开度差异显著。缺乏公开信号的项目的采用风险难以量化。",
+          "en": "Antigravity CLI recorded zero issues, PRs, and discussions in the window, making its roadmap and health unassessable. By contrast Codex had 45 discussions and Pi had 1, a stark transparency gap. Adoption risk for projects without public signals cannot be quantified."
+        }
+      }
+    ],
+    "trendSignals": [
+      {
+        "title": {
+          "zh": "权限默认值正在成为事故源头",
+          "en": "Permission defaults are becoming incident sources"
+        },
+        "detail": {
+          "zh": "自动模式与子代理的宽松默认已直接导致仓库与依赖目录被删除。开发者在启用自动批准前应显式审查路径引用与持久化授权配置。",
+          "en": "Permissive defaults in auto mode and subagents have directly deleted repos and dependency directories. Developers should explicitly review path quoting and persisted grants before enabling auto-approval."
+        }
+      },
+      {
+        "title": {
+          "zh": "插件与工具链的资源边界缺失",
+          "en": "Plugins lack resource boundaries"
+        },
+        "detail": {
+          "zh": "OpenCode 插件写入约 130GB 文件（#67112）与 Pi 无界压缩文件列表（#11297）指向同一类问题。宿主应对插件与代理的磁盘和内存消耗设置硬性上限。",
+          "en": "OpenCode's plugin writing ~130GB (#67112) and Pi's unbounded compaction file lists (#11297) point to the same class of problem. Hosts should impose hard caps on plugin and agent disk and memory consumption."
+        }
+      },
+      {
+        "title": {
+          "zh": "计费可见性影响工具信任",
+          "en": "Billing visibility shapes tool trust"
+        },
+        "detail": {
+          "zh": "Codex 的配额争议在单日累积数十条评论与点赞，说明计量透明度已成为采纳决策因素。团队在选型时应把配额与账单可观测性纳入评估项。",
+          "en": "Codex quota disputes accumulated dozens of comments and upvotes in a single day, showing metering transparency now factors into adoption. Teams should include quota and billing observability in tool selection."
+        }
+      },
+      {
+        "title": {
+          "zh": "代理可靠性转向失败恢复",
+          "en": "Agent reliability shifts to failure recovery"
+        },
+        "detail": {
+          "zh": "Pi 的 405 重试、思考签名线缆上限与 MCP elicitation 修复显示竞争点已从功能覆盖转向异常路径处理。评估代理工具时应重点测试重试、超时与上下文压缩行为。",
+          "en": "Pi's 405 retry, thinking-signature wire limit, and MCP elicitation fixes show competition moving from feature coverage to exception-path handling. Evaluate agent tools by testing retry, timeout, and context compaction behavior."
+        }
+      }
+    ],
+    "conclusion": {
+      "zh": "今日生态的核心矛盾是能力扩张快于安全与计费治理，权限默认值、插件资源边界与配额透明度构成最紧迫的三类风险。在无新版本发布的窗口期，社区议题已成为判断各项目健康度的主要依据。",
+      "en": "Today's core tension is that capability expansion is outpacing safety and billing governance, with permission defaults, plugin resource boundaries, and quota transparency as the three most urgent risks. With no releases in the window, community issues have become the primary basis for judging project health."
+    }
+  },
+  "repos": [
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "repo": "anthropics/claude-code",
+      "url": "https://github.com/anthropics/claude-code",
+      "stats": {
+        "issues": 50,
+        "prs": 2,
+        "releases": 0,
+        "discussions": 0
+      },
+      "hasActivity": true,
+      "tldr": {
+        "zh": "今日 Claude Code 仓库无新版本发布，社区焦点集中在权限与安全边界：#118331 与 #120150 两起 rm -rf 误删事件暴露自动模式与子代理的路径处理缺陷；#1455 XDG 规范问题获得 467 个点赞成为最高热度议题。工具链方面出现针对 macOS 拖拽图片卡死（#55425）和自动关闭重复议题脚本分页（#80508）的修复 PR。",
+        "en": "No releases today; community attention centered on permission and safety boundaries, with #118331 and #120150 documenting rm -rf deletions caused by unquoted paths in auto mode and subagents. The XDG Base Directory issue #1455 leads engagement at 467 upvotes. Two PRs target a macOS drag-and-drop image hang (#55425) and pagination in the duplicate-closing script (#80508)."
+      },
+      "highlights": [
+        {
+          "zh": "#1455 XDG 规范议题获 467 赞，Linux 配置路径争议升温",
+          "en": "#1455 XDG spec issue hits 467 upvotes on Linux"
+        },
+        {
+          "zh": "#118331 自动模式误删同级仓库，数据丢失标签",
+          "en": "#118331 auto-mode rm -rf deleted sibling repo, data-loss"
+        },
+        {
+          "zh": "#120150 子代理删除 Node 目录并触发 hook 全阻断",
+          "en": "#120150 subagent deleted Node install, hook blocked all tools"
+        },
+        {
+          "zh": "PR #55425 修复 macOS 拖拽图片卡死问题",
+          "en": "PR #55425 fixes macOS drag-and-drop image hang"
+        },
+        {
+          "zh": "#78160 密码输入硬阻断引发开发测试流程争议",
+          "en": "#78160 password typing hard block sparks workflow debate"
+        }
+      ],
+      "sections": [
+        {
+          "title": {
+            "zh": "核心进展",
+            "en": "Key Progress"
+          },
+          "body": {
+            "zh": "今日无新版本发布，仅有两个待合并 PR。PR #55425 针对 macOS 上拖拽截图导致会话卡在“pasting text...”并需重启的问题（关联 #55420），属于 TUI 输入路径的可靠性修复。PR #80508 为 auto-close-duplicates.ts 的评论与反应列表读取补充分页，修复 GitHub 默认每页 30 条的截断缺陷（关联 #80506），体现维护脚本自身的工程化改进。",
+            "en": "No releases shipped today, with only two open PRs. PR #55425 addresses the macOS drag-and-drop screenshot freeze on 'pasting text...' that forces a session restart (#55420), a TUI input-path reliability fix. PR #80508 adds pagination to comment and reaction reads in auto-close-duplicates.ts, fixing GitHub's default 30-item page truncation (#80506) and improving the repo's own maintenance tooling."
+          }
+        },
+        {
+          "title": {
+            "zh": "热点问题",
+            "en": "Hot Issues"
+          },
+          "body": {
+            "zh": "权限与安全是今日最集中的痛点。#118331 记录自动模式分类器批准了未加引号的 rm -rf $VAR，路径含空格时删除了整个同级仓库；#120150 则显示子代理执行未加引号的 rm -rf $3 删掉了 Node 安装目录，随后 PreToolUse hook 阻断全部工具调用，形成二次故障。两者均带 data-loss 标签，指向 Bash 参数引用校验与子代理沙箱隔离的共同缺口。#78160 关于硬性禁止在登录表单输入密码的请求获得 42 赞，开发者要求在自有环境提供权限门控的显式开关。#95539 反映 naver.com 全域名被默认安全类别误拦（29 赞），说明区域站点分类精度仍需校准。",
+            "en": "Permissions and safety dominated today's pain points. #118331 shows the auto-mode classifier approving an unquoted rm -rf $VAR that deleted an entire sibling repository when the path contained a space; #120150 shows a subagent running unquoted rm -rf $3 to delete the Node install, after which a PreToolUse hook blocked every tool call, compounding the failure. Both carry data-loss labels and point to shared gaps in Bash quoting validation and subagent sandboxing. #78160, with 42 upvotes, asks for a permission-gated opt-in to type passwords in own dev environments, while #95539 reports all naver.com domains blocked by default safety categories (29 upvotes), indicating regional site classification still needs calibration."
+          }
+        },
+        {
+          "title": {
+            "zh": "工程趋势",
+            "en": "Engineering Trends"
+          },
+          "body": {
+            "zh": "平台与配置一致性议题持续发酵：#1455 以 76 条评论和 467 个赞要求遵循 XDG Base Directory 规范，Linux 用户不满 ~/.claude.json 与 ~/.claude 的硬编码写入。#109663 揭示个人 Max 账号被 Claude Science 组织锁定导致 /feedback 与转录分享全部不可用，属于账户体系与组织策略的交互缺陷。#107896 记录 Claude in Chrome 在 Vivaldi 上标签组创建后立即消失、每次工具调用报 “not in Claude's tab group”，浏览器自动化可靠性仍待加强。UX 侧，#95294 请求快速标记会话完成、#116809 请求在桌面端侧栏展示项目线程状态，反映长会话管理与会话切换效率成为新焦点。",
+            "en": "Platform and configuration consistency continues to build: #1455, with 76 comments and 467 upvotes, demands XDG Base Directory compliance as Linux users object to hardcoded writes to ~/.claude.json and ~/.claude. #109663 reveals a personal Max account locked by a Claude Science org, disabling /feedback and transcript sharing, an account-model and org-policy interaction bug. #107896 documents Claude in Chrome on Vivaldi losing its tab group right after creation with every tool call failing 'not in Claude's tab group', underscoring browser-automation reliability gaps. On UX, #95294 requests quick session completion marking and #116809 asks for project thread status in the desktop sidebar, signaling that long-session management and switching efficiency are emerging concerns."
+          }
+        }
+      ],
+      "releases": [],
+      "hotIssues": [
+        {
+          "number": 1455,
+          "title": "Claude Code does not respect the XDG Base Directory specification",
+          "url": "https://github.com/anthropics/claude-code/issues/1455",
+          "state": "open",
+          "author": "jennifgcrl",
+          "comments": 76,
+          "reactions": 467,
+          "labels": [
+            "bug",
+            "enhancement",
+            "platform:linux",
+            "area:core"
+          ]
+        },
+        {
+          "number": 120099,
+          "title": "[BUG] Resets disappeared",
+          "url": "https://github.com/anthropics/claude-code/issues/120099",
+          "state": "open",
+          "author": "jenngallinger-debug",
+          "comments": 70,
+          "reactions": 20,
+          "labels": [
+            "bug",
+            "platform:macos",
+            "area:cost"
+          ]
+        },
+        {
+          "number": 78160,
+          "title": "Hard block on typing passwords breaks legitimate dev/test workflows - needs a permission-gated opt-in for own dev environments",
+          "url": "https://github.com/anthropics/claude-code/issues/78160",
+          "state": "open",
+          "author": "kauki42",
+          "comments": 34,
+          "reactions": 42,
+          "labels": [
+            "enhancement",
+            "platform:windows",
+            "area:model",
+            "area:security",
+            "area:permissions"
+          ]
+        },
+        {
+          "number": 95539,
+          "title": "[BUG] All naver.com domains blocked by default safety restrictions — false positive on Korea's primary portal (daum.net / tistory.com not blocked)",
+          "url": "https://github.com/anthropics/claude-code/issues/95539",
+          "state": "open",
+          "author": "DanielJ1025",
+          "comments": 30,
+          "reactions": 29,
+          "labels": [
+            "bug",
+            "has repro",
+            "platform:windows",
+            "area:security",
+            "area:desktop"
+          ]
+        },
+        {
+          "number": 107896,
+          "title": "[BUG] Claude in Chrome 1.0.105 on Vivaldi 8.3: session tab group vanishes right after creation, every tool call fails with \"not in Claude's tab group\"",
+          "url": "https://github.com/anthropics/claude-code/issues/107896",
+          "state": "open",
+          "author": "NoamRivlin",
+          "comments": 17,
+          "reactions": 18,
+          "labels": [
+            "bug",
+            "has repro",
+            "platform:macos",
+            "area:chrome"
+          ]
+        },
+        {
+          "number": 109663,
+          "title": "[BUG] /feedback refused on a personal Max plan: account is locked by Claude Science (`claude_science_no_training`), feedback is off on the organization, and no setting can change it",
+          "url": "https://github.com/anthropics/claude-code/issues/109663",
+          "state": "open",
+          "author": "jcll",
+          "comments": 18,
+          "reactions": 11,
+          "labels": [
+            "bug",
+            "has repro",
+            "platform:macos",
+            "area:auth"
+          ]
+        },
+        {
+          "number": 118331,
+          "title": "Auto-mode approved `rm -rf $VAR` with unquoted path containing a space → deleted an entire sibling repository",
+          "url": "https://github.com/anthropics/claude-code/issues/118331",
+          "state": "open",
+          "author": "DannyBaanks",
+          "comments": 12,
+          "labels": [
+            "bug",
+            "platform:linux",
+            "area:bash",
+            "area:permissions",
+            "data-loss"
+          ]
+        },
+        {
+          "number": 95294,
+          "title": "[FEATURE]  Add Ability to Quickly Mark Chat Sessions as Complete",
+          "url": "https://github.com/anthropics/claude-code/issues/95294",
+          "state": "open",
+          "author": "homestar9",
+          "comments": 7,
+          "reactions": 3,
+          "labels": [
+            "enhancement",
+            "area:ide",
+            "platform:vscode",
+            "area:ui"
+          ]
+        },
+        {
+          "number": 116809,
+          "title": "[Feature request] Claude Desktop: list a project's threads with their status in the sidebar to switch without the back arrow",
+          "url": "https://github.com/anthropics/claude-code/issues/116809",
+          "state": "open",
+          "author": "willaisolution",
+          "comments": 4,
+          "reactions": 3,
+          "labels": [
+            "enhancement",
+            "platform:macos",
+            "area:desktop"
+          ]
+        },
+        {
+          "number": 87029,
+          "title": "VS Code extension panel missing message actions (copy, pin as chapter, read aloud, timestamp) present in Remote Control/web view",
+          "url": "https://github.com/anthropics/claude-code/issues/87029",
+          "state": "closed",
+          "author": "d0rjan",
+          "comments": 4,
+          "reactions": 3,
+          "labels": [
+            "enhancement",
+            "platform:windows",
+            "area:ide",
+            "platform:vscode"
+          ]
+        }
+      ],
+      "keyPrs": [
+        {
+          "number": 55425,
+          "title": "Fix drag-and-drop image hang on macOS (#55420)",
+          "url": "https://github.com/anthropics/claude-code/pull/55425",
+          "state": "open",
+          "author": "risingsamurai",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 80508,
+          "title": "fix(scripts): paginate comments and reactions in auto-close-duplicates",
+          "url": "https://github.com/anthropics/claude-code/pull/80508",
+          "state": "open",
+          "author": "serhiileniv",
+          "comments": 0,
+          "labels": []
+        }
+      ],
+      "discussions": []
+    },
+    {
+      "id": "codex",
+      "name": "OpenAI Codex",
+      "repo": "openai/codex",
+      "url": "https://github.com/openai/codex",
+      "stats": {
+        "issues": 50,
+        "prs": 0,
+        "releases": 0,
+        "discussions": 45
+      },
+      "hasActivity": true,
+      "tldr": {
+        "zh": "今日 openai/codex 无新版本发布与 PR 合并，社区焦点高度集中在配额与计费异常（#67784、#62938、#69281、#71987）以及桌面端/CLI 的可靠性回归问题上。与此同时，终端搜索、会话管理与多会话协作等 UX 和 agent 能力诉求持续升温，讨论区对永久删除任务（#1442，100 赞）和长任务编排的关注度最高。",
+        "en": "No releases or PRs landed today; community attention is dominated by quota/billing anomalies (#67784, #62938, #69281, #71987) and desktop/CLI reliability regressions. UX and agent-workflow asks—chat search, task deletion, multi-session coordination—continue to gain traction, led by #1442 with 100 upvotes."
+      },
+      "highlights": [
+        {
+          "zh": "无新版本、无 PR 合并，仅 issue 与讨论活动",
+          "en": "No releases or merged PRs; issues and discussions only"
+        },
+        {
+          "zh": "配额争议升温：#62938 获 30 赞，#67784 56 条评论",
+          "en": "Quota backlash: #62938 at 30 upvotes, #67784 at 56 comments"
+        },
+        {
+          "zh": "#8591 聊天内搜索需求获 49 赞，仍未实现",
+          "en": "#8591 in-chat search still unimplemented, 49 upvotes"
+        },
+        {
+          "zh": "#71902 指称关闭分析仍上传原始 Git diff",
+          "en": "#71902 alleges raw Git diffs sent despite analytics off"
+        },
+        {
+          "zh": "#1442 要求永久删除任务，100 赞居首",
+          "en": "#1442 permanent task deletion tops discussions at 100 upvotes"
+        }
+      ],
+      "sections": [
+        {
+          "title": {
+            "zh": "热点问题：配额与计费异常主导社区情绪",
+            "en": "Hot Issues: Quota and Billing Anomalies Dominate"
+          },
+          "body": {
+            "zh": "今日评论区最活跃的话题几乎全部围绕用量额度：#67784 报告每周额度数小时内耗尽（56 条评论），#62938 以“停止 12 月共享 ChatGPT/Codex 限额”为题获得 30 个赞，反映付费用户对共享配额政策的不满。#69281 描述 Windows 端空闲状态下配额从 53% 跌至 0% 且 45.7% 为 Unknown 用量，#70426 用 27,971 条本地快照佐证 Luna Low 消耗突变，#71987 则指出促销额度在宣传截止时间前数小时过期且未标明时区。这些 issue 共同指向用量计量透明度不足，是当前最尖锐的信任痛点。",
+            "en": "The most active threads today are almost entirely about usage allowances: #67784 reports weekly quota exhausted in hours (56 comments), #62938 demands an end to December's shared ChatGPT/Codex limits (30 upvotes), and #69281 describes Windows quota draining from 53% to 0% while idle with 45.7% 'Unknown' usage. #70426 cites 27,971 local snapshots showing abrupt Luna Low consumption shifts, while #71987 flags promotional credits expiring hours before the advertised deadline without a disclosed time zone. Together these point to insufficient metering transparency as the sharpest trust pain point."
+          }
+        },
+        {
+          "title": {
+            "zh": "可靠性：桌面端与 CLI 回归问题密集",
+            "en": "Reliability: Dense Desktop and CLI Regressions"
+          },
+          "body": {
+            "zh": "多个高优先级 bug 指向近期的稳定性回退：#64325 报告自 11 月 19 日起几乎每个请求都要等响应完整生成才开始流式输出，影响账号级、与内容无关；#67815 显示 gpt-6.3-astra 持久模式下 84% 的轮次以“Request blocked.”失败；#18918 指出 Windows 沙箱对可写根目录中的 .git 施加 DENY ACL，导致 git commit 失败。桌面端方面，#70509 的自定义侧边栏分区更新报错、#68305 的跨窗口已完成对话消失、#32039 的符号链接路径阻塞无项目聊天，均属更新后回归。这些问题的共同特征是版本升级后行为变化且缺乏回退或提示。",
+            "en": "Several high-priority bugs indicate recent stability regressions: #64325 reports that since Nov 19 nearly every request is held until full completion before streaming, account-wide and content-independent; #67815 shows 84% of persistent-mode turns on gpt-6.3-astra failing with 'Request blocked.'; #18918 notes Windows sandbox DENY ACLs on .git under writable_roots breaking commits. On desktop, #70509 sidebar section update failures, #68305 vanished completed exchanges across windows, and #32039 symlink paths blocking projectless chats are all post-update regressions with no rollback or warning."
+          }
+        },
+        {
+          "title": {
+            "zh": "UX 与 agent 能力：搜索、会话管理与多会话协作",
+            "en": "UX and Agent Capabilities: Search, Session Management, Multi-Session"
+          },
+          "body": {
+            "zh": "功能诉求集中在会话可发现性与生命周期管理：#8591 要求为 codex 聊天增加查找/搜索（49 赞），目前只能靠滚动阅读；讨论 #1442 以 100 赞成为全天最热，指出任务只能归档而无法永久删除。多会话与长任务编排成为讨论主线，#69040 询问多个 Codex 会话如何互相通信，#64264 探讨如何在探索相关话题时保持长对话不跑偏，#66591 追问如何用 Claude Code 与 Codex 构建可靠的自治工程团队。此外 #71629 关注 Codex App Server 中临时客户端如何解析待定的审核元数据，显示 app-server 协议层的细节问题开始进入社区视野。",
+            "en": "Feature asks center on session discoverability and lifecycle: #8591 requests find/search within Codex chats (49 upvotes), currently only scrollable; discussion #1442 leads the day with 100 upvotes, noting tasks can only be archived, never permanently deleted. Multi-session and long-task orchestration dominate discussions—#69040 asks how multiple Codex sessions can communicate, #64264 how to keep long conversations on track while exploring related topics, and #66591 how to build reliable autonomous engineering teams with Claude Code and Codex. #71629 on how ephemeral Codex App Server clients resolve pending moderation metadata signals protocol-level concerns entering the community."
+          }
+        },
+        {
+          "title": {
+            "zh": "工具生态与隐私：MCP/工具链与数据外传争议",
+            "en": "Tooling and Privacy: Toolchain Extensions and Data-Sharing Concerns"
+          },
+          "body": {
+            "zh": "社区工具生态持续活跃：#71969 发布本地优先的 SuperAgent-Codex（MIT），提供无损归档与记忆/历史工具；#70885 的 ZARAM AgentRescue 用于恢复被中断的 Codex 与 Claude Code 项目；#71614 探讨两个 worktree 共享一个 Playwright 服务的归属判定问题。与此同时，#71902 报告 Codex Desktop 在关闭分析的情况下仍将原始 Git diff（含凭证形态内容）发送至分析服务，引用 11 月独立审计，属于需要官方回应的隐私议题。工具生态的繁荣与数据外传争议并存，提示社区对本地可控性与可审计性的诉求正在上升。",
+            "en": "Community tooling stays active: #71969 ships local-first SuperAgent-Codex (MIT) with lossless archive and memory/history tools; #70885's ZARAM AgentRescue recovers interrupted Codex and Claude Code projects; #71614 explores attribution when two worktrees share one Playwright server. Meanwhile #71902 reports Codex Desktop sending raw Git diffs—including credential-shaped content—to analytics despite analytics being disabled, citing a November independent audit; this is a privacy issue awaiting an official response. Thriving tooling coexisting with data-sharing disputes suggests rising demand for local control and auditability."
+          }
+        }
+      ],
+      "releases": [],
+      "hotIssues": [
+        {
+          "number": 67784,
+          "title": "Weekly Codex allowance depleted within hours instead of 5–6 days (December 2026)",
+          "url": "https://github.com/openai/codex/issues/67784",
+          "state": "open",
+          "author": "bolushevp-cpu",
+          "comments": 56,
+          "reactions": 7,
+          "labels": [
+            "bug",
+            "rate-limits"
+          ]
+        },
+        {
+          "number": 62938,
+          "title": "Stop the December shared ChatGPT/Codex limits: protect paying users and address rising usage costs",
+          "url": "https://github.com/openai/codex/issues/62938",
+          "state": "open",
+          "author": "tapperwijn89",
+          "comments": 29,
+          "reactions": 30,
+          "labels": [
+            "enhancement",
+            "rate-limits"
+          ]
+        },
+        {
+          "number": 8591,
+          "title": "add find/search for the codex chat",
+          "url": "https://github.com/openai/codex/issues/8591",
+          "state": "open",
+          "author": "g3grau",
+          "comments": 8,
+          "reactions": 49,
+          "labels": [
+            "enhancement",
+            "extension"
+          ]
+        },
+        {
+          "number": 18918,
+          "title": "Windows sandbox applies DENY ACLs to .git directories in writable_roots, breaking git commits",
+          "url": "https://github.com/openai/codex/issues/18918",
+          "state": "open",
+          "author": "whyrv",
+          "comments": 19,
+          "reactions": 8,
+          "labels": [
+            "bug",
+            "windows-os",
+            "sandbox"
+          ]
+        },
+        {
+          "number": 67815,
+          "title": "Persistent mode on gpt-6.3-astra: 84% of turns fail with \"Request blocked.\"",
+          "url": "https://github.com/openai/codex/issues/67815",
+          "state": "open",
+          "author": "silassu325-max",
+          "comments": 21,
+          "reactions": 5,
+          "labels": [
+            "bug",
+            "app",
+            "connectivity"
+          ]
+        },
+        {
+          "number": 71902,
+          "title": "Codex Desktop sends raw Git diffs to analytics with analytics disabled, including credential-shaped content",
+          "url": "https://github.com/openai/codex/issues/71902",
+          "state": "open",
+          "author": "jimmykane",
+          "comments": 24,
+          "labels": [
+            "bug",
+            "app",
+            "config",
+            "Linux"
+          ]
+        },
+        {
+          "number": 70509,
+          "title": "[Windows 11 25H2][Desktop build 48034] Custom sidebar section fails to expand or collapse with “Failed to update section” after update",
+          "url": "https://github.com/openai/codex/issues/70509",
+          "state": "open",
+          "author": "astra2425",
+          "comments": 19,
+          "labels": [
+            "bug",
+            "windows-os",
+            "app"
+          ]
+        },
+        {
+          "number": 64325,
+          "title": "[CLI Bug] Nearly every request is held until the response is complete before anything streams (account-wide, content-independent, since Nov 19)",
+          "url": "https://github.com/openai/codex/issues/64325",
+          "state": "open",
+          "author": "justanerd",
+          "comments": 16,
+          "labels": [
+            "bug",
+            "CLI",
+            "safety-check",
+            "app-server"
+          ]
+        },
+        {
+          "number": 60370,
+          "title": "[ChatGPT Web] Generated file downloads return HTTP 404 \"Library file not found\", while the same file is downloadable from Space",
+          "url": "https://github.com/openai/codex/issues/60370",
+          "state": "open",
+          "author": "jaoshow",
+          "comments": 15,
+          "labels": [
+            "bug",
+            "connectivity"
+          ]
+        },
+        {
+          "number": 70426,
+          "title": "Plus shared allowance: abrupt changes in reported consumption with Luna Low after December rollout",
+          "url": "https://github.com/openai/codex/issues/70426",
+          "state": "open",
+          "author": "starwind1968-dotcom",
+          "comments": 11,
+          "labels": [
+            "bug",
+            "rate-limits",
+            "CLI"
+          ]
+        }
+      ],
+      "keyPrs": [],
+      "discussions": [
+        {
+          "number": 1442,
+          "title": "Codex only allows archiving tasks, but there is no way to permanently delete them",
+          "url": "https://github.com/openai/codex/discussions/1442",
+          "category": "General",
+          "author": "kyrylo-petrash",
+          "comments": 24,
+          "upvotes": 100,
+          "answered": false
+        },
+        {
+          "number": 66591,
+          "title": "How to build a reliable autonomous engineering team with Claude Code and OpenAI Codex?",
+          "url": "https://github.com/openai/codex/discussions/66591",
+          "category": "Q&A",
+          "author": "ukgm28-web",
+          "comments": 47,
+          "upvotes": 1,
+          "answered": true
+        },
+        {
+          "number": 69040,
+          "title": "How can multiple Codex sessions communicate with each other?",
+          "url": "https://github.com/openai/codex/discussions/69040",
+          "category": "Q&A",
+          "author": "nowang6",
+          "comments": 16,
+          "upvotes": 1,
+          "answered": false
+        },
+        {
+          "number": 64264,
+          "title": "Keeping long-running Codex conversations on track while exploring related topics",
+          "url": "https://github.com/openai/codex/discussions/64264",
+          "category": "Ideas",
+          "author": "forgottenlab",
+          "comments": 10,
+          "upvotes": 1,
+          "answered": false
+        },
+        {
+          "number": 71356,
+          "title": "Help: Can I install and use Codex CLI in mainland China with DeepSeek API or local Ollama?",
+          "url": "https://github.com/openai/codex/discussions/71356",
+          "category": "Q&A",
+          "author": "vertin0587",
+          "comments": 9,
+          "upvotes": 1,
+          "answered": false
+        },
+        {
+          "number": 69050,
+          "title": "What do you do while a long agent task is running?",
+          "url": "https://github.com/openai/codex/discussions/69050",
+          "category": "Q&A",
+          "author": "nimbarkparam",
+          "comments": 8,
+          "upvotes": 1,
+          "answered": false
+        },
+        {
+          "number": 71629,
+          "title": "Codex App Server: How should ephemeral clients resolve pending moderation metadata before displaying a final answer?",
+          "url": "https://github.com/openai/codex/discussions/71629",
+          "category": "Q&A",
+          "author": "andresdelgadorecio-sketch",
+          "comments": 5,
+          "upvotes": 1,
+          "answered": false
+        },
+        {
+          "number": 71969,
+          "title": "SuperAgent-Codex – local-first memory, lossless archive, and memory/history tools for Codex (MIT)",
+          "url": "https://github.com/openai/codex/discussions/71969",
+          "category": "Show and tell",
+          "author": "byjameson",
+          "comments": 4,
+          "upvotes": 1,
+          "answered": false
+        }
+      ]
+    },
+    {
+      "id": "antigravity-cli",
+      "name": "Antigravity CLI",
+      "repo": "google-antigravity/antigravity-cli",
+      "url": "https://github.com/google-antigravity/antigravity-cli",
+      "stats": {
+        "issues": 0,
+        "prs": 0,
+        "releases": 0,
+        "discussions": 0
+      },
+      "hasActivity": false,
+      "tldr": {
+        "zh": "过去 24 小时无公开活跃动态。",
+        "en": "No public activity in the last 24 hours."
+      },
+      "highlights": [],
+      "sections": [],
+      "releases": [],
+      "hotIssues": [],
+      "keyPrs": [],
+      "discussions": []
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "repo": "anomalyco/opencode",
+      "url": "https://github.com/anomalyco/opencode",
+      "stats": {
+        "issues": 50,
+        "prs": 50,
+        "releases": 0,
+        "discussions": 0
+      },
+      "hasActivity": true,
+      "tldr": {
+        "zh": "今日无版本发布，社区焦点集中在 V2 权限持久化、服务端死锁和磁盘异常写入等高严重度缺陷，以及会话间通信、MCP 工具链扩展和桌面端配对能力等特性演进。PR 侧以核心存储与协议重构为主，包括自动化 API 毕业和快照打包修复。",
+        "en": "No releases today; community attention centered on high-severity V2 permission persistence, server deadlocks and a 130GB disk-write bug, alongside feature work on inter-session communication, MCP tooling and desktop pairing. PR activity focused on core storage and protocol refactors, including automation API graduation and snapshot packing fixes."
+      },
+      "highlights": [
+        {
+          "zh": "V2「始终允许」静默覆盖 ask 配置（#48456）",
+          "en": "V2 'Always allow' silently overrides ask config (#48456)"
+        },
+        {
+          "zh": "服务模式死锁致端口占用循环（#70743）",
+          "en": "serve --service deadlock loops on port conflict (#70743)"
+        },
+        {
+          "zh": "插件写入约 130GB 文件，高严重度（#67112）",
+          "en": "Plugin wrote ~130GB of files, high severity (#67112)"
+        },
+        {
+          "zh": "which-key 面板无法打开（#51694）",
+          "en": "which-key panel cannot be opened (#51694)"
+        },
+        {
+          "zh": "自动化 API 迁移至 /api/automation（#77888）",
+          "en": "Automations API graduates to /api/automation (#77888)"
+        }
+      ],
+      "sections": [
+        {
+          "title": {
+            "zh": "版本发布",
+            "en": "Releases"
+          },
+          "body": {
+            "zh": "今日 0 个版本发布、0 个讨论。社区仍停留在 V2.x 系列（如 #67112 提及 2.4.2、#72949 提及 2.6.0 原生桌面过渡），问题修复与特性提交主要流向主干分支，暂无稳定版打包信号。",
+            "en": "Zero releases and zero discussions today. The community remains on the V2.x line (e.g. 2.4.2 in #67112, 2.6.0 native desktop transition in #72949), with fixes and features landing on main without a stable-release signal."
+          }
+        },
+        {
+          "title": {
+            "zh": "核心进展",
+            "en": "Key Progress"
+          },
+          "body": {
+            "zh": "PR 侧出现多项核心重构：#77888 将自动化 API 提升为 /api/automation；#77776 为 permission.replied 暴露回复原因以区分真实用户与客户端；#72808 修复重启时跳过被存活进程持有的执行声明。桌面端 #77873 打通 blood-p2p 配对与 worker 交接，并新增 Settings > Devices 界面；#77719 为 TUI 与桌面选择器加入多提供商过滤。另有 #77889 将图像/视频工具归入 generate 命名空间，为 Code Mode 工具发现做准备。",
+            "en": "PRs show several core refactors: #77888 graduates the automations API to /api/automation; #77776 exposes a reply reason on permission.replied to distinguish real users from clients; #72808 skips execution claims held by live processes on restart. Desktop #77873 wires end-to-end blood-p2p pairing with worker handoff and a Settings > Devices UX, while #77719 adds a multi-select provider filter to TUI and desktop pickers. #77889 groups image/video tools under a generate namespace for Code Mode tool discovery."
+          }
+        },
+        {
+          "title": {
+            "zh": "热点问题",
+            "en": "Hot Issues"
+          },
+          "body": {
+            "zh": "高严重度缺陷占据讨论前列：#67112（18 条评论）报告软件异常写入约 130GB 文件；#70743 描述 serve --service 约 40 秒至 2 分钟后线程全部 futex 等待的死锁，并触发端口占用重启循环。权限模型争议持续发酵，#48456 指出 V2「始终允许」在 SQLite 中持久化并优先于显式 ask 规则。可靠性方面，#77859 记录长会话在模型切换后逐步退化至不可用，#77834 的图像数量恢复逻辑未覆盖 media_count_exceeded。",
+            "en": "High-severity defects dominate discussion: #67112 (18 comments) reports ~130GB of unexpected file writes; #70743 describes serve --service deadlocking all threads on futex_do_wait within 40s–2min, triggering a port-conflict restart loop. Permission-model debate continues in #48456, where V2 'Always allow' persists to SQLite and overrides explicit ask rules. Reliability issues include #77859 on long sessions degrading after model switch and #77834, where image-count recovery misses media_count_exceeded."
+          }
+        },
+        {
+          "title": {
+            "zh": "工程趋势",
+            "en": "Engineering Trends"
+          },
+          "body": {
+            "zh": "今日 50 个 PR 以 core/server 层重构为主：#77885 补充 session_v2 索引与 temp_store PRAGMA，#77884 减少冗余 base64 解码并设置 Vary 头，#77883 为 pack-objects 提供文件名以改善快照打包，#77880 清理空的 shell 输出目录。功能侧围绕 agent 自治与插件能力：#75931 引入失败会话轮次重试，#75820 请求 MCP 支持 mTLS 客户端证书，#60860 希望插件在 SessionIdle.background 中声明后台工作，#43126 提出按限流重置时间自动暂停恢复任务。社区痛点集中于权限透明性、限流与媒体处理可靠性。",
+            "en": "Today's 50 PRs skew toward core/server refactors: #77885 adds session_v2 indexes and a temp_store PRAGMA; #77884 cuts redundant base64 work and sets Vary; #77883 gives pack-objects file names for better snapshot packing; #77880 removes empty shell output directories. Feature work centers on agent autonomy and plugin capability: #75931 adds retry for failed session turns, #75820 requests mTLS client certs for MCP, #60860 wants plugins to declare background work in SessionIdle.background, and #43126 proposes auto pause/resume around rate-limit resets. Community pain points remain permission transparency, rate limits and media-handling reliability."
+          }
+        }
+      ],
+      "releases": [],
+      "hotIssues": [
+        {
+          "number": 43126,
+          "title": "[FEATURE]:Automatically pause and resume tasks when rate limits have a known reset time",
+          "url": "https://github.com/anomalyco/opencode/issues/43126",
+          "state": "open",
+          "author": "ECeternalcat",
+          "comments": 9,
+          "reactions": 25,
+          "labels": [
+            "type/feature"
+          ]
+        },
+        {
+          "number": 48456,
+          "title": "permissions: V2 “Always allow” silently overrides configured “ask” across future project sessions",
+          "url": "https://github.com/anomalyco/opencode/issues/48456",
+          "state": "open",
+          "author": "garnus",
+          "comments": 10,
+          "reactions": 18,
+          "labels": [
+            "2.0"
+          ]
+        },
+        {
+          "number": 67112,
+          "title": "BIG BUG! OpenCode The software mistakenly wrote a total of about 130GB of files to my disk",
+          "url": "https://github.com/anomalyco/opencode/issues/67112",
+          "state": "open",
+          "author": "fuqicn",
+          "comments": 18,
+          "reactions": 1,
+          "labels": [
+            "severity:high",
+            "type/bug",
+            "status/repro-simulated",
+            "area/core",
+            "version/v2",
+            "platform/windows"
+          ]
+        },
+        {
+          "number": 52297,
+          "title": "[FEATURE]:Inter session communication",
+          "url": "https://github.com/anomalyco/opencode/issues/52297",
+          "state": "open",
+          "author": "rspadim",
+          "comments": 10,
+          "reactions": 7,
+          "labels": [
+            "type/feature"
+          ]
+        },
+        {
+          "number": 70743,
+          "title": "**Server deadlocks (all threads `futex_do_wait`, 0% CPU) in `serve --service` mode ~2 min after start → \"Restarting service…\" / `port 49374 already in use` loop**",
+          "url": "https://github.com/anomalyco/opencode/issues/70743",
+          "state": "open",
+          "author": "bpool-app",
+          "comments": 14,
+          "labels": [
+            "type/bug",
+            "area/service",
+            "version/v2",
+            "platform/linux"
+          ]
+        },
+        {
+          "number": 51694,
+          "title": "tui: which-key panel cannot be opened — which-key.* keybinds are declared but no command is registered",
+          "url": "https://github.com/anomalyco/opencode/issues/51694",
+          "state": "open",
+          "author": "cerebro84",
+          "comments": 5,
+          "reactions": 9,
+          "labels": [
+            "reproduced"
+          ]
+        },
+        {
+          "number": 34885,
+          "title": "DeepSeek V4 Flash keeps throwing \"Provider rate limit exceeded\" error with Go subscription",
+          "url": "https://github.com/anomalyco/opencode/issues/34885",
+          "state": "closed",
+          "author": "HongkaiSong",
+          "comments": 8,
+          "reactions": 4,
+          "labels": []
+        },
+        {
+          "number": 60860,
+          "title": "[FEATURE]: /goal: let plugins declare background work in SessionIdle.background",
+          "url": "https://github.com/anomalyco/opencode/issues/60860",
+          "state": "open",
+          "author": "ivopogace",
+          "comments": 9,
+          "reactions": 3,
+          "labels": [
+            "type/feature"
+          ]
+        },
+        {
+          "number": 61009,
+          "title": "project: session list returns empty in a directory that became a git repo after first open",
+          "url": "https://github.com/anomalyco/opencode/issues/61009",
+          "state": "closed",
+          "author": "csansone",
+          "comments": 6,
+          "reactions": 2,
+          "labels": [
+            "reproduced"
+          ]
+        },
+        {
+          "number": 74834,
+          "title": "Image-count recovery misses \"media_count_exceeded\" / \"more images than the limit of N\"",
+          "url": "https://github.com/anomalyco/opencode/issues/74834",
+          "state": "open",
+          "author": "AlexGodard",
+          "comments": 5,
+          "reactions": 2,
+          "labels": [
+            "type/bug",
+            "status/repro-simulated",
+            "area/providers",
+            "version/v2"
+          ]
+        }
+      ],
+      "keyPrs": [
+        {
+          "number": 77889,
+          "title": "refactor(core): group image and video tools under generate namespace",
+          "url": "https://github.com/anomalyco/opencode/pull/77889",
+          "state": "open",
+          "author": "rekram1-node",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 77873,
+          "title": "feat(desktop): wire end-to-end blood-p2p pairing, worker handoff, and Settings > Devices UX",
+          "url": "https://github.com/anomalyco/opencode/pull/77873",
+          "state": "open",
+          "author": "thdxr",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 77888,
+          "title": "feat(protocol): graduate automations API to /api/automation",
+          "url": "https://github.com/anomalyco/opencode/pull/77888",
+          "state": "open",
+          "author": "rekram1-node",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 77582,
+          "title": "chore: update nix hashes",
+          "url": "https://github.com/anomalyco/opencode/pull/77582",
+          "state": "open",
+          "author": "github-actions[bot]",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 77719,
+          "title": "feat(picker): add multi-select provider filter",
+          "url": "https://github.com/anomalyco/opencode/pull/77719",
+          "state": "open",
+          "author": "linwetalion",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 76854,
+          "title": "feat(desktop): searchable system font comboboxes in Appearance settings",
+          "url": "https://github.com/anomalyco/opencode/pull/76854",
+          "state": "open",
+          "author": "opencode-agent[bot]",
+          "comments": 0,
+          "labels": [
+            "contributor"
+          ]
+        },
+        {
+          "number": 72808,
+          "title": "fix(core): skip execution claims held by another live process on restart",
+          "url": "https://github.com/anomalyco/opencode/pull/72808",
+          "state": "open",
+          "author": "dreadloop",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 77883,
+          "title": "fix(core): give pack-objects file names when packing snapshots",
+          "url": "https://github.com/anomalyco/opencode/pull/77883",
+          "state": "open",
+          "author": "madster456",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 75931,
+          "title": "feat: add experimental retry for failed session turns",
+          "url": "https://github.com/anomalyco/opencode/pull/75931",
+          "state": "open",
+          "author": "gsimone",
+          "comments": 0,
+          "labels": [
+            "contributor"
+          ]
+        },
+        {
+          "number": 77776,
+          "title": "feat(core): expose reply reason on permission.replied",
+          "url": "https://github.com/anomalyco/opencode/pull/77776",
+          "state": "open",
+          "author": "phantomgamer378-ship-it",
+          "comments": 0,
+          "labels": []
+        }
+      ],
+      "discussions": []
+    },
+    {
+      "id": "pi",
+      "name": "Pi",
+      "repo": "earendil-works/pi",
+      "url": "https://github.com/earendil-works/pi",
+      "stats": {
+        "issues": 37,
+        "prs": 4,
+        "releases": 0,
+        "discussions": 1
+      },
+      "hasActivity": true,
+      "tldr": {
+        "zh": "今日无新版本发布，37 个 issue 和 4 个 PR 集中在 Pi Roam 稳定性与 MCP/Agent 可靠性。Roam 的 macOS FSEvents 卡顿（#13907）、SSH 主机上下文错误（#13321）、thinking 签名超限（#13757）及 iOS PWA 导航缺失（#13923）均已关闭修复。Agent 侧，MCP elicitation（#10274）、Streamable HTTP 405 重试（#13285）和 GPT-6.3 Astra 持久推理（#13065）获得支持；压缩摘要文件列表无限增长（#11297）仍是开放痛点。",
+        "en": "No releases today; 37 issues and 4 PRs centered on Pi Roam stability and MCP/agent reliability. Roam's macOS FSEvents stalls (#13907), SSH host context error (#13321), thinking-signature wire limit (#13757), and iOS PWA back-navigation gap (#13923) were closed. Agent-side, MCP elicitation (#10274), Streamable HTTP 405 retry (#13285), and GPT-6.3 Astra persistent reasoning (#13065) landed; unbounded compaction file lists (#11297) remain an open pain point."
+      },
+      "highlights": [
+        {
+          "zh": "Roam 修复 FSEvents 路径限制致 127 秒卡顿（#13907）",
+          "en": "Roam fixes FSEvents path limit causing 127s stalls (#13907)"
+        },
+        {
+          "zh": "MCP 客户端新增 elicitation 支持（#10274）",
+          "en": "MCP client gains elicitation support (#10274)"
+        },
+        {
+          "zh": "GPT-6.3 Astra 支持持久推理模式（#13065）",
+          "en": "GPT-6.3 Astra persistent reasoning added (#13065)"
+        },
+        {
+          "zh": "编辑模糊匹配忽略空白长度差异（#7836）",
+          "en": "Edit fuzzy match now tolerates whitespace length (#7836)"
+        },
+        {
+          "zh": "压缩摘要文件列表无限增长仍开放（#11297）",
+          "en": "Unbounded compaction file lists still open (#11297)"
+        }
+      ],
+      "sections": [
+        {
+          "title": {
+            "zh": "核心进展",
+            "en": "Key Progress"
+          },
+          "body": {
+            "zh": "Agent 能力方面，Pi 为 GPT-6.3 Astra 增加了 opt-in 的 persistent 推理模式（#13065），并补齐 MCP 客户端的 elicitation 广告与请求处理（#10274）。工具可靠性上，MCP Streamable HTTP 在收到 405 后不再反复重试响应流（#13285），edit 的 fuzzy match 也开始容忍空白长度差异（#7836）。PR #13911 修复了带 turn_end 处理器时缓存预热因对象身份比较失效的问题，#13118 则避免 prepareArguments 就地修改工具调用参数而污染对话记录。",
+            "en": "On agent capabilities, Pi added an opt-in persistent reasoning mode for GPT-6.3 Astra (#13065) and completed MCP elicitation advertisement and handling (#10274). Tool reliability improved: MCP Streamable HTTP no longer retries a response stream after a 405 (#13285), and edit fuzzy matching now tolerates whitespace-length differences (#7836). PR #13911 fixes cache warming breaking on identity comparison when turn_end rebuilds context, while #13118 stops prepareArguments from mutating tool-call arguments in place and polluting the transcript."
+          }
+        },
+        {
+          "title": {
+            "zh": "UX 与 Pi Roam 改进",
+            "en": "UX and Pi Roam Improvements"
+          },
+          "body": {
+            "zh": "Pi Roam 是今日最活跃的子系统：macOS 端修复了 FSEvents 路径限制导致的 127 秒事件循环卡顿（#13907），并解决了 SSH 主机上 AGENTS.md/mcp.json 加载失败（#13321）与 thinking 签名超出 16 MiB 传输上限导致 Chat 无法打开（#13757）的问题。UX 层面，PR #13926 为编码侧栏加入隐藏会话能力（对应 #13928），#13925 允许插件管理会话工作目录，同时修复了 iOS PWA 插件页缺少返回导航（#13923）与自定义 Compatible Endpoint 显示 0 模型（#13879）。",
+            "en": "Pi Roam was the most active subsystem: macOS fixed a 127-second event-loop stall from the FSEvents path limit (#13907), plus SSH-host AGENTS.md/mcp.json loading failures (#13321) and thinking signatures exceeding the 16 MiB wire limit that blocked Chat (#13757). On UX, PR #13926 adds hidden sessions to the coding rail (per #13928), #13925 lets plugins provision session working directories, and fixes address missing back navigation in the iOS PWA Plugins page (#13923) and Compatible Endpoint providers showing 0 models (#13879)."
+          }
+        },
+        {
+          "title": {
+            "zh": "社区痛点与开放问题",
+            "en": "Community Pain Points and Open Issues"
+          },
+          "body": {
+            "zh": "开放问题中最值得关注的是压缩摘要里的 <read-files>/<modified-files> 列表会随每次压缩无限增长（#11297），可能导致上下文膨胀，目前已有 8 条讨论但尚未修复。安装器在缺少 nodejs/npm 时会卡在不可见的 sudo 提示上（#13066），以及 pi-roam 在 bubblewrap 沙箱中因 /etc 所有权报错（#13262）也已关闭。社区讨论 #13919 分享了基于 Apache-2.0 的 RAGE Code 自剖析多模型 harness 及其对 pi/oppi 人机工效的跨模型观察，反映生态对多模型编排与 TUI 体验的关注。",
+            "en": "The most notable open issue is that compaction summaries append <read-files>/<modified-files> lists on every compaction, growing without bound (#11297) and risking context bloat—8 comments so far, unfixed. Also closed were the installer hanging on an invisible sudo prompt when nodejs/npm are missing (#13066) and pi-roam failing under bubblewrap when /etc is not root-owned (#13262). Discussion #13919 showcases the Apache-2.0 RAGE Code self-profiling multi-model harness and cross-model notes on pi/oppi ergonomics, reflecting ecosystem interest in multi-model orchestration and TUI experience."
+          }
+        },
+        {
+          "title": {
+            "zh": "工程趋势",
+            "en": "Engineering Trends"
+          },
+          "body": {
+            "zh": "今日修复高度集中在“边界与恢复”主题：MCP 传输层的错误重试策略（#13285）、流式响应与签名的大小上限（#13757）、文件监听器路径限制（#13907）以及参数被就地修改的副作用（#13118）。Roam 插件化方向明显提速，#13925 与 #13928 让插件获得会话目录与侧栏可见性控制权。PR #13920 以原子提交方式取回 queued steers，修复多标签页/设备拆分 Stop 返回消息的问题，体现出多端会话一致性正成为新的可靠性重点。",
+            "en": "Today's fixes cluster around boundaries and recovery: MCP transport retry policy (#13285), wire-size limits on streams and signatures (#13757), watcher path limits (#13907), and in-place argument mutation side effects (#13118). Roam's plugin direction is accelerating, with #13925 and #13928 giving plugins control over session directories and sidebar visibility. PR #13920 atomically takes queued steers so Stop-returned messages are no longer split across tabs or devices, signaling multi-device session consistency as an emerging reliability focus."
+          }
+        }
+      ],
+      "releases": [],
+      "hotIssues": [
+        {
+          "number": 7836,
+          "title": "Edit fuzzy match misses lines with differences in whitespace length",
+          "url": "https://github.com/earendil-works/pi/issues/7836",
+          "state": "closed",
+          "author": "robjgray",
+          "comments": 13,
+          "reactions": 1,
+          "labels": []
+        },
+        {
+          "number": 11297,
+          "title": "Compaction file lists grow without bound across compactions",
+          "url": "https://github.com/earendil-works/pi/issues/11297",
+          "state": "open",
+          "author": "mjfaga",
+          "comments": 8,
+          "reactions": 3,
+          "labels": []
+        },
+        {
+          "number": 13065,
+          "title": "Support Persistent reasoning for GPT-6.3 Astra",
+          "url": "https://github.com/earendil-works/pi/issues/13065",
+          "state": "closed",
+          "author": "yaoshining",
+          "comments": 5,
+          "reactions": 3,
+          "labels": [
+            "untriaged"
+          ]
+        },
+        {
+          "number": 10274,
+          "title": "Support MCP elicitation",
+          "url": "https://github.com/earendil-works/pi/issues/10274",
+          "state": "closed",
+          "author": "baggiiiie",
+          "comments": 7,
+          "labels": [
+            "last-read",
+            "no-action"
+          ]
+        },
+        {
+          "number": 13907,
+          "title": "Pi Roam on macOS: FSEvents path limit and server stalls up to 127 s",
+          "url": "https://github.com/earendil-works/pi/issues/13907",
+          "state": "closed",
+          "author": "geminixiang",
+          "comments": 4,
+          "labels": [
+            "untriaged"
+          ]
+        },
+        {
+          "number": 13321,
+          "title": "p4 Machines SSH host: AGENTS.md/mcp.json fail to load with `chord: this context carries no worker host (not a harness context)`",
+          "url": "https://github.com/earendil-works/pi/issues/13321",
+          "state": "closed",
+          "author": "Howryann",
+          "comments": 4,
+          "labels": [
+            "bug",
+            "untriaged",
+            "pi-roam"
+          ]
+        },
+        {
+          "number": 13790,
+          "title": "Let me customize the toolbar in Pi Roam on macOS",
+          "url": "https://github.com/earendil-works/pi/issues/13790",
+          "state": "closed",
+          "author": "vnhlvn",
+          "comments": 2,
+          "reactions": 1,
+          "labels": [
+            "untriaged"
+          ]
+        },
+        {
+          "number": 13879,
+          "title": "In Pi roam, not possible to define a new \"Compatible Endpoint\" provider. Says \"Signed in\" but is not and models show 0.",
+          "url": "https://github.com/earendil-works/pi/issues/13879",
+          "state": "closed",
+          "author": "lstep",
+          "comments": 3,
+          "labels": [
+            "bug",
+            "untriaged"
+          ]
+        },
+        {
+          "number": 13285,
+          "title": "MCP Streamable HTTP keeps retrying a response stream after the server returns 405",
+          "url": "https://github.com/earendil-works/pi/issues/13285",
+          "state": "closed",
+          "author": "hxaxd",
+          "comments": 3,
+          "labels": [
+            "untriaged"
+          ]
+        },
+        {
+          "number": 13262,
+          "title": "pi-roam doesn't start in linux sandboxed environment (bubblewrap) when /etc not owned by root",
+          "url": "https://github.com/earendil-works/pi/issues/13262",
+          "state": "closed",
+          "author": "iNecas",
+          "comments": 1,
+          "reactions": 2,
+          "labels": [
+            "bug",
+            "untriaged",
+            "pi-roam"
+          ]
+        }
+      ],
+      "keyPrs": [
+        {
+          "number": 13926,
+          "title": "feat(coding): hidden sessions — Hide/Unhide in the coding rail",
+          "url": "https://github.com/earendil-works/pi/pull/13926",
+          "state": "closed",
+          "author": "ShyftXero",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 13920,
+          "title": "fix(roam): keep queued steers whole and send them now",
+          "url": "https://github.com/earendil-works/pi/pull/13920",
+          "state": "closed",
+          "author": "rock3r",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 13911,
+          "title": "fix(coding-agent): keep cache warming when the context is rebuilt",
+          "url": "https://github.com/earendil-works/pi/pull/13911",
+          "state": "closed",
+          "author": "edganiukov",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "number": 13118,
+          "title": "fix(agent): prepareArguments shims work on a copy of the tool call arguments",
+          "url": "https://github.com/earendil-works/pi/pull/13118",
+          "state": "open",
+          "author": "acmerfight",
+          "comments": 0,
+          "labels": []
+        }
+      ],
+      "discussions": [
+        {
+          "number": 13919,
+          "title": "Show & Tell: RAGE Code (Apache-2.0) – self-profiling multi-model harness + cross-model notes on pi/oppi ergonomics",
+          "url": "https://github.com/earendil-works/pi/discussions/13919",
+          "category": "General",
+          "author": "jakebuscher-arch",
+          "comments": 0,
+          "upvotes": 1,
+          "answered": false
+        }
+      ]
+    }
+  ]
+}

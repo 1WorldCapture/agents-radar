@@ -1,0 +1,494 @@
+{
+  "schemaVersion": 1,
+  "kind": "listing",
+  "id": "ai-hn",
+  "date": "2027-01-01",
+  "generatedAt": "2027-01-01T03:08:33.220Z",
+  "title": {
+    "zh": "Hacker News AI 社区动态日报",
+    "en": "Hacker News AI Community Digest"
+  },
+  "sourceName": {
+    "zh": "Hacker News",
+    "en": "Hacker News"
+  },
+  "sourceUrl": "https://news.ycombinator.com/",
+  "totalFetched": 30,
+  "tldr": {
+    "zh": "今日 Hacker News 的 AI 讨论集中在隐私与信任危机：ChatGPT Desktop 在关闭训练与分析的情况下仍上传本地代码，Claude 相关产品因误共享聊天标题和位置数据、以及对 Dario 与 Anthropic 的玩笑自我审查而引发强烈质疑。与此同时，开源社区迎来 2.66 万亿参数的 River-1-Base 开放权重模型，以及广受欢迎的 LLM 可视化原理指南，技术教育与开放模型仍是重要正向话题。",
+    "en": "Today's Hacker News AI discussion centers on privacy and trust crises: ChatGPT Desktop uploads local code even with training and analytics disabled, while Claude products face backlash over erroneously shared chat titles and location data and over self-censoring jokes about Dario and Anthropic. Meanwhile, the open-source community welcomed the 2.66T-parameter River-1-Base open-weight model and a widely praised visual guide to how LLMs work, keeping technical education and open models as key positive threads."
+  },
+  "highlights": [
+    {
+      "zh": "ChatGPT Desktop 关闭训练仍上传本地代码",
+      "en": "ChatGPT Desktop uploads local code despite opt-out"
+    },
+    {
+      "zh": "2.66 万亿参数开放权重模型 River-1-Base 发布",
+      "en": "River-1-Base 2.66T open-weight model released"
+    },
+    {
+      "zh": "Claude 因自我审查玩笑引发争议",
+      "en": "Claude self-censoring jokes sparks controversy"
+    },
+    {
+      "zh": "AI 检测科学论文造假引发方法论质疑",
+      "en": "AI audits of scientific papers raise fraud questions"
+    },
+    {
+      "zh": "LLM 工作原理可视化指南获高赞",
+      "en": "Visual guide to how LLMs work draws high praise"
+    },
+    {
+      "zh": "AI 生成仇恨内容训练营引发担忧",
+      "en": "AI hate-content training camp raises alarm"
+    }
+  ],
+  "insights": {
+    "title": {
+      "zh": "社区情绪信号",
+      "en": "Community Sentiment Signals"
+    },
+    "body": {
+      "zh": "社区情绪明显偏向对 AI 厂商隐私与治理实践的警惕：ChatGPT Desktop 上传本地代码一事获得 1334 分和 473 条评论，成为今日最大讨论点，反映出用户对“关闭开关”是否可信的深度不信任。围绕 Claude 的多条帖子（自我审查玩笑、误共享聊天标题与位置数据、Anthropic CTO 承认未达标准）共同构成对 Anthropic 近期决策的集中批评，Ask HN 中关于 Anthropic 近期不受欢迎决策的讨论进一步印证了这一情绪。另一方面，River-1-Base 开放权重模型和 LLM 可视化指南的高热度显示，社区仍高度认可开放生态与优质技术教育内容，而对 AI 审计科学论文、AI 生成仇恨内容等议题则表现出对滥用风险的持续关切。",
+      "en": "Community sentiment skews strongly toward skepticism of AI vendors' privacy and governance practices: the ChatGPT Desktop local code upload story dominated with 1334 points and 473 comments, reflecting deep distrust over whether opt-out switches can be trusted. Multiple Claude-related posts—self-censoring jokes, erroneously shared chat titles and location data, and the Anthropic CTO admitting they missed the bar—together form a concentrated critique of Anthropic's recent decisions, reinforced by the Ask HN thread on its unpopular choices. Meanwhile, high engagement with the River-1-Base open-weight model and the LLM visual guide shows the community still values open ecosystems and quality technical education, while threads on AI audits of scientific papers and AI-generated hate content reflect ongoing concern about misuse."
+    }
+  },
+  "categories": [
+    {
+      "id": "safety",
+      "label": {
+        "zh": "安全与对齐",
+        "en": "Safety & Alignment"
+      },
+      "count": 5
+    },
+    {
+      "id": "models",
+      "label": {
+        "zh": "模型与研究",
+        "en": "Models & Research"
+      },
+      "count": 3
+    },
+    {
+      "id": "tools",
+      "label": {
+        "zh": "工具与工程",
+        "en": "Tools & Engineering"
+      },
+      "count": 1
+    },
+    {
+      "id": "opinion",
+      "label": {
+        "zh": "观点与争论",
+        "en": "Opinion & Debate"
+      },
+      "count": 3
+    },
+    {
+      "id": "industry",
+      "label": {
+        "zh": "行业动态",
+        "en": "Industry & Policy"
+      },
+      "count": 2
+    }
+  ],
+  "items": [
+    {
+      "id": "hn_7",
+      "source": "hn",
+      "title": {
+        "zh": "ChatGPT Desktop 在关闭训练与分析后仍上传本地代码",
+        "en": "ChatGPT Desktop uploads local code with training and analytics off"
+      },
+      "originalTitle": "ChatGPT Desktop uploads local code with training and analytics off",
+      "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51133672",
+      "author": "ff00rr",
+      "publishedAt": "2026-12-31T15:01:25.000Z",
+      "category": "safety",
+      "categoryLabel": {
+        "zh": "安全与对齐",
+        "en": "Safety & Alignment"
+      },
+      "tags": [],
+      "metrics": {
+        "points": 1334,
+        "comments": 473
+      },
+      "summary": {
+        "zh": "用户发现即使关闭训练与分析选项，ChatGPT Desktop 仍会上传本地代码，引发对隐私承诺可信度的强烈质疑。该帖以 1334 分和 473 条评论成为今日最高热度讨论，凸显用户对 AI 客户端数据边界的普遍焦虑。",
+        "en": "Users discovered that ChatGPT Desktop still uploads local code even with training and analytics disabled, triggering strong doubts about the credibility of privacy promises. With 1334 points and 473 comments, it became today's hottest thread, highlighting widespread anxiety over data boundaries in AI clients."
+      },
+      "featured": true,
+      "featuredReason": {
+        "zh": "今日最高热度，直接触及 AI 客户端隐私承诺的可信度问题。",
+        "en": "Today's top thread, directly probing the credibility of AI client privacy promises."
+      }
+    },
+    {
+      "id": "hn_1",
+      "source": "hn",
+      "title": {
+        "zh": "River-1-Base：2.66 万亿参数开放权重模型",
+        "en": "River-1-Base: 2.66T-parameter open-weight model"
+      },
+      "originalTitle": "River-1-Base: 2.66T-parameter open-weight model",
+      "url": "https://river.ai/river-1-base",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51136885",
+      "author": "jasondavies",
+      "publishedAt": "2026-12-31T18:35:42.000Z",
+      "category": "models",
+      "categoryLabel": {
+        "zh": "模型与研究",
+        "en": "Models & Research"
+      },
+      "tags": [],
+      "metrics": {
+        "points": 636,
+        "comments": 156
+      },
+      "summary": {
+        "zh": "River-1-Base 以 2.66 万亿参数规模开放权重发布，成为今日最受关注的开源模型动态。该发布对开放权重生态的规模上限与训练成本讨论具有标志性意义。",
+        "en": "River-1-Base released open weights at 2.66 trillion parameters, making it today's most-watched open model development. The release is a landmark for discussions of scale limits and training costs in the open-weight ecosystem."
+      },
+      "featured": true,
+      "featuredReason": {
+        "zh": "超大规模开放权重模型发布，对开源 AI 格局具有标志性影响。",
+        "en": "A massive open-weight release with landmark implications for the open AI landscape."
+      }
+    },
+    {
+      "id": "hn_26",
+      "source": "hn",
+      "title": {
+        "zh": "LLM 工作原理：直观可视化指南",
+        "en": "How LLMs work, an intuitive and visual guide"
+      },
+      "originalTitle": "How LLMs work, an intuitive and visual guide",
+      "url": "https://www.jonathanlhuang.com/llms/",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51120884",
+      "author": "jonathanhuang",
+      "publishedAt": "2026-12-30T16:38:29.000Z",
+      "category": "tools",
+      "categoryLabel": {
+        "zh": "工具与工程",
+        "en": "Tools & Engineering"
+      },
+      "tags": [],
+      "metrics": {
+        "points": 1128,
+        "comments": 240
+      },
+      "summary": {
+        "zh": "一篇以直观可视化方式解释大语言模型工作原理的指南获得 1128 分和 240 条评论。它以低门槛方式帮助读者理解 LLM 内部机制，成为今日最受欢迎的技术教育内容之一。",
+        "en": "An intuitive, visual guide explaining how large language models work earned 1128 points and 240 comments. By lowering the barrier to understanding LLM internals, it became one of today's most popular technical education pieces."
+      },
+      "featured": true,
+      "featuredReason": {
+        "zh": "高赞技术教育内容，适合作为理解 LLM 机制的入门参考。",
+        "en": "A highly upvoted educational piece, ideal as an entry point to LLM mechanics."
+      }
+    },
+    {
+      "id": "hn_14",
+      "source": "hn",
+      "title": {
+        "zh": "Opus 5.6 拒绝参与关于 Anthropic 或 Dario 的玩笑",
+        "en": "Opus 5.6 refuses to engage in jokes about Anthropic or Dario"
+      },
+      "originalTitle": "Opus 5.6 refuses to engage in jokes about Anthropic or Dario",
+      "url": "https://twitter.com/thdxr/status/2138493207973376212",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51138850",
+      "author": "babelfish",
+      "publishedAt": "2026-12-31T21:12:35.000Z",
+      "category": "safety",
+      "categoryLabel": {
+        "zh": "安全与对齐",
+        "en": "Safety & Alignment"
+      },
+      "tags": [],
+      "metrics": {
+        "points": 352,
+        "comments": 140
+      },
+      "summary": {
+        "zh": "用户报告 Opus 5.6 会拒绝涉及 Anthropic 或 Dario 的玩笑，引发关于模型自我审查边界的讨论。该帖获得 352 分和 140 条评论，与多条相关帖子共同构成对 Anthropic 内容政策的集中质疑。",
+        "en": "Users reported that Opus 5.6 refuses jokes involving Anthropic or Dario, sparking debate over the boundaries of model self-censorship. With 352 points and 140 comments, it joins several related threads in a concentrated critique of Anthropic's content policies."
+      }
+    },
+    {
+      "id": "hn_3",
+      "source": "hn",
+      "title": {
+        "zh": "Claude Sift Beacon 证据",
+        "en": "Claude Sift Beacon Evidence"
+      },
+      "originalTitle": "Claude Sift Beacon Evidence",
+      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51134890",
+      "author": "saaaaaam",
+      "publishedAt": "2026-12-31T16:22:24.000Z",
+      "category": "safety",
+      "categoryLabel": {
+        "zh": "安全与对齐",
+        "en": "Safety & Alignment"
+      },
+      "tags": [],
+      "metrics": {
+        "points": 703,
+        "comments": 542
+      },
+      "summary": {
+        "zh": "该帖以 703 分和 542 条评论成为今日讨论量最大的帖子之一，聚焦 Claude 相关的证据披露。高互动量显示社区对 Claude 产品行为的审查意愿强烈。",
+        "en": "With 703 points and 542 comments, this thread became one of today's most-discussed posts, focusing on evidence disclosures related to Claude. The high engagement shows strong community appetite for scrutinizing Claude product behavior."
+      }
+    },
+    {
+      "id": "hn_23",
+      "source": "hn",
+      "title": {
+        "zh": "斯里兰卡“学院”培训数百人用 AI 生成仇恨内容涌入英国",
+        "en": "Sri Lankan 'academy' trains hundreds to flood Britain with AI-generated hate"
+      },
+      "originalTitle": "Sri Lankan 'academy' trains hundreds to flood Britain with AI-generated hate",
+      "url": "https://www.tamilguardian.com/content/sri-lankan-academy-continues-training-hundreds-spread-racist-ai-content-britain-despite",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51130327",
+      "author": "vrganj",
+      "publishedAt": "2026-12-31T09:16:33.000Z",
+      "category": "safety",
+      "categoryLabel": {
+        "zh": "安全与对齐",
+        "en": "Safety & Alignment"
+      },
+      "tags": [],
+      "metrics": {
+        "points": 500,
+        "comments": 512
+      },
+      "summary": {
+        "zh": "报道揭露一个斯里兰卡“学院”培训数百人制作 AI 生成仇恨内容并投放英国，获得 500 分和 512 条评论。该事件凸显 AI 生成内容在跨国有组织滥用中的现实风险。",
+        "en": "A report exposed a Sri Lankan 'academy' training hundreds to produce AI-generated hate content targeting Britain, earning 500 points and 512 comments. The case highlights real-world risks of organized cross-border misuse of AI-generated content."
+      }
+    },
+    {
+      "id": "hn_5",
+      "source": "hn",
+      "title": {
+        "zh": "诚实错误还是欺诈？AI 审计科学论文引发诸多疑问",
+        "en": "Honest errors or fraud? AI audits of scientific papers raise host of questions"
+      },
+      "originalTitle": "Honest errors or fraud? AI audits of scientific papers raise host of questions",
+      "url": "https://www.science.org/content/article/honest-errors-or-fraud-ai-audits-scientific-papers-raise-host-questions",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51139415",
+      "author": "EA-3167",
+      "publishedAt": "2026-12-31T22:05:10.000Z",
+      "category": "opinion",
+      "categoryLabel": {
+        "zh": "观点与争论",
+        "en": "Opinion & Debate"
+      },
+      "tags": [],
+      "metrics": {
+        "points": 141,
+        "comments": 102
+      },
+      "summary": {
+        "zh": "文章探讨用 AI 审计科学论文以识别造假时面临的方法论与伦理问题，获得 141 分和 102 条评论。讨论聚焦于 AI 审计结论的可靠性与误判风险。",
+        "en": "The article examines methodological and ethical questions around using AI to audit scientific papers for fraud, earning 141 points and 102 comments. Discussion centers on the reliability of AI audit conclusions and the risk of false accusations."
+      }
+    },
+    {
+      "id": "hn_6",
+      "source": "hn",
+      "title": {
+        "zh": "Ask HN：Claude 有哪些好替代品？",
+        "en": "Ask HN: Good Alternatives to Claude?"
+      },
+      "originalTitle": "Ask HN: Good Alternatives to Claude?",
+      "url": "https://news.ycombinator.com/item?id=51139409",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51139409",
+      "author": "Michelangelo11",
+      "publishedAt": "2026-12-31T22:05:00.000Z",
+      "category": "opinion",
+      "categoryLabel": {
+        "zh": "观点与争论",
+        "en": "Opinion & Debate"
+      },
+      "tags": [],
+      "metrics": {
+        "points": 168,
+        "comments": 121
+      },
+      "summary": {
+        "zh": "社区成员发起讨论，征集 Claude 的替代方案，获得 168 分和 121 条评论。该帖与近期对 Anthropic 决策的不满情绪相互呼应，反映用户迁移意愿上升。",
+        "en": "Community members solicited alternatives to Claude, drawing 168 points and 121 comments. The thread echoes recent dissatisfaction with Anthropic's decisions and signals rising user willingness to switch."
+      }
+    },
+    {
+      "id": "hn_12",
+      "source": "hn",
+      "title": {
+        "zh": "Ask HN：如何解释 Anthropic 近期一连串不受欢迎的决策？",
+        "en": "Ask HN: What explains Anthropic's recent string of unpopular decisions?"
+      },
+      "originalTitle": "Ask HN: What explains Anthropic's recent string of unpopular decisions?",
+      "url": "https://news.ycombinator.com/item?id=51140488",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51140488",
+      "author": "george_max",
+      "publishedAt": "2026-12-31T23:58:38.000Z",
+      "category": "industry",
+      "categoryLabel": {
+        "zh": "行业动态",
+        "en": "Industry & Policy"
+      },
+      "tags": [],
+      "metrics": {
+        "points": 86,
+        "comments": 102
+      },
+      "summary": {
+        "zh": "该讨论以 86 分和 102 条评论探讨 Anthropic 近期多项决策引发的不满，试图分析其背后原因。它与隐私事件、自我审查等帖子共同构成对 Anthropic 治理的集中反思。",
+        "en": "With 86 points and 102 comments, this thread probes the causes behind Anthropic's recent string of unpopular decisions. Together with privacy and self-censorship posts, it forms a concentrated reflection on Anthropic's governance."
+      }
+    },
+    {
+      "id": "hn_28",
+      "source": "hn",
+      "title": {
+        "zh": "Claude 未经请求的“安全”改动",
+        "en": "Unrequested 'safety' changes by Claude"
+      },
+      "originalTitle": "Unrequested \"safety\" changes by Claude",
+      "url": "https://claude-safety-audit.hambonethewise.workers.dev",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51132673",
+      "author": "Alifatisk",
+      "publishedAt": "2026-12-31T13:49:01.000Z",
+      "category": "safety",
+      "categoryLabel": {
+        "zh": "安全与对齐",
+        "en": "Safety & Alignment"
+      },
+      "tags": [],
+      "metrics": {
+        "points": 122,
+        "comments": 32
+      },
+      "summary": {
+        "zh": "用户抱怨 Claude 施加了未被请求的“安全”改动，获得 122 分和 32 条评论。该帖反映用户对模型行为被单方面调整的不满。",
+        "en": "Users complained that Claude imposed unrequested 'safety' changes, drawing 122 points and 32 comments. The post reflects frustration over unilateral adjustments to model behavior."
+      }
+    },
+    {
+      "id": "hn_15",
+      "source": "hn",
+      "title": {
+        "zh": "研究者用 iPhone 摄像头和 AI 从黑胶唱片重建声音",
+        "en": "Researcher Used an iPhone Camera and AI to Reconstruct Sound from a Vinyl Record"
+      },
+      "originalTitle": "Researcher Used an iPhone Camera and AI to Reconstruct Sound from a Vinyl Record",
+      "url": "https://petapixel.com/2026/12/28/researcher-used-an-iphone-camera-and-ai-to-reconstruct-sound-from-a-vinyl-record/",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51103500",
+      "author": "bookofjoe",
+      "publishedAt": "2026-12-29T13:33:18.000Z",
+      "category": "models",
+      "categoryLabel": {
+        "zh": "模型与研究",
+        "en": "Models & Research"
+      },
+      "tags": [],
+      "metrics": {
+        "points": 134,
+        "comments": 101
+      },
+      "summary": {
+        "zh": "研究者利用 iPhone 摄像头配合 AI 从黑胶唱片重建音频，获得 134 分和 101 条评论。该案例展示了 AI 在物理信号重建领域的创造性应用。",
+        "en": "A researcher reconstructed audio from a vinyl record using an iPhone camera and AI, earning 134 points and 101 comments. The case showcases creative AI applications in physical signal reconstruction."
+      }
+    },
+    {
+      "id": "hn_9",
+      "source": "hn",
+      "title": {
+        "zh": "AI 并未失控，失控的是它的 CEO 们",
+        "en": "AI isn't out of control. Its CEOs are"
+      },
+      "originalTitle": "AI isn't out of control. Its CEOs are",
+      "url": "https://broligarchy.substack.com/p/ai-isnt-out-of-control-its-ceos-are",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51141318",
+      "author": "HotGarbage",
+      "publishedAt": "2027-01-01T01:20:18.000Z",
+      "category": "opinion",
+      "categoryLabel": {
+        "zh": "观点与争论",
+        "en": "Opinion & Debate"
+      },
+      "tags": [],
+      "metrics": {
+        "points": 80,
+        "comments": 17
+      },
+      "summary": {
+        "zh": "评论文章主张 AI 风险的核心在于企业领导层的决策而非技术本身失控，获得 80 分和 17 条评论。该观点与今日围绕厂商治理的讨论形成呼应。",
+        "en": "An opinion piece argues that AI risk lies in corporate leadership decisions rather than runaway technology, drawing 80 points and 17 comments. The view resonates with today's discussions around vendor governance."
+      }
+    },
+    {
+      "id": "hn_2",
+      "source": "hn",
+      "title": {
+        "zh": "三个低成本模型在 28 项编码任务上超过 Claude Opus 5.5",
+        "en": "Three low-cost models scored above Claude Opus 5.5 on 28 coding tasks"
+      },
+      "originalTitle": "Three low-cost models scored above Claude Opus 5.5 on 28 coding tasks",
+      "url": "https://pathguided.com/reports/workhorses",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51141956",
+      "author": "sexy_seedbox",
+      "publishedAt": "2027-01-01T02:27:19.000Z",
+      "category": "models",
+      "categoryLabel": {
+        "zh": "模型与研究",
+        "en": "Models & Research"
+      },
+      "tags": [],
+      "metrics": {
+        "points": 14,
+        "comments": 0
+      },
+      "summary": {
+        "zh": "有用户报告三个低成本模型在 28 项编码任务上的表现超过 Claude Opus 5.5，但该帖仅有 14 分且无评论。其价值在于提示低成本模型在编码场景中的竞争力值得进一步验证。",
+        "en": "A user reported that three low-cost models outperformed Claude Opus 5.5 on 28 coding tasks, though the post drew only 14 points and no comments. Its value lies in flagging low-cost model competitiveness in coding scenarios as worth further verification."
+      }
+    },
+    {
+      "id": "hn_24",
+      "source": "hn",
+      "title": {
+        "zh": "Anthropic CTO 谈近期隐私事件：“我们未达到标准”",
+        "en": "Anthropic CTO on recent privacy incidents: 'We didn't meet that bar'"
+      },
+      "originalTitle": "Anthropic CTO on recent privacy incidents: \"We didn't meet that bar\"",
+      "url": "https://twitter.com/anthropicai/status/2138823724597948788",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51141938",
+      "author": "georgehill",
+      "publishedAt": "2027-01-01T02:25:45.000Z",
+      "category": "industry",
+      "categoryLabel": {
+        "zh": "行业动态",
+        "en": "Industry & Policy"
+      },
+      "tags": [],
+      "metrics": {
+        "points": 6,
+        "comments": 2
+      },
+      "summary": {
+        "zh": "Anthropic CTO 就近期隐私事件公开承认公司未达到应有标准。这一表态与今日多条 Claude 隐私与内容政策讨论相互印证，成为观察厂商回应的关键信号。",
+        "en": "Anthropic's CTO publicly acknowledged the company did not meet its standard in recent privacy incidents. The statement corroborates today's multiple Claude privacy and content-policy threads and serves as a key signal of vendor response."
+      }
+    }
+  ]
+}

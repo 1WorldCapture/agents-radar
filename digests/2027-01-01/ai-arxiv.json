@@ -1,0 +1,494 @@
+{
+  "schemaVersion": 1,
+  "kind": "listing",
+  "id": "ai-arxiv",
+  "date": "2027-01-01",
+  "generatedAt": "2027-01-01T03:08:33.220Z",
+  "title": {
+    "zh": "ArXiv AI 研究日报",
+    "en": "ArXiv AI Research Digest"
+  },
+  "sourceName": {
+    "zh": "ArXiv (cs.AI / cs.CL / cs.LG)",
+    "en": "ArXiv (cs.AI / cs.CL / cs.LG)"
+  },
+  "sourceUrl": "https://arxiv.org/",
+  "totalFetched": 50,
+  "tldr": {
+    "zh": "今日精选覆盖LLM推理与智能体自我进化、多智能体信任边界与安全、以及时间序列与注意力解码器的高效方法。最强信号集中在无需重训的智能体成本自演化、LLM自动编写可解释预测程序、以及多智能体系统的过度拒答评测。",
+    "en": "Today's picks span LLM reasoning and self-evolving agents, multi-agent trust boundaries and safety, and efficient methods for time-series and local-attention decoders. The strongest signals are harness self-evolution for cheaper agents, LLM-written interpretable forecasting programs, and a minimal-contrast benchmark for over-refusal in multi-agent systems."
+  },
+  "highlights": [
+    {
+      "zh": "智能体通过自演化降低推理成本",
+      "en": "Agents cut inference cost via harness self-evolution"
+    },
+    {
+      "zh": "LLM写代码替代神经网络预测时间序列",
+      "en": "LLM-written programs beat neural time-series forecasters"
+    },
+    {
+      "zh": "多智能体系统过度拒答信任边界评测",
+      "en": "Benchmarking over-refusal and trust boundaries in multi-agent LLMs"
+    },
+    {
+      "zh": "真实多桌扑克实现超人水平AI",
+      "en": "Superhuman AI across real-world multiplayer poker settings"
+    },
+    {
+      "zh": "本地注意力解码器预填充缓存补全",
+      "en": "Cache-complete prefill for local-attention decoders"
+    },
+    {
+      "zh": "精确遗忘：分片可切分实现免重训",
+      "en": "Exact unlearning when shards are carved from data"
+    }
+  ],
+  "insights": {
+    "title": {
+      "zh": "前沿研究方向",
+      "en": "Research Direction Signals"
+    },
+    "body": {
+      "zh": "社区明显从单纯扩大模型转向关注智能体的成本、行为与安全边界：EvoCost通过自演化改变行为本身来省钱，TrustContrast则用最小对比探测多智能体系统的过度拒答。另一条主线是可解释与可复现：LLM写程序做时间序列预测、注意力图谱指纹识别模型家族、以及建筑能源领域的复现性审计，都指向对黑箱能力的透明化诉求。此外，多模态与3D接地中的反事实评测、以及无限宽极限下的注意力特征学习，显示评测严谨性与理论刻画正在同步推进。",
+      "en": "The community is shifting from raw scaling toward agent cost, behavior, and safety boundaries: EvoCost self-evolves behavior to save cost, while TrustContrast probes over-refusal in multi-agent systems with minimal contrasts. A second thread is interpretability and reproducibility, from LLM-written forecasting programs to attention-graph fingerprinting and reproducibility audits in building energy. Meanwhile, counterfactual benchmarks for 3D grounding and infinite-width theory for attention show evaluation rigor and theory advancing in parallel."
+    }
+  },
+  "categories": [
+    {
+      "id": "agents",
+      "label": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "count": 2
+    },
+    {
+      "id": "models",
+      "label": {
+        "zh": "模型与研究",
+        "en": "Models & Research"
+      },
+      "count": 6
+    },
+    {
+      "id": "safety",
+      "label": {
+        "zh": "安全与对齐",
+        "en": "Safety & Alignment"
+      },
+      "count": 2
+    },
+    {
+      "id": "research",
+      "label": {
+        "zh": "前沿论文",
+        "en": "Research Papers"
+      },
+      "count": 3
+    },
+    {
+      "id": "infra",
+      "label": {
+        "zh": "基础设施",
+        "en": "Infrastructure"
+      },
+      "count": 1
+    }
+  ],
+  "items": [
+    {
+      "id": "ax_24",
+      "source": "arxiv",
+      "title": {
+        "zh": "EvoCost：通过Harness自演化实现高性价比智能体",
+        "en": "EvoCost: Cost-Effective Agents via Harness Self-Evolution"
+      },
+      "originalTitle": "EvoCost: Cost-Effective Agents via Harness Self-Evolution",
+      "url": "http://arxiv.org/abs/2612.50163v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.50163v1",
+      "author": "Meihao Fan, Yuxin Zhang, Ju Fan et al.",
+      "publishedAt": "2026-12-31T10:01:43Z",
+      "category": "agents",
+      "categoryLabel": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "tags": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "该方法不再只压缩历史或提前停止，而是让智能体自我演化其执行框架，从根源上改变产生冗余开销的行为。对复杂长轨迹任务，这意味着在不牺牲完成度的前提下降低推理成本。",
+        "en": "Rather than only compressing history or stopping early, this approach lets the agent self-evolve its harness so the behavior generating wasted steps changes at the root. For long-horizon tasks, that means lower inference cost without sacrificing task completion."
+      },
+      "featured": true,
+      "featuredReason": {
+        "zh": "直击智能体落地中最现实的成本瓶颈，且思路从压缩输出转向改变行为，具有工程迁移价值。",
+        "en": "Targets the most practical agent cost bottleneck and shifts the fix from compressing outputs to changing behavior."
+      }
+    },
+    {
+      "id": "ax_21",
+      "source": "arxiv",
+      "title": {
+        "zh": "HeurTS：让LLM写代码与常识来击败神经预测器",
+        "en": "Heuristic Learning for Time Series Forecasting: Beating Neural Forecasters with Code and Common Sense"
+      },
+      "originalTitle": "Heuristic Learning for Time Series Forecasting: Beating Neural Forecasters with Code and Common Sense",
+      "url": "http://arxiv.org/abs/2612.50186v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.50186v1",
+      "author": "Du Yin, Yue Tan, Lindong Xie et al.",
+      "publishedAt": "2026-12-31T10:18:55Z",
+      "category": "models",
+      "categoryLabel": {
+        "zh": "模型与研究",
+        "en": "Models & Research"
+      },
+      "tags": [
+        "cs.LG"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "HeurTS让大模型读取数据集历史后，把预测知识写成可执行程序而非学习权重。这既可能超越神经预测器，也带来可读、可审计的预测逻辑。",
+        "en": "HeurTS has an LLM read a dataset's past and write forecasting knowledge as an executable program instead of learned weights. It can outperform neural forecasters while yielding readable, auditable prediction logic."
+      },
+      "featured": true,
+      "featuredReason": {
+        "zh": "用代码替代权重做预测是反直觉但高信号的方向，兼顾性能与可解释性。",
+        "en": "Replacing weights with code for forecasting is counterintuitive yet high-signal, combining performance with interpretability."
+      }
+    },
+    {
+      "id": "ax_30",
+      "source": "arxiv",
+      "title": {
+        "zh": "TrustContrast：多智能体LLM过度拒答与信任边界的极简对比基准",
+        "en": "TrustContrast: A Minimal-Contrast Benchmark for Over-Refusal and Trust Boundaries in Multi-Agent LLM Systems"
+      },
+      "originalTitle": "TrustContrast: A Minimal-Contrast Benchmark for Over-Refusal and Trust Boundaries in Multi-Agent LLM Systems",
+      "url": "http://arxiv.org/abs/2612.50113v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.50113v1",
+      "author": "Samed Saka",
+      "publishedAt": "2026-12-31T09:20:17Z",
+      "category": "safety",
+      "categoryLabel": {
+        "zh": "安全与对齐",
+        "en": "Safety & Alignment"
+      },
+      "tags": [
+        "cs.CR",
+        "cs.LG",
+        "cs.MA"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "多智能体系统跨共享记忆、MCP工具与A2A端点协作，激进的运行时过滤常引发过度拒答。该基准用最小对比样例刻画信任边界，帮助区分真实风险与误伤。",
+        "en": "Multi-agent systems coordinate across shared memory, MCP tools, and A2A endpoints, where aggressive runtime filtering often triggers over-refusal. The benchmark uses minimal-contrast pairs to map trust boundaries and separate real risk from false alarms."
+      },
+      "featured": true,
+      "featuredReason": {
+        "zh": "填补多智能体安全评测空白，且关注点从攻击检测延伸到误伤成本，视角新颖。",
+        "en": "Fills a gap in multi-agent safety evaluation and extends focus from attack detection to the cost of false positives."
+      }
+    },
+    {
+      "id": "ax_17",
+      "source": "arxiv",
+      "title": {
+        "zh": "面向真实世界多桌扑克的超人AI",
+        "en": "Superhuman AI for real-world multiplayer poker"
+      },
+      "originalTitle": "Superhuman AI for real-world multiplayer poker",
+      "url": "http://arxiv.org/abs/2612.50198v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.50198v1",
+      "author": "Boning Li, Longbo Huang",
+      "publishedAt": "2026-12-31T10:25:48Z",
+      "category": "research",
+      "categoryLabel": {
+        "zh": "前沿论文",
+        "en": "Research Papers"
+      },
+      "tags": [
+        "cs.AI",
+        "cs.LG",
+        "cs.MA"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "以往系统只在固定筹码与规则下击败职业选手，而真实牌桌两者都在变化。该工作将能力扩展到变动的多桌设置，是博弈AI与不完全信息决策的重要推进。",
+        "en": "Earlier systems beat professionals only under fixed stacks and rules, whereas real tables vary both. This work extends capability to varying multiplayer settings, an important advance for game AI and imperfect-information decision-making."
+      }
+    },
+    {
+      "id": "ax_10",
+      "source": "arxiv",
+      "title": {
+        "zh": "C3P：面向本地注意力解码器的缓存完整锥形预填充",
+        "en": "Cache Complete Cone Prefill for Local-Attention Decoders"
+      },
+      "originalTitle": "Cache Complete Cone Prefill for Local-Attention Decoders",
+      "url": "http://arxiv.org/abs/2612.50232v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.50232v1",
+      "author": "Zhaoyun Chen, Kehan Liu, Li Ao et al.",
+      "publishedAt": "2026-12-31T10:52:44Z",
+      "category": "infra",
+      "categoryLabel": {
+        "zh": "基础设施",
+        "en": "Infrastructure"
+      },
+      "tags": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "在本地注意力解码器中，预填充阶段的一部分计算既不影响下一个token也不影响后续生成。C3P识别并跳过这些无用工作，直接缩短首token时延。",
+        "en": "In local-attention decoders, part of prefill work affects neither the next token nor any later one. C3P identifies and skips that useless work to directly cut time-to-first-token."
+      }
+    },
+    {
+      "id": "ax_7",
+      "source": "arxiv",
+      "title": {
+        "zh": "ReCarve：当分片直接从数据切分时的精确遗忘",
+        "en": "ReCarve: Exact Unlearning When Shards Are Carved from the Data"
+      },
+      "originalTitle": "ReCarve: Exact Unlearning When Shards Are Carved from the Data",
+      "url": "http://arxiv.org/abs/2612.50250v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.50250v1",
+      "author": "Md Kamran S Rashid, Malay Bhattacharyya",
+      "publishedAt": "2026-12-31T11:09:18Z",
+      "category": "safety",
+      "categoryLabel": {
+        "zh": "安全与对齐",
+        "en": "Safety & Alignment"
+      },
+      "tags": [
+        "cs.LG"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "精确遗忘要求结果等同于去掉特定记录后从头重训，SISA类分片法可避免全量重训。ReCarve针对分片直接从数据切分的场景给出方案，减少隐私合规与数据删除的代价。",
+        "en": "Exact unlearning requires matching a model retrained from scratch without specific records, and SISA-style sharding avoids full retraining. ReCarve addresses the case where shards are carved directly from data, reducing privacy-compliance and data-deletion costs."
+      }
+    },
+    {
+      "id": "ax_27",
+      "source": "arxiv",
+      "title": {
+        "zh": "ReThink：面向自主研究的分层循环思考",
+        "en": "ReThink: Hierarchical Recurrent Thinking for Autonomous Research"
+      },
+      "originalTitle": "ReThink: Hierarchical Recurrent Thinking for Autonomous Research",
+      "url": "http://arxiv.org/abs/2612.50127v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.50127v1",
+      "author": "Ming Yu, Zhicheng Zhang, Mingfu Liang et al.",
+      "publishedAt": "2026-12-31T09:33:11Z",
+      "category": "agents",
+      "categoryLabel": {
+        "zh": "智能体与工作流",
+        "en": "Agents & Workflows"
+      },
+      "tags": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "现有AI4AI系统多停留在局部优化，难以产生方法级创新，作者将其归因于想法结构松散。ReThink提出分层循环思考框架以支撑自主研究决策。",
+        "en": "Existing AI4AI systems mostly stay at local optimization and struggle with methodological innovation, which the authors attribute to unstructured idea formation. ReThink proposes a hierarchical recurrent thinking framework to support autonomous research decisions."
+      }
+    },
+    {
+      "id": "ax_13",
+      "source": "arxiv",
+      "title": {
+        "zh": "μAP：无限宽极限下标准注意力的特征学习",
+        "en": "$\\mu$AP: Feature Learning with Standard Attention in the Infinite-Width Limit"
+      },
+      "originalTitle": "$μ$AP: Feature Learning with Standard Attention in the Infinite-Width Limit",
+      "url": "http://arxiv.org/abs/2612.50218v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.50218v1",
+      "author": "Tansheng Zhu, Jian Li",
+      "publishedAt": "2026-12-31T10:46:40Z",
+      "category": "research",
+      "categoryLabel": {
+        "zh": "前沿论文",
+        "en": "Research Papers"
+      },
+      "tags": [
+        "cs.LG",
+        "cond-mat.dis-nn",
+        "cs.AI",
+        "cs.NE",
+        "stat.ML"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "μP实现了超参数从小模型向宽模型的迁移，但标准注意力在无限宽极限下的特征学习行为尚不清楚。μAP为此提供理论刻画，有助于更可靠地迁移超参数。",
+        "en": "μP enables hyperparameter transfer from smaller to wider networks, yet feature learning of standard attention in the infinite-width limit remains unclear. μAP characterizes this behavior, supporting more reliable hyperparameter transfer."
+      }
+    },
+    {
+      "id": "ax_29",
+      "source": "arxiv",
+      "title": {
+        "zh": "与其强制高斯性，不如用Muon优化噪声",
+        "en": "Rather Than Enforcing Gaussianity, Optimize Noise with Muon"
+      },
+      "originalTitle": "Rather Than Enforcing Gaussianity, Optimize Noise with Muon",
+      "url": "http://arxiv.org/abs/2612.50115v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.50115v1",
+      "author": "Jisung Hwang, Heeyeon Hwang, Minhyuk Sung",
+      "publishedAt": "2026-12-31T09:20:57Z",
+      "category": "models",
+      "categoryLabel": {
+        "zh": "模型与研究",
+        "en": "Models & Research"
+      },
+      "tags": [
+        "cs.LG"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "预训练生成器并不需要高斯噪声，优化初始潜变量在提升奖励时可能损害样本质量。作者指出真正破坏生成的因素，并引导噪声优化走向Muon。",
+        "en": "Pretrained generators do not require Gaussian noise, and optimizing initial latents can raise reward while degrading samples. The authors identify what actually breaks generation and steer noise optimization toward Muon."
+      }
+    },
+    {
+      "id": "ax_18",
+      "source": "arxiv",
+      "title": {
+        "zh": "MAGE：基于矩阵加权注意力图谱能量的LLM家族指纹识别",
+        "en": "MAGE: Matrix-Weighted Attention Graph Energies for LLM Family Fingerprinting"
+      },
+      "originalTitle": "MAGE: Matrix-Weighted Attention Graph Energies for LLM Family Fingerprinting",
+      "url": "http://arxiv.org/abs/2612.50197v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.50197v1",
+      "author": "Taekyun Lee, Chanyeong Jeong, Younho Jin et al.",
+      "publishedAt": "2026-12-31T10:25:44Z",
+      "category": "models",
+      "categoryLabel": {
+        "zh": "模型与研究",
+        "en": "Models & Research"
+      },
+      "tags": [
+        "cs.LG"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "LLM开发透明度有限，需区分独立模型与衍生模型。MAGE从注意力指标中提取家族指纹，为模型溯源提供无需内部访问的线索。",
+        "en": "Limited LLM development transparency makes it necessary to distinguish independent models from derivatives. MAGE extracts family fingerprints from attention metrics, offering provenance clues without internal access."
+      }
+    },
+    {
+      "id": "ax_19",
+      "source": "arxiv",
+      "title": {
+        "zh": "每次微调都需要独立的数据选择策略吗？",
+        "en": "Does Each Fine-Tuning Run Need Its Own Data Selection Strategy?"
+      },
+      "originalTitle": "Does Each Fine-Tuning Run Need Its Own Data Selection Strategy?",
+      "url": "http://arxiv.org/abs/2612.50196v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.50196v1",
+      "author": "Xiyang Zhang, Hongzhi Wang",
+      "publishedAt": "2026-12-31T10:24:55Z",
+      "category": "models",
+      "categoryLabel": {
+        "zh": "模型与研究",
+        "en": "Models & Research"
+      },
+      "tags": [
+        "cs.LG"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "在固定微调预算下，训练样本选择同时影响模型学到什么与遗忘什么。该工作审视基于预测的自适应选择器是否每次运行都值得单独设计。",
+        "en": "Under a fixed fine-tuning budget, example selection shapes both what a model learns and what it forgets. This work examines whether prediction-based selectors need to be designed anew for each run."
+      }
+    },
+    {
+      "id": "ax_20",
+      "source": "arxiv",
+      "title": {
+        "zh": "CounterGround3D：用反事实干预探测并改进3D多模态接地",
+        "en": "CounterGround3D: Probing and Improving 3D LMM Grounding with a Counterfactual Intervention Benchmark"
+      },
+      "originalTitle": "CounterGround3D: Probing and Improving 3D LMM Grounding with a Counterfactual Intervention Benchmark",
+      "url": "http://arxiv.org/abs/2612.50188v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.50188v1",
+      "author": "Quan Liu, Weihao Xuan, Junjue Wang et al.",
+      "publishedAt": "2026-12-31T10:19:30Z",
+      "category": "models",
+      "categoryLabel": {
+        "zh": "模型与研究",
+        "en": "Models & Research"
+      },
+      "tags": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "现有3D多模态模型常被语言先验与数据集相关性主导，忽略点云中的视觉证据。该基准通过反事实干预揭示这一缺陷，并推动更可靠的3D接地。",
+        "en": "Existing 3D multimodal models are often dominated by language priors and dataset correlations while ignoring visual evidence in point clouds. The benchmark uses counterfactual intervention to expose this and improve grounding reliability."
+      }
+    },
+    {
+      "id": "ax_11",
+      "source": "arxiv",
+      "title": {
+        "zh": "建筑能源系统机器学习研究的复现性与模型评估实践",
+        "en": "Reproducibility and Model Evaluation Practices in Machine Learning Research on Building Energy Systems"
+      },
+      "originalTitle": "Reproducibility and Model Evaluation Practices in Machine Learning Research on Building Energy Systems",
+      "url": "http://arxiv.org/abs/2612.50230v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.50230v1",
+      "author": "Gerald Schweiger, Paul Plantosar, Thomas Wedenig et al.",
+      "publishedAt": "2026-12-31T10:51:15Z",
+      "category": "research",
+      "categoryLabel": {
+        "zh": "前沿论文",
+        "en": "Research Papers"
+      },
+      "tags": [
+        "cs.LG"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "该研究用结构化清单评估了215篇期刊论文，系统刻画建筑能源领域ML研究的复现性与评估习惯。这为跨领域的方法学审计提供了可参照的样本。",
+        "en": "Using a structured checklist, the study assesses 215 journal articles to characterize reproducibility and evaluation habits in building-energy ML. It offers a reference sample for cross-domain methodological audits."
+      }
+    },
+    {
+      "id": "ax_15",
+      "source": "arxiv",
+      "title": {
+        "zh": "E-CONAN：面向文本生成模型的评估框架",
+        "en": "E-CONAN Framework for Evaluating Textual Generative Models"
+      },
+      "originalTitle": "E-CONAN Framework for Evaluating Textual Generative Models",
+      "url": "http://arxiv.org/abs/2612.50213v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.50213v1",
+      "author": "Khloud Al Jallad, Nada Ghneim, Ghaida Rebdawi",
+      "publishedAt": "2026-12-31T10:42:10Z",
+      "category": "models",
+      "categoryLabel": {
+        "zh": "模型与研究",
+        "en": "Models & Research"
+      },
+      "tags": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "传统词面指标难以捕捉语义等价与语言变体，人工评估又昂贵且主观。E-CONAN提供评估文本生成模型的新框架，缓解这一评测困境。",
+        "en": "Lexical metrics miss semantic equivalence and linguistic variation, while human evaluation is costly and subjective. E-CONAN offers a framework for evaluating text generators to ease this evaluation dilemma."
+      }
+    }
+  ]
+}
