@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 1,
+  "kind": "listing",
+  "id": "ai-arxiv",
+  "date": "2027-01-02",
+  "generatedAt": "2027-01-02T02:53:26.044Z",
+  "title": {
+    "zh": "ArXiv AI 研究日报",
+    "en": "ArXiv AI Research Digest"
+  },
+  "sourceName": {
+    "zh": "ArXiv (cs.AI / cs.CL / cs.LG)",
+    "en": "ArXiv (cs.AI / cs.CL / cs.LG)"
+  },
+  "sourceUrl": "https://arxiv.org/",
+  "totalFetched": 50,
+  "tldr": {
+    "zh": "今日从 ArXiv (cs.AI / cs.CL / cs.LG) 精选 12 条 AI 生态动态。",
+    "en": "Curated 12 AI ecosystem items from ArXiv (cs.AI / cs.CL / cs.LG)."
+  },
+  "highlights": [
+    {
+      "zh": "Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior",
+      "en": "Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior"
+    },
+    {
+      "zh": "High-dimensional Bayesian Inversion with Black-box Simulators",
+      "en": "High-dimensional Bayesian Inversion with Black-box Simulators"
+    },
+    {
+      "zh": "Supervised extrapolation of quantum many-body eigenstates with neural networks",
+      "en": "Supervised extrapolation of quantum many-body eigenstates with neural networks"
+    },
+    {
+      "zh": "Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning",
+      "en": "Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning"
+    },
+    {
+      "zh": "LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models",
+      "en": "LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models"
+    }
+  ],
+  "insights": {
+    "title": {
+      "zh": "前沿研究方向",
+      "en": "Research Direction Signals"
+    },
+    "body": {
+      "zh": "",
+      "en": ""
+    }
+  },
+  "categories": [
+    {
+      "id": "general",
+      "label": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "count": 12
+    }
+  ],
+  "items": [
+    {
+      "id": "ax_1",
+      "source": "arxiv",
+      "title": {
+        "zh": "Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior",
+        "en": "Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior"
+      },
+      "originalTitle": "Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior",
+      "url": "http://arxiv.org/abs/2612.51184v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.51184v1",
+      "author": "Samarth Raina, Vidhi Bhutani, Raj Milind Taware et al.",
+      "publishedAt": "2026-12-31T18:57:20Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "ax_2",
+      "source": "arxiv",
+      "title": {
+        "zh": "High-dimensional Bayesian Inversion with Black-box Simulators",
+        "en": "High-dimensional Bayesian Inversion with Black-box Simulators"
+      },
+      "originalTitle": "High-dimensional Bayesian Inversion with Black-box Simulators",
+      "url": "http://arxiv.org/abs/2612.51164v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.51164v1",
+      "author": "Dhruv V. Patel, Jonghyun Lee, Matthew W. Farthing et al.",
+      "publishedAt": "2026-12-31T18:53:58Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "stat.ML",
+        "cs.CE",
+        "cs.LG"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "ax_3",
+      "source": "arxiv",
+      "title": {
+        "zh": "Supervised extrapolation of quantum many-body eigenstates with neural networks",
+        "en": "Supervised extrapolation of quantum many-body eigenstates with neural networks"
+      },
+      "originalTitle": "Supervised extrapolation of quantum many-body eigenstates with neural networks",
+      "url": "http://arxiv.org/abs/2612.51148v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.51148v1",
+      "author": "Shouvik Sur, Sayan Mitra, Chandan Setty",
+      "publishedAt": "2026-12-31T18:50:58Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "cond-mat.str-el",
+        "cs.LG",
+        "physics.comp-ph",
+        "quant-ph"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "ax_4",
+      "source": "arxiv",
+      "title": {
+        "zh": "Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning",
+        "en": "Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning"
+      },
+      "originalTitle": "Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning",
+      "url": "http://arxiv.org/abs/2612.51130v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.51130v1",
+      "author": "Oliver Zahn",
+      "publishedAt": "2026-12-31T18:45:25Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "ax_5",
+      "source": "arxiv",
+      "title": {
+        "zh": "LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models",
+        "en": "LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models"
+      },
+      "originalTitle": "LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models",
+      "url": "http://arxiv.org/abs/2612.51122v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.51122v1",
+      "author": "Ciem Cornelissen, Sam Leroux, Pieter Simoens",
+      "publishedAt": "2026-12-31T18:42:34Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "cs.CV",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "ax_6",
+      "source": "arxiv",
+      "title": {
+        "zh": "Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning",
+        "en": "Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning"
+      },
+      "originalTitle": "Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning",
+      "url": "http://arxiv.org/abs/2612.51117v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.51117v1",
+      "author": "Zixiang Xu, Yuyang Peng, Chenxiao Yu et al.",
+      "publishedAt": "2026-12-31T18:41:19Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "ax_7",
+      "source": "arxiv",
+      "title": {
+        "zh": "Modeling Longitudinal Patient States with an EHR World Model",
+        "en": "Modeling Longitudinal Patient States with an EHR World Model"
+      },
+      "originalTitle": "Modeling Longitudinal Patient States with an EHR World Model",
+      "url": "http://arxiv.org/abs/2612.51114v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.51114v1",
+      "author": "Zikun Wan, Pengcheng Qiu, Jiaen You et al.",
+      "publishedAt": "2026-12-31T18:39:54Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "ax_8",
+      "source": "arxiv",
+      "title": {
+        "zh": "Sign-Symmetric Perturbation Credit for RLVR: Reward-Free Neutrality and Conflict Reasoning Without CoT Grading",
+        "en": "Sign-Symmetric Perturbation Credit for RLVR: Reward-Free Neutrality and Conflict Reasoning Without CoT Grading"
+      },
+      "originalTitle": "Sign-Symmetric Perturbation Credit for RLVR: Reward-Free Neutrality and Conflict Reasoning Without CoT Grading",
+      "url": "http://arxiv.org/abs/2612.51113v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.51113v1",
+      "author": "Ziyang Xu, Haitian Zhong, Hao Zhou et al.",
+      "publishedAt": "2026-12-31T18:39:34Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "ax_9",
+      "source": "arxiv",
+      "title": {
+        "zh": "Forgetting Is the Easy Part: What Continual Learning Actually Requires, from Corrections to Shared Memory",
+        "en": "Forgetting Is the Easy Part: What Continual Learning Actually Requires, from Corrections to Shared Memory"
+      },
+      "originalTitle": "Forgetting Is the Easy Part: What Continual Learning Actually Requires, from Corrections to Shared Memory",
+      "url": "http://arxiv.org/abs/2612.51103v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.51103v1",
+      "author": "Oliver Zahn",
+      "publishedAt": "2026-12-31T18:36:50Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "ax_10",
+      "source": "arxiv",
+      "title": {
+        "zh": "Scaffolding Compression, Not Latent Composition: Controlled GRPO Token Squeezing on a Variable-Loop Transformer",
+        "en": "Scaffolding Compression, Not Latent Composition: Controlled GRPO Token Squeezing on a Variable-Loop Transformer"
+      },
+      "originalTitle": "Scaffolding Compression, Not Latent Composition: Controlled GRPO Token Squeezing on a Variable-Loop Transformer",
+      "url": "http://arxiv.org/abs/2612.51096v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.51096v1",
+      "author": "Shivesh Rane",
+      "publishedAt": "2026-12-31T18:32:32Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "ax_11",
+      "source": "arxiv",
+      "title": {
+        "zh": "Generalization Under Imperfect Geometry: An Empirical Study of LLM-Based Robot Coding Agents",
+        "en": "Generalization Under Imperfect Geometry: An Empirical Study of LLM-Based Robot Coding Agents"
+      },
+      "originalTitle": "Generalization Under Imperfect Geometry: An Empirical Study of LLM-Based Robot Coding Agents",
+      "url": "http://arxiv.org/abs/2612.51095v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.51095v1",
+      "author": "Qingxiang Zhu, Junjie Lu, Chuheng Zhang et al.",
+      "publishedAt": "2026-12-31T18:32:10Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "cs.RO",
+        "cs.CL"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "ax_12",
+      "source": "arxiv",
+      "title": {
+        "zh": "Same Procedure, Different Rules: Continuous Error-Driven Adaptation Across Contexts",
+        "en": "Same Procedure, Different Rules: Continuous Error-Driven Adaptation Across Contexts"
+      },
+      "originalTitle": "Same Procedure, Different Rules: Continuous Error-Driven Adaptation Across Contexts",
+      "url": "http://arxiv.org/abs/2612.51092v1",
+      "pdfUrl": "http://arxiv.org/pdf/2612.51092v1",
+      "author": "Haozheng Du, Emily Lu, Hangfeng He",
+      "publishedAt": "2026-12-31T18:31:18Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "cs.AI"
+      ],
+      "metrics": {},
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    }
+  ]
+}

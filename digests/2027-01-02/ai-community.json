@@ -1,0 +1,449 @@
+{
+  "schemaVersion": 1,
+  "kind": "listing",
+  "id": "ai-community",
+  "date": "2027-01-02",
+  "generatedAt": "2027-01-02T02:53:26.044Z",
+  "title": {
+    "zh": "技术社区 AI 动态日报",
+    "en": "Tech Community AI Digest"
+  },
+  "sourceName": {
+    "zh": "Dev.to & Lobste.rs",
+    "en": "Dev.to & Lobste.rs"
+  },
+  "sourceUrl": "https://dev.to/t/ai",
+  "totalFetched": 40,
+  "tldr": {
+    "zh": "今日从 Dev.to & Lobste.rs 精选 12 条 AI 生态动态。",
+    "en": "Curated 12 AI ecosystem items from Dev.to & Lobste.rs."
+  },
+  "highlights": [
+    {
+      "zh": "Ink & Diff: Your AI Moved the Code. Your Map Didn't.",
+      "en": "Ink & Diff: Your AI Moved the Code. Your Map Didn't."
+    },
+    {
+      "zh": "Pip and the Lantern Workshop: A Storybook Guide to AI Agent Factories",
+      "en": "Pip and the Lantern Workshop: A Storybook Guide to AI Agent Factories"
+    },
+    {
+      "zh": "Your Job Search Doesn't Need a New Year's Resolution. It Needs Observability.",
+      "en": "Your Job Search Doesn't Need a New Year's Resolution. It Needs Observability."
+    },
+    {
+      "zh": "I Asked an AI for Its New Year's Resolutions. It Wants to Lose 10 Pounds.",
+      "en": "I Asked an AI for Its New Year's Resolutions. It Wants to Lose 10 Pounds."
+    },
+    {
+      "zh": "Your AI Evaluation Score Improved. Did the Model Actually Get Better?",
+      "en": "Your AI Evaluation Score Improved. Did the Model Actually Get Better?"
+    }
+  ],
+  "insights": {
+    "title": {
+      "zh": "开发者社区观察",
+      "en": "Developer Community Pulse"
+    },
+    "body": {
+      "zh": "",
+      "en": ""
+    }
+  },
+  "categories": [
+    {
+      "id": "general",
+      "label": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "count": 12
+    }
+  ],
+  "items": [
+    {
+      "id": "dt_1",
+      "source": "devto",
+      "title": {
+        "zh": "Ink & Diff: Your AI Moved the Code. Your Map Didn't.",
+        "en": "Ink & Diff: Your AI Moved the Code. Your Map Didn't."
+      },
+      "originalTitle": "Ink & Diff: Your AI Moved the Code. Your Map Didn't.",
+      "url": "https://dev.to/thethirdcup/ink-diff-your-ai-moved-the-code-your-map-didnt-243f",
+      "author": "CatNight A",
+      "publishedAt": "2027-01-01T10:39:00Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "ai",
+        "programming",
+        "webdev",
+        "discuss"
+      ],
+      "metrics": {
+        "reactions": 57,
+        "comments": 28,
+        "readingTimeMinutes": 6
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "dt_2",
+      "source": "devto",
+      "title": {
+        "zh": "Pip and the Lantern Workshop: A Storybook Guide to AI Agent Factories",
+        "en": "Pip and the Lantern Workshop: A Storybook Guide to AI Agent Factories"
+      },
+      "originalTitle": "Pip and the Lantern Workshop: A Storybook Guide to AI Agent Factories",
+      "url": "https://dev.to/amananandrai/pip-and-the-lantern-workshop-a-storybook-guide-to-ai-agent-factories-2kgl",
+      "author": "amananandrai",
+      "publishedAt": "2027-01-01T13:52:32Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "ai",
+        "agents",
+        "softwareengineering",
+        "beginners"
+      ],
+      "metrics": {
+        "reactions": 15,
+        "comments": 2,
+        "readingTimeMinutes": 14
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "dt_3",
+      "source": "devto",
+      "title": {
+        "zh": "Your Job Search Doesn't Need a New Year's Resolution. It Needs Observability.",
+        "en": "Your Job Search Doesn't Need a New Year's Resolution. It Needs Observability."
+      },
+      "originalTitle": "Your Job Search Doesn't Need a New Year's Resolution. It Needs Observability.",
+      "url": "https://dev.to/jobalchemy/your-job-search-doesnt-need-a-new-years-resolution-it-needs-observability-29jh",
+      "author": "JobAlchemy",
+      "publishedAt": "2027-01-01T05:37:10Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "jobalchemy",
+        "ai",
+        "whoishiring",
+        "futurechallenge"
+      ],
+      "metrics": {
+        "reactions": 15,
+        "comments": 2,
+        "readingTimeMinutes": 4
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "dt_4",
+      "source": "devto",
+      "title": {
+        "zh": "I Asked an AI for Its New Year's Resolutions. It Wants to Lose 10 Pounds.",
+        "en": "I Asked an AI for Its New Year's Resolutions. It Wants to Lose 10 Pounds."
+      },
+      "originalTitle": "I Asked an AI for Its New Year's Resolutions. It Wants to Lose 10 Pounds.",
+      "url": "https://dev.to/deavgprime/i-asked-an-ai-for-its-new-years-resolutions-it-wants-to-lose-10-pounds-3hi6",
+      "author": "deavgprime",
+      "publishedAt": "2027-01-01T10:57:30Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "discuss",
+        "ai",
+        "productivity",
+        "agents"
+      ],
+      "metrics": {
+        "reactions": 14,
+        "comments": 4,
+        "readingTimeMinutes": 4
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "dt_5",
+      "source": "devto",
+      "title": {
+        "zh": "Your AI Evaluation Score Improved. Did the Model Actually Get Better?",
+        "en": "Your AI Evaluation Score Improved. Did the Model Actually Get Better?"
+      },
+      "originalTitle": "Your AI Evaluation Score Improved. Did the Model Actually Get Better?",
+      "url": "https://dev.to/katul1512/your-ai-evaluation-score-improved-did-the-model-actually-get-better-22k0",
+      "author": "Atul Kumar",
+      "publishedAt": "2027-01-01T03:28:47Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "ai",
+        "machinelearning",
+        "rag",
+        "software"
+      ],
+      "metrics": {
+        "reactions": 8,
+        "comments": 14,
+        "readingTimeMinutes": 17
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "dt_6",
+      "source": "devto",
+      "title": {
+        "zh": "My 2027 Goals: Better Side Projects, 10 Research Papers and Some Very Small Models",
+        "en": "My 2027 Goals: Better Side Projects, 10 Research Papers and Some Very Small Models"
+      },
+      "originalTitle": "My 2027 Goals: Better Side Projects, 10 Research Papers and Some Very Small Models",
+      "url": "https://dev.to/amananandrai/my-2027-goals-better-side-projects-10-research-papers-and-some-very-small-models-1nck",
+      "author": "amananandrai",
+      "publishedAt": "2027-01-01T17:44:28Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "devchallenge",
+        "newyearchallenge",
+        "ai",
+        "discuss"
+      ],
+      "metrics": {
+        "reactions": 8,
+        "comments": 0,
+        "readingTimeMinutes": 5
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "dt_7",
+      "source": "devto",
+      "title": {
+        "zh": "I overstated what my agent's rejected model showed",
+        "en": "I overstated what my agent's rejected model showed"
+      },
+      "originalTitle": "I overstated what my agent's rejected model showed",
+      "url": "https://dev.to/mzee04/i-overstated-what-my-agents-rejected-model-showed-2pm0",
+      "author": "Toyyib Olamilekan",
+      "publishedAt": "2027-01-01T12:52:53Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "ai",
+        "agents",
+        "python",
+        "sql"
+      ],
+      "metrics": {
+        "reactions": 8,
+        "comments": 10,
+        "readingTimeMinutes": 6
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "dt_8",
+      "source": "devto",
+      "title": {
+        "zh": "I Measured the Per Turn Token Tax and Schema Stability of 9 Popular MCP Servers",
+        "en": "I Measured the Per Turn Token Tax and Schema Stability of 9 Popular MCP Servers"
+      },
+      "originalTitle": "I Measured the Per Turn Token Tax and Schema Stability of 9 Popular MCP Servers",
+      "url": "https://dev.to/smartkamel/i-measured-the-per-turn-token-tax-and-schema-stability-of-9-popular-mcp-servers-dnf",
+      "author": "Aryan",
+      "publishedAt": "2027-01-01T11:57:38Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "mcp",
+        "ai",
+        "claude",
+        "opensource"
+      ],
+      "metrics": {
+        "reactions": 6,
+        "comments": 18,
+        "readingTimeMinutes": 4
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "dt_9",
+      "source": "devto",
+      "title": {
+        "zh": "I Turned Claude Into an Entire AI Marketing Team — Here's How",
+        "en": "I Turned Claude Into an Entire AI Marketing Team — Here's How"
+      },
+      "originalTitle": "I Turned Claude Into an Entire AI Marketing Team — Here's How",
+      "url": "https://dev.to/vivek_shetye/i-turned-claude-into-an-entire-ai-marketing-team-heres-how-4kk6",
+      "author": "Vivek Shetye",
+      "publishedAt": "2027-01-01T15:34:23Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "ai",
+        "claude",
+        "automation",
+        "marketing"
+      ],
+      "metrics": {
+        "reactions": 6,
+        "comments": 2,
+        "readingTimeMinutes": 8
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "dt_10",
+      "source": "devto",
+      "title": {
+        "zh": "DEV.to Reviewers Kept Breaking My AI Coding Agent Guardrail. So I Shipped Everything They Caught in v1.4.5",
+        "en": "DEV.to Reviewers Kept Breaking My AI Coding Agent Guardrail. So I Shipped Everything They Caught in v1.4.5"
+      },
+      "originalTitle": "DEV.to Reviewers Kept Breaking My AI Coding Agent Guardrail. So I Shipped Everything They Caught in v1.4.5",
+      "url": "https://dev.to/aaryanrwt/devto-reviewers-kept-breaking-my-ai-coding-agent-guardrail-so-i-shipped-everything-they-caught-in-37in",
+      "author": "Aaryan Rawat",
+      "publishedAt": "2027-01-01T16:32:45Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "ai",
+        "mcp",
+        "rust",
+        "opensource"
+      ],
+      "metrics": {
+        "reactions": 6,
+        "comments": 11,
+        "readingTimeMinutes": 4
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "dt_11",
+      "source": "devto",
+      "title": {
+        "zh": "The Quantum Threat Arrived Without a Quantum Computer",
+        "en": "The Quantum Threat Arrived Without a Quantum Computer"
+      },
+      "originalTitle": "The Quantum Threat Arrived Without a Quantum Computer",
+      "url": "https://dev.to/khalisollis/the-quantum-threat-arrived-without-a-quantum-computer-nom",
+      "author": "Khali Sollis",
+      "publishedAt": "2027-01-01T21:16:54Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "ai",
+        "security",
+        "cryptography",
+        "quantumcomputing"
+      ],
+      "metrics": {
+        "reactions": 6,
+        "comments": 0,
+        "readingTimeMinutes": 26
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "dt_12",
+      "source": "devto",
+      "title": {
+        "zh": "OpenAI Releases GPT-6.2 Cyber for Vetted Security Teams",
+        "en": "OpenAI Releases GPT-6.2 Cyber for Vetted Security Teams"
+      },
+      "originalTitle": "OpenAI Releases GPT-6.2 Cyber for Vetted Security Teams",
+      "url": "https://dev.to/itsdailyflare/openai-releases-gpt-62-cyber-for-vetted-security-teams-nab",
+      "author": "The daily flare",
+      "publishedAt": "2027-01-01T06:03:21Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "ai",
+        "cybersecurity",
+        "openai",
+        "security"
+      ],
+      "metrics": {
+        "reactions": 6,
+        "comments": 0,
+        "readingTimeMinutes": 3
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    }
+  ]
+}

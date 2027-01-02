@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "date": "2027-01-02",
+  "generatedAt": "2027-01-02T02:53:26.044Z",
+  "reports": [
+    {
+      "id": "ai-cli",
+      "kind": "repo",
+      "title": {
+        "zh": "AI CLI 工具社区动态日报",
+        "en": "AI CLI Tools Community Digest"
+      },
+      "tldr": {
+        "zh": "今日跨项目活动明显分化：OpenCode 发布 Rust 终端客户端预览版并保持高密度 PR，而 Claude Code、OpenAI Codex、Pi 均无新版本，Antigravity CLI 无公开活动。共性压力集中在安全拦截与权限提示、MCP 认证和进程稳定性、配额与审计透明度，以及多端体验的一致性。",
+        "en": "Activity diverged sharply: OpenCode shipped a Rust terminal client preview with dense PRs, while Claude Code, OpenAI Codex and Pi had no releases and Antigravity CLI had no public activity. Shared pressure centers on safety gating and permission prompts, MCP auth and process stability, quota and audit transparency, and consistent multi-surface UX."
+      },
+      "itemCount": 5,
+      "highlights": [
+        {
+          "zh": "安全拦截与权限提示成共性争议",
+          "en": "Safety gating and permission prompts draw scrutiny"
+        },
+        {
+          "zh": "MCP 认证与进程稳定性持续暴露",
+          "en": "MCP auth and process reliability gaps persist"
+        },
+        {
+          "zh": "OpenCode 密集 PR 与 Rust 客户端领跑",
+          "en": "OpenCode leads with dense PRs and Rust client"
+        },
+        {
+          "zh": "Codex 配额、审计与多代理可靠性承压",
+          "en": "Codex faces quota, audit and multi-agent strain"
+        },
+        {
+          "zh": "Pi 聚焦 Roam 体验与富媒体输入",
+          "en": "Pi focuses on Roam UX and richer input"
+        },
+        {
+          "zh": "Antigravity CLI 当日无公开活动",
+          "en": "Antigravity CLI shows no public activity"
+        }
+      ]
+    },
+    {
+      "id": "ai-infra",
+      "kind": "repo",
+      "title": {
+        "zh": "AI 基础设施日报",
+        "en": "AI Infrastructure Digest"
+      },
+      "tldr": {
+        "zh": "2027-01-02的跨项目活动呈现高PR、低发布节奏：vLLM、SGLang、LiteLLM和Unsloth均无发布但PR量高，llama.cpp逆势发布10个构建。重点集中在Blackwell与消费级GPU后端调优、MoE/量化算子、网关并发与流式可靠性，以及运行时硬件稳定性。",
+        "en": "Cross-project activity on 2027-01-02 shows high PR velocity with low release cadence: vLLM, SGLang, LiteLLM, and Unsloth had no releases but high PR volume, while llama.cpp shipped 10 builds. Focus areas are Blackwell and consumer GPU backend tuning, MoE/quantized operators, gateway concurrency and streaming reliability, and runtime hardware stability."
+      },
+      "itemCount": 6,
+      "highlights": [
+        {
+          "zh": "高PR、零发布成为多数项目常态",
+          "en": "High PR volume with zero releases dominates"
+        },
+        {
+          "zh": "Blackwell与消费级GPU后端调优加速",
+          "en": "Blackwell and consumer GPU backend tuning accelerates"
+        },
+        {
+          "zh": "MoE与量化算子融合持续降本",
+          "en": "MoE and quantized operator fusion cut costs"
+        },
+        {
+          "zh": "网关并发与流式可靠性成焦点",
+          "en": "Gateway concurrency and streaming reliability take focus"
+        },
+        {
+          "zh": "运行时硬件崩溃与内存问题仍突出",
+          "en": "Runtime hardware crashes and memory issues persist"
+        },
+        {
+          "zh": "llama.cpp保持高频构建发布",
+          "en": "llama.cpp maintains frequent build releases"
+        }
+      ]
+    },
+    {
+      "id": "ai-trending",
+      "kind": "listing",
+      "title": {
+        "zh": "AI 开源趋势日报",
+        "en": "AI Open Source Trends"
+      },
+      "tldr": {
+        "zh": "今日从 GitHub Trending & Search 精选 12 条 AI 生态动态。",
+        "en": "Curated 12 AI ecosystem items from GitHub Trending & Search."
+      },
+      "itemCount": 12,
+      "highlights": [
+        {
+          "zh": "physicsdolphin/nv-uefi-unlocker",
+          "en": "physicsdolphin/nv-uefi-unlocker"
+        },
+        {
+          "zh": "mattpocock/skills",
+          "en": "mattpocock/skills"
+        },
+        {
+          "zh": "firecrawl/firecrawl",
+          "en": "firecrawl/firecrawl"
+        },
+        {
+          "zh": "t8y2/motty",
+          "en": "t8y2/motty"
+        },
+        {
+          "zh": "AlexsJones/llmfit",
+          "en": "AlexsJones/llmfit"
+        }
+      ]
+    },
+    {
+      "id": "ai-hn",
+      "kind": "listing",
+      "title": {
+        "zh": "Hacker News AI 社区动态日报",
+        "en": "Hacker News AI Community Digest"
+      },
+      "tldr": {
+        "zh": "今日从 Hacker News 精选 12 条 AI 生态动态。",
+        "en": "Curated 12 AI ecosystem items from Hacker News."
+      },
+      "itemCount": 12,
+      "highlights": [
+        {
+          "zh": "Ask HN: What tools are you using to avoid AI lock in?",
+          "en": "Ask HN: What tools are you using to avoid AI lock in?"
+        },
+        {
+          "zh": "2026 in LLMs: The year of tools in a loop",
+          "en": "2026 in LLMs: The year of tools in a loop"
+        },
+        {
+          "zh": "Detecting speech without AI in just 18 KiB of C",
+          "en": "Detecting speech without AI in just 18 KiB of C"
+        },
+        {
+          "zh": "The frustrations of Show HN in the AI age",
+          "en": "The frustrations of Show HN in the AI age"
+        },
+        {
+          "zh": "Ask HN: What career will you switch to when AI replaces developers?",
+          "en": "Ask HN: What career will you switch to when AI replaces developers?"
+        }
+      ]
+    },
+    {
+      "id": "ai-arxiv",
+      "kind": "listing",
+      "title": {
+        "zh": "ArXiv AI 研究日报",
+        "en": "ArXiv AI Research Digest"
+      },
+      "tldr": {
+        "zh": "今日从 ArXiv (cs.AI / cs.CL / cs.LG) 精选 12 条 AI 生态动态。",
+        "en": "Curated 12 AI ecosystem items from ArXiv (cs.AI / cs.CL / cs.LG)."
+      },
+      "itemCount": 12,
+      "highlights": [
+        {
+          "zh": "Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior",
+          "en": "Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior"
+        },
+        {
+          "zh": "High-dimensional Bayesian Inversion with Black-box Simulators",
+          "en": "High-dimensional Bayesian Inversion with Black-box Simulators"
+        },
+        {
+          "zh": "Supervised extrapolation of quantum many-body eigenstates with neural networks",
+          "en": "Supervised extrapolation of quantum many-body eigenstates with neural networks"
+        },
+        {
+          "zh": "Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning",
+          "en": "Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning"
+        },
+        {
+          "zh": "LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models",
+          "en": "LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models"
+        }
+      ]
+    },
+    {
+      "id": "ai-community",
+      "kind": "listing",
+      "title": {
+        "zh": "技术社区 AI 动态日报",
+        "en": "Tech Community AI Digest"
+      },
+      "tldr": {
+        "zh": "今日从 Dev.to & Lobste.rs 精选 12 条 AI 生态动态。",
+        "en": "Curated 12 AI ecosystem items from Dev.to & Lobste.rs."
+      },
+      "itemCount": 12,
+      "highlights": [
+        {
+          "zh": "Ink & Diff: Your AI Moved the Code. Your Map Didn't.",
+          "en": "Ink & Diff: Your AI Moved the Code. Your Map Didn't."
+        },
+        {
+          "zh": "Pip and the Lantern Workshop: A Storybook Guide to AI Agent Factories",
+          "en": "Pip and the Lantern Workshop: A Storybook Guide to AI Agent Factories"
+        },
+        {
+          "zh": "Your Job Search Doesn't Need a New Year's Resolution. It Needs Observability.",
+          "en": "Your Job Search Doesn't Need a New Year's Resolution. It Needs Observability."
+        },
+        {
+          "zh": "I Asked an AI for Its New Year's Resolutions. It Wants to Lose 10 Pounds.",
+          "en": "I Asked an AI for Its New Year's Resolutions. It Wants to Lose 10 Pounds."
+        },
+        {
+          "zh": "Your AI Evaluation Score Improved. Did the Model Actually Get Better?",
+          "en": "Your AI Evaluation Score Improved. Did the Model Actually Get Better?"
+        }
+      ]
+    }
+  ]
+}

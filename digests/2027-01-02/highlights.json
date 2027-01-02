@@ -1,0 +1,94 @@
+{
+  "zh": {
+    "ai-cli": [
+      "安全拦截与权限提示成共性争议",
+      "MCP 认证与进程稳定性持续暴露",
+      "OpenCode 密集 PR 与 Rust 客户端领跑",
+      "Codex 配额、审计与多代理可靠性承压",
+      "Pi 聚焦 Roam 体验与富媒体输入",
+      "Antigravity CLI 当日无公开活动"
+    ],
+    "ai-infra": [
+      "高PR、零发布成为多数项目常态",
+      "Blackwell与消费级GPU后端调优加速",
+      "MoE与量化算子融合持续降本",
+      "网关并发与流式可靠性成焦点",
+      "运行时硬件崩溃与内存问题仍突出",
+      "llama.cpp保持高频构建发布"
+    ],
+    "ai-trending": [
+      "physicsdolphin/nv-uefi-unlocker",
+      "mattpocock/skills",
+      "firecrawl/firecrawl",
+      "t8y2/motty",
+      "AlexsJones/llmfit"
+    ],
+    "ai-hn": [
+      "Ask HN: What tools are you using to avoid AI lock in?",
+      "2026 in LLMs: The year of tools in a loop",
+      "Detecting speech without AI in just 18 KiB of C",
+      "The frustrations of Show HN in the AI age",
+      "Ask HN: What career will you switch to when AI replaces developers?"
+    ],
+    "ai-arxiv": [
+      "Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior",
+      "High-dimensional Bayesian Inversion with Black-box Simulators",
+      "Supervised extrapolation of quantum many-body eigenstates with neural networks",
+      "Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning",
+      "LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models"
+    ],
+    "ai-community": [
+      "Ink & Diff: Your AI Moved the Code. Your Map Didn't.",
+      "Pip and the Lantern Workshop: A Storybook Guide to AI Agent Factories",
+      "Your Job Search Doesn't Need a New Year's Resolution. It Needs Observability.",
+      "I Asked an AI for Its New Year's Resolutions. It Wants to Lose 10 Pounds.",
+      "Your AI Evaluation Score Improved. Did the Model Actually Get Better?"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Safety gating and permission prompts draw scrutiny",
+      "MCP auth and process reliability gaps persist",
+      "OpenCode leads with dense PRs and Rust client",
+      "Codex faces quota, audit and multi-agent strain",
+      "Pi focuses on Roam UX and richer input",
+      "Antigravity CLI shows no public activity"
+    ],
+    "ai-infra": [
+      "High PR volume with zero releases dominates",
+      "Blackwell and consumer GPU backend tuning accelerates",
+      "MoE and quantized operator fusion cut costs",
+      "Gateway concurrency and streaming reliability take focus",
+      "Runtime hardware crashes and memory issues persist",
+      "llama.cpp maintains frequent build releases"
+    ],
+    "ai-trending": [
+      "physicsdolphin/nv-uefi-unlocker",
+      "mattpocock/skills",
+      "firecrawl/firecrawl",
+      "t8y2/motty",
+      "AlexsJones/llmfit"
+    ],
+    "ai-hn": [
+      "Ask HN: What tools are you using to avoid AI lock in?",
+      "2026 in LLMs: The year of tools in a loop",
+      "Detecting speech without AI in just 18 KiB of C",
+      "The frustrations of Show HN in the AI age",
+      "Ask HN: What career will you switch to when AI replaces developers?"
+    ],
+    "ai-arxiv": [
+      "Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior",
+      "High-dimensional Bayesian Inversion with Black-box Simulators",
+      "Supervised extrapolation of quantum many-body eigenstates with neural networks",
+      "Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning",
+      "LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models"
+    ],
+    "ai-community": [
+      "Ink & Diff: Your AI Moved the Code. Your Map Didn't.",
+      "Pip and the Lantern Workshop: A Storybook Guide to AI Agent Factories",
+      "Your Job Search Doesn't Need a New Year's Resolution. It Needs Observability.",
+      "I Asked an AI for Its New Year's Resolutions. It Wants to Lose 10 Pounds.",
+      "Your AI Evaluation Score Improved. Did the Model Actually Get Better?"
+    ]
+  }
+}

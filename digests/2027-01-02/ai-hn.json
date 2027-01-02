@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 1,
+  "kind": "listing",
+  "id": "ai-hn",
+  "date": "2027-01-02",
+  "generatedAt": "2027-01-02T02:53:26.044Z",
+  "title": {
+    "zh": "Hacker News AI 社区动态日报",
+    "en": "Hacker News AI Community Digest"
+  },
+  "sourceName": {
+    "zh": "Hacker News",
+    "en": "Hacker News"
+  },
+  "sourceUrl": "https://news.ycombinator.com/",
+  "totalFetched": 30,
+  "tldr": {
+    "zh": "今日从 Hacker News 精选 12 条 AI 生态动态。",
+    "en": "Curated 12 AI ecosystem items from Hacker News."
+  },
+  "highlights": [
+    {
+      "zh": "Ask HN: What tools are you using to avoid AI lock in?",
+      "en": "Ask HN: What tools are you using to avoid AI lock in?"
+    },
+    {
+      "zh": "2026 in LLMs: The year of tools in a loop",
+      "en": "2026 in LLMs: The year of tools in a loop"
+    },
+    {
+      "zh": "Detecting speech without AI in just 18 KiB of C",
+      "en": "Detecting speech without AI in just 18 KiB of C"
+    },
+    {
+      "zh": "The frustrations of Show HN in the AI age",
+      "en": "The frustrations of Show HN in the AI age"
+    },
+    {
+      "zh": "Ask HN: What career will you switch to when AI replaces developers?",
+      "en": "Ask HN: What career will you switch to when AI replaces developers?"
+    }
+  ],
+  "insights": {
+    "title": {
+      "zh": "社区情绪信号",
+      "en": "Community Sentiment Signals"
+    },
+    "body": {
+      "zh": "",
+      "en": ""
+    }
+  },
+  "categories": [
+    {
+      "id": "general",
+      "label": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "count": 12
+    }
+  ],
+  "items": [
+    {
+      "id": "hn_1",
+      "source": "hn",
+      "title": {
+        "zh": "Ask HN: What tools are you using to avoid AI lock in?",
+        "en": "Ask HN: What tools are you using to avoid AI lock in?"
+      },
+      "originalTitle": "Ask HN: What tools are you using to avoid AI lock in?",
+      "url": "https://news.ycombinator.com/item?id=51147014",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51147014",
+      "author": "newswangerd",
+      "publishedAt": "2027-01-01T14:12:19.000Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [],
+      "metrics": {
+        "points": 314,
+        "comments": 286
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "hn_2",
+      "source": "hn",
+      "title": {
+        "zh": "2026 in LLMs: The year of tools in a loop",
+        "en": "2026 in LLMs: The year of tools in a loop"
+      },
+      "originalTitle": "2026 in LLMs: The year of tools in a loop",
+      "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51154827",
+      "author": "simonw",
+      "publishedAt": "2027-01-02T01:14:47.000Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [],
+      "metrics": {
+        "points": 27,
+        "comments": 3
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "hn_3",
+      "source": "hn",
+      "title": {
+        "zh": "Detecting speech without AI in just 18 KiB of C",
+        "en": "Detecting speech without AI in just 18 KiB of C"
+      },
+      "originalTitle": "Detecting speech without AI in just 18 KiB of C",
+      "url": "https://arxiv.org/abs/2612.49265",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51152038",
+      "author": "freelaptops",
+      "publishedAt": "2027-01-01T20:54:03.000Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [],
+      "metrics": {
+        "points": 156,
+        "comments": 30
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "hn_4",
+      "source": "hn",
+      "title": {
+        "zh": "The frustrations of Show HN in the AI age",
+        "en": "The frustrations of Show HN in the AI age"
+      },
+      "originalTitle": "The frustrations of Show HN in the AI age",
+      "url": "https://timjansen.id/p/feed/post/21",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51147905",
+      "author": "tjansen",
+      "publishedAt": "2027-01-01T15:42:20.000Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [],
+      "metrics": {
+        "points": 304,
+        "comments": 192
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "hn_5",
+      "source": "hn",
+      "title": {
+        "zh": "Ask HN: What career will you switch to when AI replaces developers?",
+        "en": "Ask HN: What career will you switch to when AI replaces developers?"
+      },
+      "originalTitle": "Ask HN: What career will you switch to when AI replaces developers?",
+      "url": "https://news.ycombinator.com/item?id=51146328",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51146328",
+      "author": "DGAP",
+      "publishedAt": "2027-01-01T13:04:49.000Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [],
+      "metrics": {
+        "points": 430,
+        "comments": 908
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "hn_6",
+      "source": "hn",
+      "title": {
+        "zh": "Newer Claude seems more willing to implement user tracking",
+        "en": "Newer Claude seems more willing to implement user tracking"
+      },
+      "originalTitle": "Newer Claude seems more willing to implement user tracking",
+      "url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51148557",
+      "author": "ModelForge",
+      "publishedAt": "2027-01-01T16:38:30.000Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [],
+      "metrics": {
+        "points": 268,
+        "comments": 95
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "hn_7",
+      "source": "hn",
+      "title": {
+        "zh": "River-1-Base: 2.66T-parameter open-weight model",
+        "en": "River-1-Base: 2.66T-parameter open-weight model"
+      },
+      "originalTitle": "River-1-Base: 2.66T-parameter open-weight model",
+      "url": "https://river.ai/river-1-base",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51136885",
+      "author": "jasondavies",
+      "publishedAt": "2026-12-31T18:35:42.000Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [],
+      "metrics": {
+        "points": 1087,
+        "comments": 264
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "hn_8",
+      "source": "hn",
+      "title": {
+        "zh": "AI Has Dehumanized Me",
+        "en": "AI Has Dehumanized Me"
+      },
+      "originalTitle": "AI Has Dehumanized Me",
+      "url": "https://news.ycombinator.com/item?id=51154938",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51154938",
+      "author": "fivedogit",
+      "publishedAt": "2027-01-02T01:28:29.000Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [],
+      "metrics": {
+        "points": 24,
+        "comments": 24
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "hn_9",
+      "source": "hn",
+      "title": {
+        "zh": "Crusader Kings III and AI Use",
+        "en": "Crusader Kings III and AI Use"
+      },
+      "originalTitle": "Crusader Kings III and AI Use",
+      "url": "https://forum.paradoxplaza.com/forum/threads/crusader-kings-iii-and-ai-use.1954809/",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51148392",
+      "author": "atom058",
+      "publishedAt": "2027-01-01T16:24:32.000Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [],
+      "metrics": {
+        "points": 104,
+        "comments": 145
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "hn_10",
+      "source": "hn",
+      "title": {
+        "zh": "Silicon Valley's obsession with AI looks a lot like religion (2024)",
+        "en": "Silicon Valley's obsession with AI looks a lot like religion (2024)"
+      },
+      "originalTitle": "Silicon Valley's obsession with AI looks a lot like religion (2024)",
+      "url": "https://thereader.mitpress.mit.edu/silicon-valleys-obsession-with-ai-looks-a-lot-like-religion/",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51147543",
+      "author": "kordlessagain",
+      "publishedAt": "2027-01-01T15:04:49.000Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [],
+      "metrics": {
+        "points": 436,
+        "comments": 387
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "hn_11",
+      "source": "hn",
+      "title": {
+        "zh": "Agents Don't Hallucinate",
+        "en": "Agents Don't Hallucinate"
+      },
+      "originalTitle": "Agents Don't Hallucinate",
+      "url": "https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51153991",
+      "author": "doppp",
+      "publishedAt": "2027-01-01T23:50:20.000Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [],
+      "metrics": {
+        "points": 7,
+        "comments": 1
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "hn_12",
+      "source": "hn",
+      "title": {
+        "zh": "Open Game Master – Self hosted D&D server with AI dungeon master",
+        "en": "Open Game Master – Self hosted D&D server with AI dungeon master"
+      },
+      "originalTitle": "Open Game Master – Self hosted D&D server with AI dungeon master",
+      "url": "https://opengamemaster.com/",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51141341",
+      "author": "illegalbyte2",
+      "publishedAt": "2027-01-01T01:22:38.000Z",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [],
+      "metrics": {
+        "points": 72,
+        "comments": 59
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    }
+  ]
+}

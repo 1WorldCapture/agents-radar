@@ -1,0 +1,401 @@
+{
+  "schemaVersion": 1,
+  "kind": "listing",
+  "id": "ai-trending",
+  "date": "2027-01-02",
+  "generatedAt": "2027-01-02T02:53:26.044Z",
+  "title": {
+    "zh": "AI 开源趋势日报",
+    "en": "AI Open Source Trends"
+  },
+  "sourceName": {
+    "zh": "GitHub Trending & Search",
+    "en": "GitHub Trending & Search"
+  },
+  "sourceUrl": "https://github.com/trending",
+  "totalFetched": 96,
+  "tldr": {
+    "zh": "今日从 GitHub Trending & Search 精选 12 条 AI 生态动态。",
+    "en": "Curated 12 AI ecosystem items from GitHub Trending & Search."
+  },
+  "highlights": [
+    {
+      "zh": "physicsdolphin/nv-uefi-unlocker",
+      "en": "physicsdolphin/nv-uefi-unlocker"
+    },
+    {
+      "zh": "mattpocock/skills",
+      "en": "mattpocock/skills"
+    },
+    {
+      "zh": "firecrawl/firecrawl",
+      "en": "firecrawl/firecrawl"
+    },
+    {
+      "zh": "t8y2/motty",
+      "en": "t8y2/motty"
+    },
+    {
+      "zh": "AlexsJones/llmfit",
+      "en": "AlexsJones/llmfit"
+    }
+  ],
+  "insights": {
+    "title": {
+      "zh": "今日开源趋势信号",
+      "en": "Open Source Trend Signals"
+    },
+    "body": {
+      "zh": "",
+      "en": ""
+    }
+  },
+  "categories": [
+    {
+      "id": "general",
+      "label": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "count": 12
+    }
+  ],
+  "items": [
+    {
+      "id": "tr_1",
+      "source": "github-trending",
+      "title": {
+        "zh": "physicsdolphin/nv-uefi-unlocker",
+        "en": "physicsdolphin/nv-uefi-unlocker"
+      },
+      "originalTitle": "physicsdolphin/nv-uefi-unlocker",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+      "language": "Rust",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "Rust"
+      ],
+      "metrics": {
+        "stars": 9743,
+        "starsToday": 1564,
+        "forks": 656
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "tr_2",
+      "source": "github-trending",
+      "title": {
+        "zh": "mattpocock/skills",
+        "en": "mattpocock/skills"
+      },
+      "originalTitle": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "language": "Shell",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "Shell"
+      ],
+      "metrics": {
+        "stars": 364954,
+        "starsToday": 1051,
+        "forks": 30856
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "tr_3",
+      "source": "github-trending",
+      "title": {
+        "zh": "firecrawl/firecrawl",
+        "en": "firecrawl/firecrawl"
+      },
+      "originalTitle": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "language": "TypeScript",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "TypeScript"
+      ],
+      "metrics": {
+        "stars": 228428,
+        "starsToday": 909,
+        "forks": 11928
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "tr_4",
+      "source": "github-trending",
+      "title": {
+        "zh": "t8y2/motty",
+        "en": "t8y2/motty"
+      },
+      "originalTitle": "t8y2/motty",
+      "url": "https://github.com/t8y2/motty",
+      "language": "Go",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "Go"
+      ],
+      "metrics": {
+        "stars": 6977,
+        "starsToday": 124,
+        "forks": 632
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "tr_5",
+      "source": "github-trending",
+      "title": {
+        "zh": "AlexsJones/llmfit",
+        "en": "AlexsJones/llmfit"
+      },
+      "originalTitle": "AlexsJones/llmfit",
+      "url": "https://github.com/AlexsJones/llmfit",
+      "language": "Rust",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "Rust"
+      ],
+      "metrics": {
+        "stars": 42509,
+        "starsToday": 45,
+        "forks": 2815
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "tr_6",
+      "source": "github-trending",
+      "title": {
+        "zh": "OpenBMB/MiniCPM-o",
+        "en": "OpenBMB/MiniCPM-o"
+      },
+      "originalTitle": "OpenBMB/MiniCPM-o",
+      "url": "https://github.com/OpenBMB/MiniCPM-o",
+      "language": "Python",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "Python"
+      ],
+      "metrics": {
+        "stars": 28404,
+        "starsToday": 362,
+        "forks": 2229
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "tr_7",
+      "source": "github-trending",
+      "title": {
+        "zh": "KeygraphHQ/shannon",
+        "en": "KeygraphHQ/shannon"
+      },
+      "originalTitle": "KeygraphHQ/shannon",
+      "url": "https://github.com/KeygraphHQ/shannon",
+      "language": "TypeScript",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "TypeScript"
+      ],
+      "metrics": {
+        "stars": 56510,
+        "starsToday": 444,
+        "forks": 6655
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "tr_8",
+      "source": "github-trending",
+      "title": {
+        "zh": "soxoj/maigret",
+        "en": "soxoj/maigret"
+      },
+      "originalTitle": "soxoj/maigret",
+      "url": "https://github.com/soxoj/maigret",
+      "language": "Python",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "Python"
+      ],
+      "metrics": {
+        "stars": 43830,
+        "starsToday": 684,
+        "forks": 3632
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "tr_9",
+      "source": "github-trending",
+      "title": {
+        "zh": "google/osv-scanner",
+        "en": "google/osv-scanner"
+      },
+      "originalTitle": "google/osv-scanner",
+      "url": "https://github.com/google/osv-scanner",
+      "language": "Go",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "Go"
+      ],
+      "metrics": {
+        "stars": 12683,
+        "starsToday": 144,
+        "forks": 982
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "tr_10",
+      "source": "github-trending",
+      "title": {
+        "zh": "LadybirdBrowser/ladybird",
+        "en": "LadybirdBrowser/ladybird"
+      },
+      "originalTitle": "LadybirdBrowser/ladybird",
+      "url": "https://github.com/LadybirdBrowser/ladybird",
+      "language": "Rust",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "Rust"
+      ],
+      "metrics": {
+        "stars": 73653,
+        "starsToday": 161,
+        "forks": 3564
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "tr_11",
+      "source": "github-trending",
+      "title": {
+        "zh": "unslothai/unsloth",
+        "en": "unslothai/unsloth"
+      },
+      "originalTitle": "unslothai/unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "language": "Python",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "Python"
+      ],
+      "metrics": {
+        "stars": 86633,
+        "starsToday": 200,
+        "forks": 8134
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "tr_12",
+      "source": "github-trending",
+      "title": {
+        "zh": "huggingface/speech-to-speech",
+        "en": "huggingface/speech-to-speech"
+      },
+      "originalTitle": "huggingface/speech-to-speech",
+      "url": "https://github.com/huggingface/speech-to-speech",
+      "language": "Python",
+      "category": "general",
+      "categoryLabel": {
+        "zh": "其他",
+        "en": "General"
+      },
+      "tags": [
+        "Python"
+      ],
+      "metrics": {
+        "stars": 14796,
+        "starsToday": 195,
+        "forks": 1814
+      },
+      "summary": {
+        "zh": "",
+        "en": ""
+      }
+    }
+  ]
+}
