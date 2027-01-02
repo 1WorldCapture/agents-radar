@@ -1,7 +1,19 @@
 {
   "schemaVersion": 1,
-  "generated": "2027-01-01T03:10:25.426Z",
+  "generated": "2027-01-02T02:57:13.113Z",
   "dates": [
+    {
+      "date": "2027-01-02",
+      "reports": [
+        "ai-cli",
+        "ai-infra",
+        "ai-trending",
+        "ai-hn",
+        "ai-arxiv",
+        "ai-community"
+      ],
+      "hasOverview": true
+    },
     {
       "date": "2027-01-01",
       "reports": [
